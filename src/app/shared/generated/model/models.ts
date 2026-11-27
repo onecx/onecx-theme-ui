@@ -9,6 +9,7 @@ export * from './getThemesResponse';
 export * from './icon';
 export * from './iconCriteria';
 export * from './iconListResponse';
+export * from './iconSet';
 export * from './image';
 export * from './imageInfo';
 export * from './importThemeResponse';

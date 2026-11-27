@@ -491,6 +491,11 @@ components:
    required:
      - refId
      - prefix
+   properties:
+     refId:
+       type: string
+     prefix:
+       type: string
   RefType:
    type: string
    enum: [ logo, logo-small, favicon ]

@@ -135,6 +135,8 @@
       "COLORS.TOOLTIP": "Color values of the Theme",
       "EXTRAS": "Extras",
       "EXTRAS.TOOLTIP": "Additional properties of the Theme (Fonts, CSS, Iconsets etc.)",
+      "ICONSETS": "Iconsets",
+      "ICONSETS.TOOLTIP": "Manage Iconsets",
       "INTERN": "Internal",
       "INTERN.TOOLTIP": "Internal information",
       "PROPS": "Properties",
@@ -173,9 +175,13 @@
     "LOGO": "Logo",
     "LOGO_SMALL": "Logo small",
     "LOGO_URL": "External Logo URL",
+    "DELETE": {
+      "OK": "The file was deleted successfully.",
+      "NOK": "The file was not deleted."
+    },
     "UPLOAD": {
       "OK": "The file was uploaded successfully",
-      "NOK": "The file was not uploaded successfully."
+      "NOK": "The file was not uploaded."
     },
     "CONSTRAINT": {
       "FILE_MISSING": "No file selected.",
@@ -194,6 +200,23 @@
       "REMOVE.URL": "Clear",
       "UPLOAD": "Select and upload image",
       "URL": "As an alternative to uploading, a URL to an image can be specified here."
+    }
+  },
+  "ICONSET": {
+    "ADD": "Add Iconset",
+    "NO_DATA": "No Iconsets available",
+    "UPLOAD": {
+      "OK": "The Iconset was uploaded successfully",
+      "EXISTS": "An Iconset with this prefix already exists. Delete it first to upload a new version.",
+      "NOK": "An error has occurred. The Iconset was not uploaded."
+    },
+    "DELETE": {
+      "OK": "The Iconset was deleted successfully",
+      "NOK": "An error has occurred. The Iconset was not deleted."
+    },
+    "TOOLTIPS": {
+      "ADD": "Select an Iconset file (JSON) and upload it",
+      "DELETE": "Delete Iconset"
     }
   },
   "THEME": {

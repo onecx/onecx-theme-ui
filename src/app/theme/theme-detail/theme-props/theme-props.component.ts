@@ -293,9 +293,13 @@ export class ThemePropsComponent implements OnChanges {
           // reset - important to trigger the change in UI
           this.bffUrl[refType] = undefined
           if (refType === LogoRefType.Logo) this.headerImageUrl.emit(undefined)
+          this.msgService.success({ summaryKey: 'IMAGE.DELETE.OK' })
           this.cdr.detectChanges()
         },
-        error: (err) => console.error('deleteImage', err)
+        error: (err) => {
+          console.error('deleteImage', err)
+          this.msgService.error({ summaryKey: 'IMAGE.DELETE.NOK' })
+        }
       })
     }
   }

@@ -21,6 +21,7 @@ model/getThemesResponse.ts
 model/icon.ts
 model/iconCriteria.ts
 model/iconListResponse.ts
+model/iconSet.ts
 model/image.ts
 model/imageInfo.ts
 model/importThemeResponse.ts
