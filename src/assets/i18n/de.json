@@ -173,6 +173,10 @@
     "LOGO": "Logo",
     "LOGO_SMALL": "Logo klein",
     "LOGO_URL": "Externe Logo URL",
+    "DELETE": {
+      "OK": "Die Datei wurde erfolgreich gelöscht",
+      "NOK": "Die Datei wurde nicht erfolgreich gelöscht"
+    },
     "UPLOAD": {
       "OK": "Die Datei wurde erfolgreich hochgeladen",
       "NOK": "Die Datei wurde nicht erfolgreich hochgeladen"
