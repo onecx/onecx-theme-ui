@@ -177,11 +177,11 @@
     "LOGO_URL": "Externe Logo URL",
     "DELETE": {
       "OK": "Die Datei wurde erfolgreich gelöscht.",
-      "NOK": "Die Datei wurde nicht erfolgreich gelöscht."
+      "NOK": "Die Datei wurde nicht gelöscht."
     },
     "UPLOAD": {
       "OK": "Die Datei wurde erfolgreich hochgeladen.",
-      "NOK": "Die Datei wurde nicht erfolgreich hochgeladen."
+      "NOK": "Die Datei wurde nicht hochgeladen."
     },
     "CONSTRAINT": {
       "FILE_MISSING": "Keine Datei ausgewählt.",
