@@ -9,9 +9,10 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { IconSet } from './iconSet';
 
 
 export interface GetIconSetsResponse { 
-    iconSets?: Array<object>;
+    iconSets?: Array<IconSet>;
 }
 

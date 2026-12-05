@@ -11,6 +11,8 @@ tags:
    description: Managing Themes
  - name: imagesInternal
    description: Managing Theme related Images like Favicons and Logos
+ - name: iconsInternal
+   description: Manage Theme related IconSets and Icons
 paths:
  /themes:
   post:
@@ -356,7 +358,7 @@ paths:
   post:
    x-onecx:
     permissions:
-     themes:
+     icons:
       - read
    tags:
     - iconsInternal
@@ -387,11 +389,80 @@ paths:
       application/json:
        schema:
         $ref: '#/components/schemas/ProblemDetailResponse'
+ /icons/{refId}/{id}:
+  put:
+   x-onecx:
+    permissions:
+     icons:
+      - write
+   tags:
+    - iconsInternal
+   description: Update an icon by reference id and id, only the provided fields are updated
+   parameters:
+    - name: refId
+      in: path
+      required: true
+      schema:
+       type: string
+    - name: id
+      in: path
+      required: true
+      schema:
+       type: string
+   operationId: updateIcon
+   requestBody:
+    required: true
+    content:
+     application/json:
+      schema:
+       $ref: '#/components/schemas/UpdateIcon'
+   responses:
+    "204":
+     description: Icon updated successfully
+    "400":
+     description: Bad Request
+     content:
+      application/json:
+       schema:
+        $ref: '#/components/schemas/ProblemDetailResponse'
+    "404":
+     description: Icon not found
+  delete:
+   x-onecx:
+    permissions:
+     icons:
+      - delete
+   tags:
+    - iconsInternal
+   description: Delete an icon by reference id and id
+   parameters:
+    - name: refId
+      in: path
+      required: true
+      schema:
+       type: string
+    - name: id
+      in: path
+      required: true
+      schema:
+       type: string
+   operationId: deleteIcon
+   responses:
+    "204":
+     description: Icon deleted successfully
+    "400":
+     description: Bad Request
+     content:
+      application/json:
+       schema:
+        $ref: '#/components/schemas/ProblemDetailResponse'
+    "404":
+     description: Icon not found
  /iconsets/{refId}:
   get:
    x-onecx:
      permissions:
-       themes:
+       icons:
          - read
    tags:
      - iconsInternal
@@ -419,7 +490,7 @@ paths:
   post:
    x-onecx:
     permissions:
-     themes:
+     icons:
       - write
    tags:
     - iconsInternal
@@ -451,7 +522,7 @@ paths:
    delete:
      x-onecx:
        permissions:
-         themes:
+         icons:
            - delete
      tags:
        - iconsInternal
@@ -469,6 +540,12 @@ paths:
            type: string
      operationId: deleteIconSetByRefIdAndPrefix
      responses:
+       "200":
+         description: Iconset not deleted, because it contains locked icons
+         content:
+           application/json:
+             schema:
+               $ref: '#/components/schemas/DeleteIconSetResponse'
        "204":
          description: Iconset deleted successfully
        "400":
@@ -491,6 +568,22 @@ components:
    required:
      - refId
      - prefix
+   properties:
+    refId:
+     type: string
+    name:
+     type: string
+    prefix:
+      type: string
+    version:
+      type: string
+    width:
+     type: number
+    height:
+     type: number
+    iconCount:
+      type: integer
+      format: int32
   RefType:
    type: string
    enum: [ logo, logo-small, favicon ]
@@ -504,10 +597,17 @@ components:
      type: array
      items:
       type: string
+  DeleteIconSetResponse:
+   type: object
+   properties:
+    deleted:
+     type: boolean
+    errorCode:
+     type: string
+    resource:
+     $ref: '#/components/schemas/IconSet'
   IconCriteria:
    type: object
-   required:
-    - names
    properties:
     prefix:
      type: string
@@ -515,6 +615,26 @@ components:
      type: array
      items:
       type: string
+    locked:
+     type: boolean
+  UpdateIcon:
+   type: object
+   properties:
+    modificationCount:
+     type: integer
+     format: int32
+    name:
+     type: string
+    type:
+     type: string
+    prefix:
+     type: string
+    version:
+     type: string
+    locked:
+     type: boolean
+    parent:
+     type: string
   IconListResponse:
    type: object
    properties:
@@ -529,6 +649,11 @@ components:
     - type
     - body
    properties:
+    id:
+     type: string
+    modificationCount:
+     type: integer
+     format: int32
     name:
      type: string
     type:
@@ -537,6 +662,17 @@ components:
      type: string
     parent:
      type: string
+    prefix:
+     type: string
+    version:
+     type: string
+    locked:
+     type: boolean
+     default: false
+    width:
+     type: number
+    height:
+     type: number
   Theme:
    type: object
    properties:

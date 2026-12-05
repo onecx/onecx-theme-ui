@@ -1,0 +1,28 @@
+:host ::ng-deep {
+  --th-accordion-active-bg: #eff5ff;
+  --th-accordion-border-radius: var(--onecx-theme-onecx-theme-ui-accordion-header-first-top-border-radius, 4px);
+
+  .p-accordion .p-accordionpanel:not(.p-disabled) {
+    border-width: 1px;
+    &.p-accordionpanel-active > .p-accordionheader {
+      background-color: var(--th-accordion-active-bg);
+      color: var(--onecx-theme-onecx-theme-ui-accordion-header-active-color);
+    }
+    &:first-child {
+      border-start-start-radius: var(--th-accordion-border-radius);
+      border-start-end-radius: var(--th-accordion-border-radius);
+    }
+    &:last-child {
+      border-end-start-radius: var(--th-accordion-border-radius);
+      border-end-end-radius: var(--th-accordion-border-radius);
+    }
+    &:first-child > .p-accordionheader {
+      border-start-start-radius: var(--th-accordion-border-radius);
+      border-start-end-radius: var(--th-accordion-border-radius);
+    }
+    &:last-child > .p-accordionheader {
+      border-end-start-radius: var(--th-accordion-border-radius);
+      border-end-end-radius: var(--th-accordion-border-radius);
+    }
+  }
+}

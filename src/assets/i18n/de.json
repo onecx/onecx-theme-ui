@@ -135,6 +135,8 @@
       "COLORS.TOOLTIP": "Farbwerte des Themes",
       "EXTRAS": "Extras",
       "EXTRAS.TOOLTIP": "Zusätzliche Eigenschaften des Themes (Fonts, CSS, Iconsets etc.)",
+      "ICONS": "Icons",
+      "ICONS.TOOLTIP": "Iconsets verwalten",
       "INTERN": "Intern",
       "INTERN.TOOLTIP": "Interne Informationen",
       "PROPS": "Eigenschaften",
@@ -174,12 +176,12 @@
     "LOGO_SMALL": "Logo klein",
     "LOGO_URL": "Externe Logo URL",
     "DELETE": {
-      "OK": "Die Datei wurde erfolgreich gelöscht",
-      "NOK": "Die Datei wurde nicht erfolgreich gelöscht"
+      "OK": "Die Datei wurde erfolgreich gelöscht.",
+      "NOK": "Die Datei wurde nicht gelöscht."
     },
     "UPLOAD": {
-      "OK": "Die Datei wurde erfolgreich hochgeladen",
-      "NOK": "Die Datei wurde nicht erfolgreich hochgeladen"
+      "OK": "Die Datei wurde erfolgreich hochgeladen.",
+      "NOK": "Die Datei wurde nicht hochgeladen."
     },
     "CONSTRAINT": {
       "FILE_MISSING": "Keine Datei ausgewählt.",
@@ -198,6 +200,46 @@
       "REMOVE.URL": "Eintrag entfernen",
       "UPLOAD": "Bild auswählen und hochladen",
       "URL": "Als Alternative zum Hochladen kann hier eine URL zu einem Bild angegeben werden."
+    }
+  },
+  "ICONSET": {
+    "ADD": "Iconset hinzufügen",
+    "NO_DATA": "Keine Iconsets vorhanden",
+    "UPLOAD": {
+      "OK": "Das Iconset wurde erfolgreich hochgeladen",
+      "EXISTS": "Ein Iconset mit diesem Präfix existiert bereits. Bitte zuerst löschen, um eine neue Version hochzuladen.",
+      "MISSING.PREFIX": "Das Iconset enthält kein Präfix, dieser ist jedoch für die Identifizierung des Iconsets erforderlich.",
+      "NOK": "Ein Fehler ist aufgetreten. Das Iconset wurde nicht hochgeladen."
+    },
+    "DELETE": {
+      "OK": "Das Iconset wurde erfolgreich gelöscht",
+      "NOK": "Ein Fehler ist aufgetreten. Das Iconset wurde nicht gelöscht."
+    },
+    "TOOLTIPS": {
+      "ADD": "Iconset-Datei (JSON) auswählen und hochladen",
+      "COUNT": "Anzahl der verfügbaren Icons (Das Original Iconset enthält möglicherweise mehr Icons).",
+      "DELETE": "Iconset löschen (entfernt alle Icons, die nicht gesperrt sind)",
+      "VERSION": "Version des Iconsets"
+    },
+    "ICONS": {
+      "NO_DATA": "Keine Icons vorhanden",
+      "LOADING": "Icons werden geladen...",
+      "LOAD_ERROR": "Ein Fehler ist aufgetreten. Die Icons konnten nicht geladen werden.",
+      "DETAIL": {
+        "HINT": "Wählen Sie ein Icon aus, um dessen Details hier anzuzeigen.",
+        "ID": "ID",
+        "NAME": "Name",
+        "TYPE": "Typ",
+        "PREFIX": "Präfix",
+        "VERSION": "Version",
+        "PARENT": "Eltern",
+        "LOCKED": "Gesperrt",
+        "LOCKED_ON": "Gesperrt",
+        "LOCKED_OFF": "Nicht gesperrt",
+        "UPDATE_OK": "Das Icon wurde erfolgreich aktualisiert.",
+        "UPDATE_ERROR": "Ein Fehler ist aufgetreten. Das Icon konnte nicht aktualisiert werden.",
+        "SIZE": "Größe (Breite x Höhe)"
+      }
     }
   },
   "THEME": {
@@ -303,22 +345,28 @@
       "NOT_EXIST": "Routing nicht möglich da Ziel nicht korrekt konfiguriert. Applikation: {{product}}, Endpunkt: {{endpoint}}"
     },
     "HTTP_STATUS_0": {
-      "THEME": "Unbekanntes Problem beim Abrufen von Theme Daten - Bitte versuchen sie es noch einmal."
+      "ICONSETS": "Unbekanntes Problem beim Abrufen von IconSet Daten - Bitte versuchen Sie es noch einmal.",
+      "THEME": "Unbekanntes Problem beim Abrufen von Theme Daten - Bitte versuchen Sie es noch einmal."
     },
     "HTTP_STATUS_400": {
+      "ICONSETS": "Ihre Anfrage konnte nicht bearbeitet werden.",
       "THEME": "Ihre Anfrage konnte nicht bearbeitet werden."
     },
     "HTTP_STATUS_401": {
-      "THEME": "Sie sind nicht authorisiert um Themes zu sehen."
+      "ICONSETS": "Sie haben keine Berechtigung, IconSets zu sehen.",
+      "THEME": "Sie sind nicht authorisiert, Themes zu sehen."
     },
     "HTTP_STATUS_403": {
-      "THEME": "Sie haben keine Rechte um Themes zu sehen."
+      "ICONSETS": "Sie haben keine Berechtigung, IconSets zu sehen.",
+      "THEME": "Sie haben keine Berechtigung, Themes zu sehen."
     },
     "HTTP_STATUS_404": {
+      "ICONSETS": "IconSets konnten nicht gefunden werden.",
       "THEME": "Theme konnte nicht gefunden werden."
     },
     "HTTP_STATUS_500": {
-      "THEME": "Unbekanntes Server-Problem beim Abrufen von Theme Daten - Bitte versuchen sie es noch einmal."
+      "ICONSETS": "Unbekanntes Server-Problem beim Abrufen von IconSet Daten - Bitte versuchen Sie es noch einmal.",
+      "THEME": "Unbekanntes Server-Problem beim Abrufen von Theme Daten - Bitte versuchen Sie es noch einmal."
     }
   }
 }

@@ -1,0 +1,48 @@
+@if (!icon()) {
+  <p-message id="th_detail_icon_detail_hint" styleClass="m-1 w-fit" severity="info">
+    {{ 'ICONSET.ICONS.DETAIL.HINT' | translate }}
+  </p-message>
+} @else {
+  <div id="th_detail_icon_detail" class="mt-2 w-full flex flex-column gap-4">
+    <div class="flex flex-row justify-content-between align-items-center gap-3">
+      @if (svgSrc()) {
+        <img [src]="svgSrc()" [alt]="icon()?.name" width="40" height="40" class="mx-4" />
+      } @else {
+        <span class="pi pi-image text-2xl" aria-hidden="true"></span>
+      }
+      <p-togglebutton
+        id="th_detail_icon_detail_locked"
+        [formControl]="lockedControl"
+        [onIcon]="'pi pi-lock'"
+        [offIcon]="'pi pi-lock-open'"
+        [onLabel]="'ICONSET.ICONS.DETAIL.LOCKED_ON' | translate"
+        [offLabel]="'ICONSET.ICONS.DETAIL.LOCKED_OFF' | translate"
+        [ariaLabel]="'ICONSET.ICONS.DETAIL.LOCKED' | translate"
+        [pTooltip]="'ICONSET.ICONS.DETAIL.LOCKED' | translate"
+        tooltipPosition="top"
+        tooltipEvent="hover"
+      ></p-togglebutton>
+    </div>
+    @for (row of rows(); track row.id) {
+      @if (['name', 'version', 'parent', 'size'].includes(row.id)) {
+        <p-floatlabel variant="on">
+          <input
+            pInputText
+            type="text"
+            class="w-full text-responsive"
+            [id]="'th_detail_icon_detail_value_' + row.id"
+            [value]="row.value"
+            [disabled]="true"
+            [ariaLabel]="row.labelKey | translate"
+            [pTooltip]="row.labelKey | translate"
+            tooltipPosition="top"
+            tooltipEvent="hover"
+          />
+          <label [for]="'th_detail_icon_detail_value_' + row.id" aria-hidden="true">
+            {{ row.labelKey | translate }}
+          </label>
+        </p-floatlabel>
+      }
+    }
+  </div>
+}

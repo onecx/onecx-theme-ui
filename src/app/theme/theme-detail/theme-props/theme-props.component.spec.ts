@@ -71,7 +71,10 @@ describe('ThemePropsComponent', () => {
   beforeEach(() => {
     msgServiceSpy.success.calls.reset()
     msgServiceSpy.error.calls.reset()
-    // to spy data: refill with neutral data
+    // to spy data: refill with neutral data and reset call history
+    imgServiceSpy.deleteImage.calls.reset()
+    imgServiceSpy.getImage.calls.reset()
+    imgServiceSpy.uploadImage.calls.reset()
     imgServiceSpy.deleteImage.and.returnValue(of({}))
     imgServiceSpy.getImage.and.returnValue(of({}))
     imgServiceSpy.uploadImage.and.returnValue(of({}))
@@ -218,6 +221,14 @@ describe('ThemePropsComponent', () => {
 
         component.onRemoveImage(LogoRefType.Favicon)
         expect(component.bffUrl[LogoRefType.Favicon]).toBeUndefined()
+
+        // success message for every deleted image
+        expect(msgServiceSpy.success.calls.count()).toBe(3)
+        expect(msgServiceSpy.success).toHaveBeenCalledWith({ summaryKey: 'IMAGE.DELETE.OK' })
+        expect(msgServiceSpy.error).not.toHaveBeenCalled()
+        // only the standard logo triggers a header image reset
+        expect(emitSpy.calls.count()).toBe(1)
+        expect(emitSpy.calls.mostRecent().args).toEqual([undefined])
       })
 
       it('should not change state on delete image error', () => {
@@ -228,8 +239,47 @@ describe('ThemePropsComponent', () => {
 
         component.onRemoveImage(LogoRefType.Logo)
 
+        expect(imgServiceSpy.deleteImage).toHaveBeenCalledWith({ refId: validTheme.name, refType: LogoRefType.Logo })
         expect(component.bffUrl[LogoRefType.Logo]).toBe('some-logo-url')
         expect(console.error).toHaveBeenCalledWith('deleteImage', errorResponse)
+        expect(msgServiceSpy.error).toHaveBeenCalledWith({ summaryKey: 'IMAGE.DELETE.NOK' })
+        expect(msgServiceSpy.success).not.toHaveBeenCalled()
+      })
+
+      it('should show a success message when a non-logo image is deleted', () => {
+        imgServiceSpy.deleteImage.and.returnValue(of({}))
+        component.bffUrl[LogoRefType.Favicon] = 'some-favicon-url'
+
+        component.onRemoveImage(LogoRefType.Favicon)
+
+        expect(imgServiceSpy.deleteImage).toHaveBeenCalledWith({ refId: validTheme.name, refType: LogoRefType.Favicon })
+        expect(component.bffUrl[LogoRefType.Favicon]).toBeUndefined()
+        expect(msgServiceSpy.success).toHaveBeenCalledWith({ summaryKey: 'IMAGE.DELETE.OK' })
+        expect(msgServiceSpy.error).not.toHaveBeenCalled()
+      })
+
+      it('should not call the api nor any message when no image is loaded', () => {
+        // theme is set (from beforeEach), but no image is loaded for this type
+        component.bffUrl[LogoRefType.Logo] = undefined
+
+        component.onRemoveImage(LogoRefType.Logo)
+
+        expect(imgServiceSpy.deleteImage).not.toHaveBeenCalled()
+        expect(msgServiceSpy.success).not.toHaveBeenCalled()
+        expect(msgServiceSpy.error).not.toHaveBeenCalled()
+      })
+
+      it('should not call the api nor any message when the theme has no name', () => {
+        const themeWithoutName = { ...validTheme, name: undefined }
+        component.theme.set(themeWithoutName)
+        component.ngOnChanges({ theme: new SimpleChange(validTheme, themeWithoutName, true) })
+        component.bffUrl[LogoRefType.Logo] = 'some-logo-url'
+
+        component.onRemoveImage(LogoRefType.Logo)
+
+        expect(imgServiceSpy.deleteImage).not.toHaveBeenCalled()
+        expect(msgServiceSpy.success).not.toHaveBeenCalled()
+        expect(msgServiceSpy.error).not.toHaveBeenCalled()
       })
     })
 

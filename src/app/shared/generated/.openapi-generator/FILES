@@ -13,6 +13,7 @@ index.ts
 model/availableImageTypes.ts
 model/createThemeRequest.ts
 model/createThemeResponse.ts
+model/deleteIconSetResponse.ts
 model/eximTheme.ts
 model/exportThemeRequest.ts
 model/getIconSetsResponse.ts
@@ -21,6 +22,7 @@ model/getThemesResponse.ts
 model/icon.ts
 model/iconCriteria.ts
 model/iconListResponse.ts
+model/iconSet.ts
 model/image.ts
 model/imageInfo.ts
 model/importThemeResponse.ts
@@ -39,6 +41,7 @@ model/theme.ts
 model/themeOverride.ts
 model/themeSnapshot.ts
 model/themeUpdateCreate.ts
+model/updateIcon.ts
 model/updateThemeRequest.ts
 model/updateThemeResponse.ts
 param.ts

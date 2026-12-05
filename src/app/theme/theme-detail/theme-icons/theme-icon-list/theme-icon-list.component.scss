@@ -1,0 +1,32 @@
+:host {
+  /* hover color of the portal menu items (var(--p-menuitem-content-hover-background) = #eff5ff) */
+  --th-icon-tile-hover-bg: var(--p-menuitem-content-hover-background, #eff5ff);
+  --th-icon-tile-locked-bg: #ffdfdf;
+}
+
+.th-icon-detail {
+  box-shadow:
+    rgba(60, 64, 67, 0.3) 0px 1px 2px 0px,
+    rgba(60, 64, 67, 0.15) 0px 1px 3px 1px;
+}
+
+.th-icon-tile {
+  background-color: transparent;
+  border: none;
+  border: 2px dotted transparent;
+}
+
+.th-icon-tile.th-icon-tile-parent {
+  border-color: gray;
+  font-style: italic;
+}
+
+.th-icon-tile:not(.th-icon-tile-locked):hover,
+.th-icon-tile-selected:not(.th-icon-tile-locked) {
+  background-color: var(--th-icon-tile-hover-bg);
+}
+
+.th-icon-tile.th-icon-tile-locked,
+.th-icon-tile.th-icon-tile-locked.th-icon-tile-selected {
+  background-color: var(--th-icon-tile-locked-bg);
+}

@@ -1,25 +1,19 @@
 @if (isComponentDefined() === false) {
-  <p-message
-    severity="info"
-    id="th_detail_use_workspaces_using_theme_missing_component_message"
-    [text]="'DIALOG.WORKSPACES_USING_THEME.MISSING_COMPONENT' | translate"
-  ></p-message>
+  <p-message id="th_detail_use_workspaces_using_theme_missing_component_message" styleClass="m-2 w-fit" severity="info">
+    {{ 'DIALOG.WORKSPACES_USING_THEME.MISSING_COMPONENT' | translate }}
+  </p-message>
 } @else {
   @let loadingState = useLoadingState();
   @if (loadingState === 'loading' || loadingState === 'timeout') {
-    <p-message
-      severity="warn"
-      id="th_detail_use_workspaces_using_theme_loading_message"
-      [text]="'DIALOG.WORKSPACES_USING_THEME.' + loadingState.toUpperCase() | translate"
-    ></p-message>
+    <p-message id="th_detail_use_workspaces_using_theme_loading_message" styleClass="m-2 w-fit" severity="warn">
+      {{ 'DIALOG.WORKSPACES_USING_THEME.' + loadingState.toUpperCase() | translate }}
+    </p-message>
   } @else if (loadingState === 'ready') {
     @let workSpaces = workspaces();
     @if (workSpaces?.length === 0) {
-      <p-message
-        severity="info"
-        id="th_detail_use_workspaces_using_theme_unused_message"
-        [text]="'DIALOG.WORKSPACES_USING_THEME.UNUSED' | translate"
-      ></p-message>
+      <p-message id="th_detail_use_workspaces_using_theme_unused_message" styleClass="m-2 w-fit" severity="info">
+        {{ 'DIALOG.WORKSPACES_USING_THEME.UNUSED' | translate }}
+      </p-message>
     } @else {
       {{ 'DIALOG.WORKSPACES_USING_THEME.USED' | translate }}
       <ul class="ml-0 mt-2">

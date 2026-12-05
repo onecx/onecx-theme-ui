@@ -31,6 +31,7 @@ import { ExportThemeRequest, ImagesInternalAPIService, Theme, ThemesAPIService }
 import { ThemeApplyComponent } from './theme-apply/theme-apply.component'
 import { ThemeColorsComponent } from './theme-colors/theme-colors.component'
 import { ThemeExtraComponent } from './theme-extra/theme-extra.component'
+import { ThemeIconsComponent } from './theme-icons/theme-icons.component'
 import { ThemePropsComponent } from './theme-props/theme-props.component'
 import { ThemeUseComponent, Workspace } from './theme-use/theme-use.component'
 import { ThemeInternComponent } from './theme-intern/theme-intern.component'
@@ -66,7 +67,8 @@ export type Theme2 = Theme & { displayNameLimited: string | undefined }
     ThemeApplyComponent,
     ThemePropsComponent,
     ThemeColorsComponent,
-    ThemeExtraComponent
+    ThemeExtraComponent,
+    ThemeIconsComponent
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './theme-detail.component.html',
@@ -93,6 +95,8 @@ export class ThemeDetailComponent implements OnInit {
   public readonly themeUsedName = signal<string | undefined>(undefined)
   public readonly themeUsedByWorkspaces = signal<Workspace[]>([])
   public readonly themeUseLoadingState = signal<LoadingState>('initial')
+  // true as soon as the user selected the icons tab for the first time
+  public readonly iconsTabActivated = signal<boolean>(false)
   // signals: Combine the data from the sub components to a single theme object
   public readonly themeData = computed(() => this.computeThemeData())
   // signals: components
@@ -176,6 +180,7 @@ export class ThemeDetailComponent implements OnInit {
     this.themeUsedName.set(undefined)
     this.themeUseLoadingState.set('initial')
     this.themeUsedByWorkspaces.set([])
+    this.iconsTabActivated.set(false)
     this.getTheme()
   }
 
@@ -319,7 +324,8 @@ export class ThemeDetailComponent implements OnInit {
     if (theme) {
       this.showOperatorMessage = false
       this.selectedTabIndex = typeof tabValue === 'number' ? tabValue.toString() : tabValue
-      if (this.selectedTabIndex === '4') {
+      if (this.selectedTabIndex === '3') this.iconsTabActivated.set(true)
+      if (this.selectedTabIndex === '5') {
         this.startGettingThemeUseData(theme)
       }
     } else this.selectedTabIndex = '0'

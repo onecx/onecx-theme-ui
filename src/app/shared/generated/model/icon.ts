@@ -12,9 +12,16 @@
 
 
 export interface Icon { 
+    id?: string;
+    modificationCount?: number;
     name: string;
     type: string;
     body: string;
     parent?: string;
+    prefix?: string;
+    version?: string;
+    locked?: boolean;
+    width?: number;
+    height?: number;
 }
 
