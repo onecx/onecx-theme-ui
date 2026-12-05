@@ -6,7 +6,7 @@
   <div id="th_detail_icon_detail" class="mt-2 w-full flex flex-column gap-4">
     <div class="flex flex-row justify-content-between align-items-center gap-3">
       @if (svgSrc()) {
-        <img [src]="svgSrc()" [alt]="icon()?.name" width="32" height="32" class="mx-4" />
+        <img [src]="svgSrc()" [alt]="icon()?.name" width="40" height="40" class="mx-4" />
       } @else {
         <span class="pi pi-image text-2xl" aria-hidden="true"></span>
       }

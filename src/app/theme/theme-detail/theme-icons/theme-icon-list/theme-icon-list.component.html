@@ -5,15 +5,16 @@
 } @else {
   <div class="flex flex-column sm:flex-row justify-content-between gap-4">
     <div class="w-full flex flex-column justify-content-start">
-      <div id="th_detail_icons_list" class="flex flex-wrap gap-2">
+      <div id="th_detail_icons_list" class="flex flex-wrap gap-3">
         @for (tile of tiles(); track tile.name) {
           <button
             [id]="'th_detail_icons_list_item_' + tile.id"
-            class="w-6rem p-2 flex flex-column align-items-center border-round-md th-icon-tile cursor-pointer"
+            class="w-7rem p-1 flex flex-column align-items-center border-round-md th-icon-tile cursor-pointer"
             [class.th-icon-tile-selected]="isTileSelected(tile)"
             [class.th-icon-tile-locked]="tile.locked"
             [class.th-icon-tile-parent]="tile.parent"
             (click)="onIconClick(tile)"
+            (keydown.enter)="onIconClick(tile)"
             [attr.aria-label]="tile.name"
             [pTooltip]="tile.name"
             tooltipPosition="top"
@@ -39,7 +40,7 @@
         (onPageChange)="onPageChange($event)"
       ></p-paginator>
     </div>
-    <div class="th-icon-detail w-25rem p-3 h-full border-1 border-round-md border-200 th-icon-detail">
+    <div class="th-icon-detail w-25rem p-3 pt-1 h-full th-icon-detail">
       <app-theme-icon-detail [icon]="selectedIcon()" (lockedChange)="onLockedChange($event)"></app-theme-icon-detail>
     </div>
   </div>

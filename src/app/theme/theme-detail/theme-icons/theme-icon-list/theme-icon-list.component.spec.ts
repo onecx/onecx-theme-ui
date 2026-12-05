@@ -20,6 +20,7 @@ describe('ThemeIconListComponent', () => {
   }
 
   function setIcons(icons: Icon[]): void {
+    fixture.componentRef.instance['selectedIndex'].set(-1)
     fixture.componentRef.setInput('icons', icons)
     fixture.detectChanges()
   }
@@ -225,6 +226,18 @@ describe('ThemeIconListComponent', () => {
 
       expect(tile('i1').classList.contains('th-icon-tile-selected')).toBeFalse()
       expect(tile('i2').classList.contains('th-icon-tile-selected')).toBeFalse()
+    })
+
+    it('should deselect the icon on next click', () => {
+      setIcons(icons)
+
+      tile('i1').click()
+      fixture.detectChanges()
+      expect(tile('i1').classList.contains('th-icon-tile-selected')).toBeTrue()
+
+      tile('i1').click()
+      fixture.detectChanges()
+      expect(tile('i1').classList.contains('th-icon-tile-selected')).toBeFalse()
     })
   })
 })
