@@ -193,7 +193,7 @@ describe('ThemeIconsComponent', () => {
         iconCriteria: { prefix: 'mdi' }
       })
       expect(component.openPanels()).toEqual(['mdi'])
-      expect(fixture.nativeElement.querySelectorAll('app-theme-icon-list img').length).toBe(2)
+      expect(fixture.nativeElement.querySelectorAll('app-theme-icon-list img')).toHaveSize(2)
     })
 
     it('should not load the icons again when the panel is opened a second time', async () => {

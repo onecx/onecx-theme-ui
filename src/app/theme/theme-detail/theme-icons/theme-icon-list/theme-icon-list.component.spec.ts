@@ -49,7 +49,7 @@ describe('ThemeIconListComponent', () => {
     setIcons(createIcons(2))
 
     const items = fixture.nativeElement.querySelectorAll('[id^="th_detail_icons_list_item_"]')
-    expect(items.length).toBe(2)
+    expect(items).toHaveSize(2)
     expect(items[0].querySelector('img').getAttribute('src')).toContain('data:image/svg+xml')
     expect(items[0].textContent.trim()).toBe('icon0')
   })
@@ -94,7 +94,7 @@ describe('ThemeIconListComponent', () => {
   it('should show only the first page of the icons', () => {
     setIcons(createIcons(130))
 
-    expect(component.tiles().length).toBe(60)
+    expect(component.tiles()).toHaveSize(60)
     expect(fixture.nativeElement.querySelector('#th_detail_icons_list_paginator')).toBeTruthy()
   })
 
@@ -103,7 +103,7 @@ describe('ThemeIconListComponent', () => {
 
     component.onPageChange({ first: 120, rows: 60 })
 
-    expect(component.tiles().length).toBe(10)
+    expect(component.tiles()).toHaveSize(10)
     expect(component.tiles()[0].name).toBe('mdi:icon120')
   })
 

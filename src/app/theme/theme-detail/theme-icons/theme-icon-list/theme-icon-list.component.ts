@@ -17,6 +17,7 @@ export type IconTile = {
   name: string
   label: string
   locked: boolean
+  parent: string | undefined
   src: SafeUrl | undefined
 }
 
@@ -60,6 +61,7 @@ export class ThemeIconListComponent {
           name,
           label: name.slice(name.indexOf(':') + 1),
           locked: icon.locked === true,
+          parent: icon.parent,
           src: prepareSVGIconSrc(this.sanitizer, icon)
         }
       })
@@ -73,7 +75,7 @@ export class ThemeIconListComponent {
 
   // the clicked tile selects the icon and shows its details
   public onIconClick(tile: IconTile): void {
-    this.selectedIndex.set(tile.index)
+    this.selectedIndex.set(this.selectedIndex() === tile.index ? -1 : tile.index)
   }
 
   // whether the tile of the given index is the selected one

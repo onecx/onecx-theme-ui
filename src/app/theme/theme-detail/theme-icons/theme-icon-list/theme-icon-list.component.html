@@ -7,16 +7,13 @@
     <div class="w-full flex flex-column justify-content-start">
       <div id="th_detail_icons_list" class="flex flex-wrap gap-2">
         @for (tile of tiles(); track tile.name) {
-          <div
+          <button
             [id]="'th_detail_icons_list_item_' + tile.id"
-            class="w-6rem p-2 flex flex-column align-items-center cursor-pointer aborder-1 border-round-md th-icon-tile"
+            class="w-6rem p-2 flex flex-column align-items-center border-round-md th-icon-tile cursor-pointer"
             [class.th-icon-tile-selected]="isTileSelected(tile)"
             [class.th-icon-tile-locked]="tile.locked"
-            role="button"
-            tabindex="0"
+            [class.th-icon-tile-parent]="tile.parent"
             (click)="onIconClick(tile)"
-            (keydown.enter)="onIconClick(tile)"
-            (keydown.space)="onIconClick(tile)"
             [attr.aria-label]="tile.name"
             [pTooltip]="tile.name"
             tooltipPosition="top"
@@ -30,7 +27,7 @@
             <span class="mt-1 w-full text-center white-space-nowrap overflow-hidden text-xs text-overflow-ellipsis">
               {{ tile.label }}
             </span>
-          </div>
+          </button>
         }
       </div>
       <p-paginator
@@ -42,7 +39,7 @@
         (onPageChange)="onPageChange($event)"
       ></p-paginator>
     </div>
-    <div class="th-icon-detail w-25rem p-3 h-full border-1 border-round-md border-200">
+    <div class="th-icon-detail w-25rem p-3 h-full border-1 border-round-md border-200 th-icon-detail">
       <app-theme-icon-detail [icon]="selectedIcon()" (lockedChange)="onLockedChange($event)"></app-theme-icon-detail>
     </div>
   </div>
