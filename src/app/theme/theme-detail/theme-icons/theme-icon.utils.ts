@@ -27,5 +27,5 @@ export function prepareSVGIconSrc(sanitizer: DomSanitizer, icon: Icon): SafeUrl 
 
   const cleanSvg = DOMPurify.sanitize(rawSvg, { USE_PROFILES: { svg: true } })
 
-  return sanitizer.bypassSecurityTrustUrl('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(cleanSvg))
+  return sanitizer.bypassSecurityTrustUrl('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(cleanSvg)) // NOSONAR: sanitized via DOMPurify
 }
