@@ -32,16 +32,18 @@
                 tooltipPosition="top"
                 tooltipEvent="hover"
               >
-                {{ iconSet.iconCount }}
+                Icons: {{ iconSet.iconCount }}
               </span>
-              <span
-                [id]="'th_detail_icons_header_' + iconSet.prefix + '_version'"
-                [pTooltip]="'ICONSET.TOOLTIPS.VERSION' | translate"
-                tooltipPosition="top"
-                tooltipEvent="hover"
-              >
-                {{ iconSet.version }}
-              </span>
+              @if (iconSet.version) {
+                <span
+                  [id]="'th_detail_icons_header_' + iconSet.prefix + '_version'"
+                  [pTooltip]="'ICONSET.TOOLTIPS.VERSION' | translate"
+                  tooltipPosition="top"
+                  tooltipEvent="hover"
+                >
+                  Version: {{ iconSet.version }}
+                </span>
+              }
             </span>
             <p-button
               [id]="'th_detail_icons_action_delete_' + iconSet.prefix"

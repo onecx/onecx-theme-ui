@@ -60,6 +60,7 @@
     "@onecx/angular-webcomponents": "^6.27.0",
     "@onecx/integration-interface": "^6.27.0",
     "@webcomponents/webcomponentsjs": "^2.8.0",
+    "dompurify": "^3.5.1",
     "file-saver": "^2.0.5",
     "keycloak-js": "^25.0.6",
     "ngx-color": "^10.1.0",

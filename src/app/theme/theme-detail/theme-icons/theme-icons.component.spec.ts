@@ -142,7 +142,7 @@ describe('ThemeIconsComponent', () => {
     activate()
 
     expect(query('#th_detail_icons_header_mdi_name')?.textContent?.trim()).toBe('Material Design Icons')
-    expect(query('#th_detail_icons_header_mdi_version')?.textContent?.trim()).toBe('7.4.47')
+    expect(query('#th_detail_icons_header_mdi_version')?.textContent?.trim()).toBe('Version: 7.4.47')
     expect(query('#th_detail_icons_action_delete_mdi')).toBeTruthy()
     expect(query('#th_detail_icons_header_fa_name')?.textContent?.trim()).toBe('Font Awesome')
   })

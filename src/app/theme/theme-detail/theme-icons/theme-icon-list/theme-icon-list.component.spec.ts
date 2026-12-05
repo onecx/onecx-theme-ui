@@ -61,7 +61,7 @@ describe('ThemeIconListComponent', () => {
     const src = fixture.nativeElement.querySelector('img').getAttribute('src') as string
     const svg = decodeURIComponent(src.substring(src.indexOf(',') + 1))
     expect(svg).toBe(
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="448" height="512"><path d="M0 0"/></svg>'
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16"><path d="M0 0"></path></svg>'
     )
   })
 

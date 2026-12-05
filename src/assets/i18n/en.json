@@ -217,8 +217,8 @@
     },
     "TOOLTIPS": {
       "ADD": "Select an Iconset file (JSON) and upload it",
-      "COUNT": "Number of icons in the Iconset",
-      "DELETE": "Delete Iconset",
+      "COUNT": "Number of available icons (The original Iconset may contain more icons).",
+      "DELETE": "Delete Iconset (will remove all icons which are not locked)",
       "VERSION": "Version of the Iconset"
     },
     "ICONS": {
