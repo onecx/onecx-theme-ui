@@ -135,8 +135,8 @@
       "COLORS.TOOLTIP": "Color values of the Theme",
       "EXTRAS": "Extras",
       "EXTRAS.TOOLTIP": "Additional properties of the Theme (Fonts, CSS, Iconsets etc.)",
-      "ICONSETS": "Iconsets",
-      "ICONSETS.TOOLTIP": "Manage Iconsets",
+      "ICONS": "Icons",
+      "ICONS.TOOLTIP": "Manage Iconsets",
       "INTERN": "Internal",
       "INTERN.TOOLTIP": "Internal information",
       "PROPS": "Properties",
@@ -208,6 +208,7 @@
     "UPLOAD": {
       "OK": "The Iconset was uploaded successfully",
       "EXISTS": "An Iconset with this prefix already exists. Delete it first to upload a new version.",
+      "MISSING.PREFIX": "The Iconset does not contain a prefix, but this is essential for identifying the Iconset.",
       "NOK": "An error has occurred. The Iconset was not uploaded."
     },
     "DELETE": {
@@ -216,7 +217,29 @@
     },
     "TOOLTIPS": {
       "ADD": "Select an Iconset file (JSON) and upload it",
-      "DELETE": "Delete Iconset"
+      "COUNT": "Number of icons in the Iconset",
+      "DELETE": "Delete Iconset",
+      "VERSION": "Version of the Iconset"
+    },
+    "ICONS": {
+      "NO_DATA": "No Icons available",
+      "LOADING": "Loading Icons...",
+      "LOAD_ERROR": "An error has occurred. The Icons could not be loaded.",
+      "DETAIL": {
+        "HINT": "Select an icon to display its details here.",
+        "ID": "ID",
+        "NAME": "Name",
+        "TYPE": "Type",
+        "PREFIX": "Prefix",
+        "VERSION": "Version",
+        "PARENT": "Parent",
+        "LOCKED": "Locked",
+        "LOCKED_ON": "Locked",
+        "LOCKED_OFF": "Unlocked",
+        "UPDATE_OK": "The icon was updated successfully.",
+        "UPDATE_ERROR": "An error has occurred. The icon could not be updated.",
+        "SIZE": "Size (width x height)"
+      }
     }
   },
   "THEME": {
@@ -322,21 +345,27 @@
       "NOT_EXIST": "Routing not possible because target is not configured correctly. Application: {{product}}, Endpoint: {{endpoint}}"
     },
     "HTTP_STATUS_0": {
+      "ICONSETS": "Unknown problem retrieving IconSet data - please try again.",
       "THEME": "Unknown problem retrieving Theme data - please try again."
     },
     "HTTP_STATUS_400": {
+      "ICONSETS": "Your request could not be processed.",
       "THEME": "Your request could not be processed."
     },
     "HTTP_STATUS_401": {
+      "ICONSETS": "You have no permissions to see IconSets.",
       "THEME": "You are not authorized to see Themes."
     },
     "HTTP_STATUS_403": {
+      "ICONSETS": "You have no permissions to see IconSets.",
       "THEME": "You have no permissions to see Themes."
     },
     "HTTP_STATUS_404": {
+      "ICONSETS": "IconSets could not be found.",
       "THEME": "Theme could not be found."
     },
     "HTTP_STATUS_500": {
+      "ICONSETS": "Unknown server problem retrieving IconSet data - please try again.",
       "THEME": "Unknown server problem retrieving Theme data - please try again."
     }
   }

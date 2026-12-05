@@ -1,6 +1,7 @@
 export * from './availableImageTypes';
 export * from './createThemeRequest';
 export * from './createThemeResponse';
+export * from './deleteIconSetResponse';
 export * from './eximTheme';
 export * from './exportThemeRequest';
 export * from './getIconSetsResponse';
@@ -27,5 +28,6 @@ export * from './theme';
 export * from './themeOverride';
 export * from './themeSnapshot';
 export * from './themeUpdateCreate';
+export * from './updateIcon';
 export * from './updateThemeRequest';
 export * from './updateThemeResponse';

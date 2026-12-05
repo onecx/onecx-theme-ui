@@ -59,12 +59,12 @@
         <p-tab
           value="3"
           [disabled]="changeMode !== 'VIEW'"
-          [ariaLabel]="'DIALOG.TABS.ICONSETS' | translate"
-          [pTooltip]="'DIALOG.TABS.ICONSETS.TOOLTIP' | translate"
+          [ariaLabel]="'DIALOG.TABS.ICONS' | translate"
+          [pTooltip]="'DIALOG.TABS.ICONS.TOOLTIP' | translate"
           tooltipPosition="top"
           tooltipEvent="hover"
         >
-          {{ 'DIALOG.TABS.ICONSETS' | translate }}
+          {{ 'DIALOG.TABS.ICONS' | translate }}
         </p-tab>
         <p-tab
           value="4"
@@ -168,9 +168,11 @@
           }
         </p-tabpanel>
 
-        <!-- ICONSETS -->
+        <!-- ICONS -->
         <p-tabpanel value="3">
-          <app-theme-iconsets [themeName]="theme()?.name" [activated]="iconsetsTabActivated()"></app-theme-iconsets>
+          <div class="mt-2">
+            <app-theme-icons [themeName]="theme()?.name" [activated]="iconsTabActivated()"></app-theme-icons>
+          </div>
         </p-tabpanel>
 
         <!-- THEME VARIABLES -->

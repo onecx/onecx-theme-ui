@@ -1,0 +1,49 @@
+@if (icons().length === 0) {
+  <p-message id="th_detail_icons_list_no_data_message" styleClass="m-3 w-fit" severity="info">
+    {{ 'ICONSET.ICONS.NO_DATA' | translate }}
+  </p-message>
+} @else {
+  <div class="flex flex-column sm:flex-row justify-content-between gap-4">
+    <div class="w-full flex flex-column justify-content-start">
+      <div id="th_detail_icons_list" class="flex flex-wrap gap-2">
+        @for (tile of tiles(); track tile.name) {
+          <div
+            [id]="'th_detail_icons_list_item_' + tile.id"
+            class="w-6rem p-2 flex flex-column align-items-center cursor-pointer aborder-1 border-round-md th-icon-tile"
+            [class.th-icon-tile-selected]="isTileSelected(tile)"
+            [class.th-icon-tile-locked]="tile.locked"
+            role="button"
+            tabindex="0"
+            (click)="onIconClick(tile)"
+            (keydown.enter)="onIconClick(tile)"
+            (keydown.space)="onIconClick(tile)"
+            [attr.aria-label]="tile.name"
+            [pTooltip]="tile.name"
+            tooltipPosition="top"
+            tooltipEvent="hover"
+          >
+            @if (tile.src) {
+              <img [src]="tile.src" [alt]="tile.name" width="32" height="32" />
+            } @else {
+              <span class="pi pi-image text-2xl" aria-hidden="true"></span>
+            }
+            <span class="mt-1 w-full text-center white-space-nowrap overflow-hidden text-xs text-overflow-ellipsis">
+              {{ tile.label }}
+            </span>
+          </div>
+        }
+      </div>
+      <p-paginator
+        id="th_detail_icons_list_paginator"
+        [rows]="rows()"
+        [first]="first()"
+        [totalRecords]="icons().length"
+        [alwaysShow]="false"
+        (onPageChange)="onPageChange($event)"
+      ></p-paginator>
+    </div>
+    <div class="th-icon-detail w-25rem p-3 h-full border-1 border-round-md border-200">
+      <app-theme-icon-detail [icon]="selectedIcon()" (lockedChange)="onLockedChange($event)"></app-theme-icon-detail>
+    </div>
+  </div>
+}

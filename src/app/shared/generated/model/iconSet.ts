@@ -13,6 +13,11 @@
 
 export interface IconSet { 
     refId: string;
+    name?: string;
     prefix: string;
+    version?: string;
+    width?: number;
+    height?: number;
+    iconCount?: number;
 }
 

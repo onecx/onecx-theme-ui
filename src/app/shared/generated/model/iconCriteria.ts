@@ -13,6 +13,7 @@
 
 export interface IconCriteria { 
     prefix?: string;
-    names: Array<string>;
+    names?: Array<string>;
+    locked?: boolean;
 }
 

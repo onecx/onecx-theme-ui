@@ -390,16 +390,16 @@ describe('ThemeDetailComponent', () => {
       expect(component.selectedTabIndex).toBe('0')
     })
 
-    it('should activate the iconsets tab when tabIndex is 3', () => {
+    it('should activate the icons tab when tabIndex is 3', () => {
       component.onTabChange('3', theme)
 
-      expect(component.iconsetsTabActivated()).toBeTrue()
+      expect(component.iconsTabActivated()).toBeTrue()
     })
 
-    it('should not activate the iconsets tab when tabIndex is not 3', () => {
+    it('should not activate the icons tab when tabIndex is not 3', () => {
       component.onTabChange('1', theme)
 
-      expect(component.iconsetsTabActivated()).toBeFalse()
+      expect(component.iconsTabActivated()).toBeFalse()
     })
   })
 
