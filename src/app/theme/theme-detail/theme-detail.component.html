@@ -58,6 +58,7 @@
         </p-tab>
         <p-tab
           value="3"
+          *ocxIfPermission="'ICONSET#VIEW'"
           [disabled]="changeMode !== 'VIEW'"
           [ariaLabel]="'DIALOG.TABS.ICONS' | translate"
           [pTooltip]="'DIALOG.TABS.ICONS.TOOLTIP' | translate"

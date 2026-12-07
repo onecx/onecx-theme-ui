@@ -11,6 +11,7 @@
         <span class="pi pi-image text-2xl" aria-hidden="true"></span>
       }
       <p-togglebutton
+        *ocxIfPermission="'ICON#EDIT'"
         id="th_detail_icon_detail_locked"
         [formControl]="lockedControl"
         [onIcon]="'pi pi-lock'"
@@ -26,11 +27,12 @@
     @for (row of rows(); track row.id) {
       @if (['name', 'version', 'parent', 'size'].includes(row.id)) {
         <p-floatlabel variant="on">
+          @let parentClass = row.id === 'parent' && icon()?.parent ? 'th-icon-detail-parent' : '';
           <input
             pInputText
             type="text"
-            class="w-full text-responsive"
             [id]="'th_detail_icon_detail_value_' + row.id"
+            [class]="'w-full text-responsive ' + parentClass"
             [value]="row.value"
             [disabled]="true"
             [ariaLabel]="row.labelKey | translate"

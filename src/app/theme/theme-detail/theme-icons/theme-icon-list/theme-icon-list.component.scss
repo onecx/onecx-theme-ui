@@ -1,7 +1,7 @@
-:host {
-  /* hover color of the portal menu items (var(--p-menuitem-content-hover-background) = #eff5ff) */
+:host ::ng-deep {
+  --th-icon-tile-bg: #eff5ff;
   --th-icon-tile-hover-bg: var(--p-menuitem-content-hover-background, #eff5ff);
-  --th-icon-tile-locked-bg: #ffdfdf;
+  --th-icon-tile-locked-bg: #ffefef;
 }
 
 .th-icon-detail {
@@ -12,8 +12,7 @@
 
 .th-icon-tile {
   background-color: transparent;
-  border: none;
-  border: 2px dotted transparent;
+  border: 1px dashed transparent;
 }
 
 .th-icon-tile.th-icon-tile-parent {

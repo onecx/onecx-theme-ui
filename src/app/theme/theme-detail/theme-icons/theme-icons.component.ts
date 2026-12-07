@@ -8,6 +8,7 @@ import { ButtonModule } from 'primeng/button'
 import { MessageModule } from 'primeng/message'
 import { TooltipModule } from 'primeng/tooltip'
 
+import { AngularAcceleratorModule } from '@onecx/angular-accelerator'
 import { PortalMessageService } from '@onecx/angular-integration-interface'
 
 import { Icon, IconSet, IconsInternalAPIService } from 'src/app/shared/generated'
@@ -18,7 +19,15 @@ import { ThemeIconListComponent } from './theme-icon-list/theme-icon-list.compon
 @Component({
   selector: 'app-theme-icons',
   standalone: true,
-  imports: [AccordionModule, ButtonModule, MessageModule, ThemeIconListComponent, TooltipModule, TranslateModule],
+  imports: [
+    AngularAcceleratorModule,
+    AccordionModule,
+    ButtonModule,
+    MessageModule,
+    ThemeIconListComponent,
+    TooltipModule,
+    TranslateModule
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './theme-icons.component.html',
   styleUrls: ['./theme-icons.component.scss']
@@ -93,7 +102,10 @@ export class ThemeIconsComponent {
         next: (response) => this.iconsByPrefix.update((icons) => ({ ...icons, [prefix]: response.icons ?? [] })),
         error: (err) => {
           console.error('findIconsByCriteria', err)
-          this.msgService.error({ summaryKey: 'ICONSET.ICONS.LOAD_ERROR' })
+          this.msgService.error({
+            summaryKey: 'ICONSET.ICONS.LOAD_ERROR',
+            detailKey: 'EXCEPTIONS.HTTP_STATUS_' + Utils.mapping_error_status(err.status) + '.ICONSETS'
+          })
         }
       })
   }
@@ -111,6 +123,7 @@ export class ThemeIconsComponent {
     this.openPanels().forEach((prefix) => this.loadIcons(prefix))
   }
 
+  // Upload a new icon set
   public onFileSelected(ev: Event): void {
     const input = ev.target as HTMLInputElement
     const file = input.files?.[0]
@@ -126,7 +139,10 @@ export class ThemeIconsComponent {
       error: (err) => {
         console.error('uploadIconSet', err)
         const alreadyExists = err?.error?.errorCode === 'ICONSET_ALREADY_EXISTS'
-        this.msgService.error({ summaryKey: alreadyExists ? 'ICONSET.UPLOAD.EXISTS' : 'ICONSET.UPLOAD.NOK' })
+        this.msgService.error({
+          summaryKey: alreadyExists ? 'ICONSET.UPLOAD.EXISTS' : 'ICONSET.UPLOAD.NOK',
+          detailKey: 'EXCEPTIONS.HTTP_STATUS_' + Utils.mapping_error_status(err.status) + '.ICONSETS'
+        })
       }
     })
   }
@@ -141,7 +157,10 @@ export class ThemeIconsComponent {
       },
       error: (err) => {
         console.error('deleteIconSetByRefIdAndPrefix', err)
-        this.msgService.error({ summaryKey: 'ICONSET.DELETE.NOK' })
+        this.msgService.error({
+          summaryKey: 'ICONSET.DELETE.NOK',
+          detailKey: 'EXCEPTIONS.HTTP_STATUS_' + Utils.mapping_error_status(err.status) + '.ICONSETS'
+        })
       }
     })
   }
@@ -164,7 +183,10 @@ export class ThemeIconsComponent {
       },
       error: (err) => {
         console.error('updateIcon', err)
-        this.msgService.error({ summaryKey: 'ICONSET.ICONS.DETAIL.UPDATE_ERROR' })
+        this.msgService.error({
+          summaryKey: 'ICONSET.ICONS.DETAIL.UPDATE_NOK',
+          detailKey: 'EXCEPTIONS.HTTP_STATUS_' + Utils.mapping_error_status(err.status) + '.ICON'
+        })
       }
     })
   }

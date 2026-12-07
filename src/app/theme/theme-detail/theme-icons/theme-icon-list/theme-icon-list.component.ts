@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, output, signal } from '@angular/core'
+import { ChangeDetectionStrategy, Component, computed, inject, input, output, signal, OnInit } from '@angular/core'
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser'
 import { TranslateModule } from '@ngx-translate/core'
 
@@ -10,6 +10,8 @@ import { Icon } from 'src/app/shared/generated'
 
 import { ThemeIconDetailComponent } from '../theme-icon-detail/theme-icon-detail.component'
 import { prepareSVGIconSrc } from '../theme-icon.utils'
+import { UserService } from '@onecx/angular-integration-interface'
+import { AngularAcceleratorModule } from '@onecx/angular-accelerator'
 
 export type IconTile = {
   index: number
@@ -24,17 +26,27 @@ export type IconTile = {
 @Component({
   selector: 'app-theme-icon-list',
   standalone: true,
-  imports: [MessageModule, PaginatorModule, ThemeIconDetailComponent, TooltipModule, TranslateModule],
+  imports: [
+    MessageModule,
+    PaginatorModule,
+    ThemeIconDetailComponent,
+    TooltipModule,
+    TranslateModule,
+    AngularAcceleratorModule
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './theme-icon-list.component.html',
   styleUrls: ['./theme-icon-list.component.scss']
 })
-export class ThemeIconListComponent {
+export class ThemeIconListComponent implements OnInit {
+  private readonly userService = inject(UserService)
   private readonly sanitizer = inject(DomSanitizer)
   // signals
   public readonly icons = input<Icon[]>([])
   public readonly rows = signal(60)
   public readonly first = signal(0)
+  public readonly hasViewPermission = signal(false)
+  public readonly hasEditPermission = signal(false)
   // index of the selected icon inside icons() (-1 when none is selected)
   private readonly selectedIndex = signal(-1)
   // the selected icon, used to show its details
@@ -67,6 +79,15 @@ export class ThemeIconListComponent {
       })
       .sort((a, b) => a.name.localeCompare(b.name))
   )
+
+  public ngOnInit() {
+    this.initPermissions()
+  }
+
+  private async initPermissions(): Promise<void> {
+    this.hasViewPermission.set(await this.userService.hasPermission('ICON#VIEW'))
+    this.hasEditPermission.set(await this.userService.hasPermission('ICON#EDIT'))
+  }
 
   public onPageChange(event: PaginatorState): void {
     this.first.set(event.first ?? 0)

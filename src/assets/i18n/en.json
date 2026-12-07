@@ -233,11 +233,11 @@
         "PREFIX": "Prefix",
         "VERSION": "Version",
         "PARENT": "Parent",
-        "LOCKED": "Locked",
-        "LOCKED_ON": "Locked",
-        "LOCKED_OFF": "Unlocked",
+        "LOCKED": "Pinned",
+        "LOCKED_ON": "Pinned",
+        "LOCKED_OFF": "Unpinned",
         "UPDATE_OK": "The icon was updated successfully.",
-        "UPDATE_ERROR": "An error has occurred. The icon could not be updated.",
+        "UPDATE_NOK": "An error has occurred. The icon could not be updated.",
         "SIZE": "Size (width x height)"
       }
     }
@@ -353,12 +353,14 @@
       "THEME": "Your request could not be processed."
     },
     "HTTP_STATUS_401": {
-      "ICONSETS": "You have no permissions to see IconSets.",
+      "ICONSETS": "You are not authorized to see IconSets.",
       "THEME": "You are not authorized to see Themes."
     },
     "HTTP_STATUS_403": {
-      "ICONSETS": "You have no permissions to see IconSets.",
-      "THEME": "You have no permissions to see Themes."
+      "ICONSETS_READ": "You have no permissions to see IconSets.",
+      "ICONSETS_WRITE": "You have no permissions to modify IconSets.",
+      "ICONSETS_DELETE": "You have no permissions to delete IconSets.",
+      "THEME": "You have no permissions to see or modify Themes."
     },
     "HTTP_STATUS_404": {
       "ICONSETS": "IconSets could not be found.",
