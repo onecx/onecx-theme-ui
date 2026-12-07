@@ -9,7 +9,7 @@ import { InputTextModule } from 'primeng/inputtext'
 import { ToggleButtonModule } from 'primeng/togglebutton'
 import { TooltipModule } from 'primeng/tooltip'
 
-import { AngularAcceleratorPrimeNgModule } from '@onecx/angular-accelerator'
+import { AngularAcceleratorPrimeNgModule, AngularAcceleratorModule } from '@onecx/angular-accelerator'
 
 import { Icon } from 'src/app/shared/generated'
 import { prepareSVGIconSrc } from '../theme-icon.utils'
@@ -26,7 +26,8 @@ type DetailRow = { id: string; labelKey: string; value: string }
     FloatLabelModule,
     InputTextModule,
     ToggleButtonModule,
-    TooltipModule
+    TooltipModule,
+    AngularAcceleratorModule
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './theme-icon-detail.component.html',

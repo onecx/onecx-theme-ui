@@ -1,3 +1,7 @@
 :host {
   --p-togglebutton-checked-background: var(--th-icon-tile-locked-bg);
+
+  .p-inputtext:disabled.th-icon-detail-parent {
+    background-color: var(--th-icon-tile-bg, #eff5ff);
+  }
 }

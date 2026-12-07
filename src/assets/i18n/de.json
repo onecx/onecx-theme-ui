@@ -218,7 +218,7 @@
     "TOOLTIPS": {
       "ADD": "Iconset-Datei (JSON) auswählen und hochladen",
       "COUNT": "Anzahl der verfügbaren Icons (Das Original Iconset enthält möglicherweise mehr Icons).",
-      "DELETE": "Iconset löschen (entfernt alle Icons, die nicht gesperrt sind)",
+      "DELETE": "Iconset löschen (entfernt alle Icons, die nicht fixiert sind)",
       "VERSION": "Version des Iconsets"
     },
     "ICONS": {
@@ -233,11 +233,13 @@
         "PREFIX": "Präfix",
         "VERSION": "Version",
         "PARENT": "Eltern",
-        "LOCKED": "Gesperrt",
-        "LOCKED_ON": "Gesperrt",
-        "LOCKED_OFF": "Nicht gesperrt",
+        "LOCKED": "Fixiert?",
+        "LOCKED_ON": "fixiert",
+        "LOCKED_ON.TOOLTIP": "Das Icon ist fixiert und wird beim Entfernen des Iconsets nicht gelöscht.",
+        "LOCKED_OFF": "frei",
+        "LOCKED_OFF.TOOLTIP": "Das Icon ist nicht fixiert und wird beim Entfernen des Iconsets gelöscht.",
         "UPDATE_OK": "Das Icon wurde erfolgreich aktualisiert.",
-        "UPDATE_ERROR": "Ein Fehler ist aufgetreten. Das Icon konnte nicht aktualisiert werden.",
+        "UPDATE_NOK": "Ein Fehler ist aufgetreten. Das Icon konnte nicht aktualisiert werden.",
         "SIZE": "Größe (Breite x Höhe)"
       }
     }
@@ -345,26 +347,32 @@
       "NOT_EXIST": "Routing nicht möglich da Ziel nicht korrekt konfiguriert. Applikation: {{product}}, Endpunkt: {{endpoint}}"
     },
     "HTTP_STATUS_0": {
+      "ICON": "Unbekanntes Problem beim Abrufen von Icon Daten - Bitte versuchen Sie es noch einmal.",
       "ICONSETS": "Unbekanntes Problem beim Abrufen von IconSet Daten - Bitte versuchen Sie es noch einmal.",
       "THEME": "Unbekanntes Problem beim Abrufen von Theme Daten - Bitte versuchen Sie es noch einmal."
     },
     "HTTP_STATUS_400": {
+      "ICON": "Ihre Anfrage konnte nicht bearbeitet werden.",
       "ICONSETS": "Ihre Anfrage konnte nicht bearbeitet werden.",
       "THEME": "Ihre Anfrage konnte nicht bearbeitet werden."
     },
     "HTTP_STATUS_401": {
-      "ICONSETS": "Sie haben keine Berechtigung, IconSets zu sehen.",
+      "ICON": "Sie sind nicht authorisiert um Icons zu sehen oder zu verändern.",
+      "ICONSETS": "Sie sind nicht authorisiert, IconSets zu sehen.",
       "THEME": "Sie sind nicht authorisiert, Themes zu sehen."
     },
     "HTTP_STATUS_403": {
-      "ICONSETS": "Sie haben keine Berechtigung, IconSets zu sehen.",
-      "THEME": "Sie haben keine Berechtigung, Themes zu sehen."
+      "ICON": "Sie haben keine Berechtigung um Icons zu sehen oder zu verändern.",
+      "ICONSETS": "Sie haben keine Berechtigung um IconSets zu sehen oder zu verändern.",
+      "THEME": "Sie haben keine Berechtigung um Themes zu sehen oder zu verändern."
     },
     "HTTP_STATUS_404": {
+      "ICON": "Icon konnten nicht gefunden werden.",
       "ICONSETS": "IconSets konnten nicht gefunden werden.",
       "THEME": "Theme konnte nicht gefunden werden."
     },
     "HTTP_STATUS_500": {
+      "ICON": "Unbekanntes Server-Problem beim Abrufen von Icon Daten - Bitte versuchen Sie es noch einmal.",
       "ICONSETS": "Unbekanntes Server-Problem beim Abrufen von IconSet Daten - Bitte versuchen Sie es noch einmal.",
       "THEME": "Unbekanntes Server-Problem beim Abrufen von Theme Daten - Bitte versuchen Sie es noch einmal."
     }

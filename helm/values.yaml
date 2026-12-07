@@ -54,6 +54,14 @@ app:
       enabled: true
       spec:
         permissions:
+          ICON:
+            EDIT: Edit icon
+            VIEW: View mode for icon
+          ICONSET:
+            CREATE: Create iconset
+            DELETE: Delete iconset
+            EDIT: Edit iconset
+            VIEW: View mode for iconset
           THEME:
             CREATE: Create theme
             DELETE: Delete theme

@@ -46,6 +46,7 @@
               }
             </span>
             <p-button
+              *ocxIfPermission="'ICONSET#DELETE'"
               [id]="'th_detail_icons_action_delete_' + iconSet.prefix"
               icon="pi pi-trash"
               class="action-button p-button-icon-only"
@@ -75,25 +76,27 @@
     }
   </p-accordion>
 
-  <!-- helper input because p-button cannot open the file dialog by itself -->
-  <input
-    #fileUpload
-    id="th_detail_icons_upload_input"
-    hidden
-    type="file"
-    accept=".json,application/json"
-    (change)="onFileSelected($event)"
-  />
-  <label class="hidden" for="th_detail_icons_upload_input" aria-hidden="true"> exists only for Sonar report </label>
-  <p-button
-    id="th_detail_icons_action_add"
-    class="action-button block mt-3"
-    icon="pi pi-plus"
-    [label]="'ICONSET.ADD' | translate"
-    (onClick)="fileUpload.click()"
-    [ariaLabel]="'ICONSET.TOOLTIPS.ADD' | translate"
-    [pTooltip]="'ICONSET.TOOLTIPS.ADD' | translate"
-    tooltipPosition="top"
-    tooltipEvent="hover"
-  ></p-button>
+  <ng-container *ocxIfPermission="'ICONSET#CREATE'">
+    <!-- helper input because p-button cannot open the file dialog by itself -->
+    <input
+      #fileUpload
+      id="th_detail_icons_upload_input"
+      hidden
+      type="file"
+      accept=".json,application/json"
+      (change)="onFileSelected($event)"
+    />
+    <label class="hidden" for="th_detail_icons_upload_input" aria-hidden="true"> exists only for Sonar report </label>
+    <p-button
+      id="th_detail_icons_action_add"
+      class="action-button block mt-3"
+      icon="pi pi-plus"
+      [label]="'ICONSET.ADD' | translate"
+      (onClick)="fileUpload.click()"
+      [ariaLabel]="'ICONSET.TOOLTIPS.ADD' | translate"
+      [pTooltip]="'ICONSET.TOOLTIPS.ADD' | translate"
+      tooltipPosition="top"
+      tooltipEvent="hover"
+    ></p-button>
+  </ng-container>
 }

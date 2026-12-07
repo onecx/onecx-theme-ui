@@ -1,6 +1,13 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing'
+import { provideHttpClient } from '@angular/common/http'
+import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { provideNoopAnimations } from '@angular/platform-browser/animations'
+import { TranslateModule } from '@ngx-translate/core'
 import { TranslateTestingModule } from 'ngx-translate-testing'
+import { BehaviorSubject } from 'rxjs'
+
+import { UserService } from '@onecx/angular-integration-interface'
+import { provideAlwaysGrantPermissionChecker } from '@onecx/angular-utils'
 
 import { Icon } from 'src/app/shared/generated'
 
@@ -9,6 +16,14 @@ import { ThemeIconListComponent } from './theme-icon-list.component'
 describe('ThemeIconListComponent', () => {
   let component: ThemeIconListComponent
   let fixture: ComponentFixture<ThemeIconListComponent>
+
+  // the component resolves ICON#VIEW/ICON#EDIT via UserService.hasPermission and the detail pane is
+  // gated by *ocxIfPermission, so grant everything; lang$ feeds the accelerator's factories
+  // (DynamicLocaleId, app initializer, TranslationConnectionService)
+  const userServiceSpy = {
+    hasPermission: jasmine.createSpy('hasPermission').and.resolveTo(true),
+    lang$: new BehaviorSubject<string>('en')
+  } as unknown as UserService
 
   function createIcons(count: number): Icon[] {
     return Array.from({ length: count }, (_, i) => ({
@@ -19,9 +34,13 @@ describe('ThemeIconListComponent', () => {
     }))
   }
 
-  function setIcons(icons: Icon[]): void {
+  // the permission checks (*ocxIfPermission, hasViewPermission) resolve asynchronously, so wait
+  // for stability before asserting on the rendered result
+  async function setIcons(icons: Icon[]): Promise<void> {
     fixture.componentRef.instance['selectedIndex'].set(-1)
     fixture.componentRef.setInput('icons', icons)
+    fixture.detectChanges()
+    await fixture.whenStable()
     fixture.detectChanges()
   }
 
@@ -29,12 +48,21 @@ describe('ThemeIconListComponent', () => {
     await TestBed.configureTestingModule({
       imports: [
         ThemeIconListComponent,
+        // TranslateModule.forRoot() puts TranslateStore + TranslateService into the root injector, where
+        // the accelerator's eager TranslationConnectionService initializer resolves them
+        TranslateModule.forRoot(),
         TranslateTestingModule.withTranslations({
           de: require('src/assets/i18n/de.json'),
           en: require('src/assets/i18n/en.json')
         }).withDefaultLanguage('en')
       ],
-      providers: [provideNoopAnimations()]
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideNoopAnimations(),
+        provideAlwaysGrantPermissionChecker(),
+        { provide: UserService, useValue: userServiceSpy }
+      ]
     }).compileComponents()
 
     fixture = TestBed.createComponent(ThemeIconListComponent)
@@ -42,12 +70,15 @@ describe('ThemeIconListComponent', () => {
     fixture.detectChanges()
   })
 
-  it('should display a hint when there are no icons', () => {
+  it('should display a hint when there are no icons', async () => {
+    await fixture.whenStable()
+    fixture.detectChanges()
+
     expect(fixture.nativeElement.querySelector('#th_detail_icons_list_no_data_message')).toBeTruthy()
   })
 
-  it('should display a tile with image and label without prefix for each icon', () => {
-    setIcons(createIcons(2))
+  it('should display a tile with image and label without prefix for each icon', async () => {
+    await setIcons(createIcons(2))
 
     const items = fixture.nativeElement.querySelectorAll('[id^="th_detail_icons_list_item_"]')
     expect(items).toHaveSize(2)
@@ -55,8 +86,8 @@ describe('ThemeIconListComponent', () => {
     expect(items[0].textContent.trim()).toBe('icon0')
   })
 
-  it('should wrap the icon body into an svg', () => {
-    setIcons(createIcons(1))
+  it('should wrap the icon body into an svg', async () => {
+    await setIcons(createIcons(1))
 
     const src = fixture.nativeElement.querySelector('img').getAttribute('src') as string
     const svg = decodeURIComponent(src.substring(src.indexOf(',') + 1))
@@ -65,42 +96,42 @@ describe('ThemeIconListComponent', () => {
     )
   })
 
-  it('should use the icon dimensions for the svg when they are given', () => {
-    setIcons([{ id: 'x', name: 'mdi:sized', type: 'SVG', body: '<g/>', width: 24, height: 24 }])
+  it('should use the icon dimensions for the svg when they are given', async () => {
+    await setIcons([{ id: 'x', name: 'mdi:sized', type: 'SVG', body: '<g/>', width: 24, height: 24 }])
 
     const src = fixture.nativeElement.querySelector('img').getAttribute('src') as string
     const svg = decodeURIComponent(src.substring(src.indexOf(',') + 1))
     expect(svg).toContain('viewBox="0 0 24 24"')
   })
 
-  it('should display a placeholder when the icon has no body', () => {
+  it('should display a placeholder when the icon has no body', async () => {
     const icon: Icon = { id: 'x', name: 'mdi:nobody', type: 'SVG', body: '<path d="M0 0"/>' }
     delete (icon as Partial<Icon>).body // the component tolerates incomplete data from the api
-    setIcons([icon])
+    await setIcons([icon])
 
     const item = fixture.nativeElement.querySelector('[id^="th_detail_icons_list_item_"]')
     expect(item.querySelector('img')).toBeNull()
     expect(item.querySelector('.pi-image')).toBeTruthy()
   })
 
-  it('should handle an icon without name', () => {
+  it('should handle an icon without name', async () => {
     const icon: Icon = { id: 'x', name: 'mdi:named', type: 'SVG', body: '<g/>' }
     delete (icon as Partial<Icon>).name // the component tolerates incomplete data from the api
-    setIcons([icon])
+    await setIcons([icon])
 
     expect(component.tiles()[0].name).toBe('')
     expect(component.tiles()[0].label).toBe('')
   })
 
-  it('should show only the first page of the icons', () => {
-    setIcons(createIcons(130))
+  it('should show only the first page of the icons', async () => {
+    await setIcons(createIcons(130))
 
     expect(component.tiles()).toHaveSize(60)
     expect(fixture.nativeElement.querySelector('#th_detail_icons_list_paginator')).toBeTruthy()
   })
 
-  it('should show the next page when the page changes', () => {
-    setIcons(createIcons(130))
+  it('should show the next page when the page changes', async () => {
+    await setIcons(createIcons(130))
 
     component.onPageChange({ first: 120, rows: 60 })
 
@@ -108,8 +139,8 @@ describe('ThemeIconListComponent', () => {
     expect(component.tiles()[0].name).toBe('mdi:icon120')
   })
 
-  it('should keep the page size when the page event has no rows', () => {
-    setIcons(createIcons(130))
+  it('should keep the page size when the page event has no rows', async () => {
+    await setIcons(createIcons(130))
 
     component.onPageChange({})
 
@@ -150,15 +181,15 @@ describe('ThemeIconListComponent', () => {
       )
     }
 
-    it('should display the hint when no icon is selected', () => {
-      setIcons(icons)
+    it('should display the hint when no icon is selected', async () => {
+      await setIcons(icons)
 
       expect(fixture.nativeElement.querySelector('#th_detail_icon_detail_hint')).toBeTruthy()
       expect(fixture.nativeElement.querySelector('#th_detail_icon_detail')).toBeNull()
     })
 
-    it('should select the icon when its tile is clicked and show its details', () => {
-      setIcons(icons)
+    it('should select the icon when its tile is clicked and show its details', async () => {
+      await setIcons(icons)
 
       tile('i1').click()
       fixture.detectChanges()
@@ -171,19 +202,23 @@ describe('ThemeIconListComponent', () => {
       expect(detailValue('parent')).toBe('')
     })
 
-    it('should reflect the locked state of the selected icon in the toggle button', () => {
-      setIcons(icons)
+    it('should reflect the locked state of the selected icon in the toggle button', async () => {
+      await setIcons(icons)
 
       tile('i1').click() // locked
+      fixture.detectChanges()
+      await fixture.whenStable() // the *ocxIfPermission gated toggle renders asynchronously
       fixture.detectChanges()
       expect(togglePressed()).toBeTrue()
 
       tile('i2').click() // not locked
       fixture.detectChanges()
+      await fixture.whenStable()
+      fixture.detectChanges()
       expect(togglePressed()).toBeFalse()
     })
 
-    it('should forward the changed locked state of the selected icon', () => {
+    it('should forward the changed locked state of the selected icon', async () => {
       const spy = jasmine.createSpy()
       fixture.componentRef.setInput('icons', icons)
       const sub = component.lockedChange.subscribe(spy)
@@ -195,8 +230,8 @@ describe('ThemeIconListComponent', () => {
       sub.unsubscribe()
     })
 
-    it('should select the icon when its tile is activated with the keyboard', () => {
-      setIcons(icons)
+    it('should select the icon when its tile is activated with the keyboard', async () => {
+      await setIcons(icons)
 
       const item = tile('i2')
       item.focus()
@@ -207,8 +242,8 @@ describe('ThemeIconListComponent', () => {
       expect(fixture.nativeElement.querySelector('#th_detail_icon_detail')).toBeTruthy()
     })
 
-    it('should show empty values for properties the icon does not have', () => {
-      setIcons(icons)
+    it('should show empty values for properties the icon does not have', async () => {
+      await setIcons(icons)
 
       tile('i2').click()
       fixture.detectChanges()
@@ -221,15 +256,15 @@ describe('ThemeIconListComponent', () => {
       expect(detailValue('version')).toBe('')
     })
 
-    it('should not highlight a tile when no icon is selected', () => {
-      setIcons(icons)
+    it('should not highlight a tile when no icon is selected', async () => {
+      await setIcons(icons)
 
       expect(tile('i1').classList.contains('th-icon-tile-selected')).toBeFalse()
       expect(tile('i2').classList.contains('th-icon-tile-selected')).toBeFalse()
     })
 
-    it('should deselect the icon on next click', () => {
-      setIcons(icons)
+    it('should deselect the icon on next click', async () => {
+      await setIcons(icons)
 
       tile('i1').click()
       fixture.detectChanges()
