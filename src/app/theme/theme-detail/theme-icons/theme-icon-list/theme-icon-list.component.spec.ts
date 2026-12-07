@@ -3,10 +3,11 @@ import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { provideNoopAnimations } from '@angular/platform-browser/animations'
 import { TranslateModule } from '@ngx-translate/core'
-import { UserService } from '@onecx/angular-integration-interface'
-import { provideAlwaysGrantPermissionChecker } from '@onecx/angular-utils'
 import { TranslateTestingModule } from 'ngx-translate-testing'
 import { BehaviorSubject } from 'rxjs'
+
+import { UserService } from '@onecx/angular-integration-interface'
+import { provideAlwaysGrantPermissionChecker } from '@onecx/angular-utils'
 
 import { Icon } from 'src/app/shared/generated'
 

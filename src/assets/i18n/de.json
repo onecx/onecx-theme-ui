@@ -218,7 +218,7 @@
     "TOOLTIPS": {
       "ADD": "Iconset-Datei (JSON) auswählen und hochladen",
       "COUNT": "Anzahl der verfügbaren Icons (Das Original Iconset enthält möglicherweise mehr Icons).",
-      "DELETE": "Iconset löschen (entfernt alle Icons, die nicht gesperrt sind)",
+      "DELETE": "Iconset löschen (entfernt alle Icons, die nicht fixiert sind)",
       "VERSION": "Version des Iconsets"
     },
     "ICONS": {
@@ -233,9 +233,11 @@
         "PREFIX": "Präfix",
         "VERSION": "Version",
         "PARENT": "Eltern",
-        "LOCKED": "Fixiert",
+        "LOCKED": "Fixiert?",
         "LOCKED_ON": "fixiert",
+        "LOCKED_ON.TOOLTIP": "Das Icon ist fixiert und wird beim Entfernen des Iconsets nicht gelöscht.",
         "LOCKED_OFF": "frei",
+        "LOCKED_OFF.TOOLTIP": "Das Icon ist nicht fixiert und wird beim Entfernen des Iconsets gelöscht.",
         "UPDATE_OK": "Das Icon wurde erfolgreich aktualisiert.",
         "UPDATE_NOK": "Ein Fehler ist aufgetreten. Das Icon konnte nicht aktualisiert werden.",
         "SIZE": "Größe (Breite x Höhe)"

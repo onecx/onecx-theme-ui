@@ -4,7 +4,7 @@
   </p-message>
 } @else {
   <div class="flex flex-column sm:flex-row justify-content-between gap-4">
-    <div class="w-full flex flex-column justify-content-start">
+    <div class="w-full flex flex-column justify-content-start gap-2">
       <div id="th_detail_icons_list" class="flex flex-wrap gap-3">
         @for (tile of tiles(); track tile.name) {
           @if (hasViewPermission()) {
@@ -55,14 +55,19 @@
           }
         }
       </div>
-      <p-paginator
-        id="th_detail_icons_list_paginator"
-        [rows]="rows()"
-        [first]="first()"
-        [totalRecords]="icons().length"
-        [alwaysShow]="false"
-        (onPageChange)="onPageChange($event)"
-      ></p-paginator>
+      <div class="flex flex-wrap align-items-center justify-content-center gap-2">
+        <p-paginator
+          id="th_detail_icons_list_paginator"
+          [alwaysShow]="false"
+          [first]="first()"
+          [rows]="100"
+          [rowsPerPageOptions]="[100, 300, 500]"
+          [totalRecords]="icons().length"
+          (onPageChange)="onPageChange($event)"
+          [showCurrentPageReport]="true"
+          [currentPageReportTemplate]="'{first} - {last} ' + ('ACTIONS.SEARCH.OF' | translate) + ' {totalRecords}'"
+        ></p-paginator>
+      </div>
     </div>
     <div *ocxIfPermission="'ICON#VIEW'" class="th-icon-detail w-25rem p-3 pt-1 h-full th-icon-detail border-round-md">
       <app-theme-icon-detail [icon]="selectedIcon()" (lockedChange)="onLockedChange($event)"></app-theme-icon-detail>

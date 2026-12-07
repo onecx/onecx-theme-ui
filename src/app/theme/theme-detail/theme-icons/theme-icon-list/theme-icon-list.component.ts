@@ -6,12 +6,13 @@ import { MessageModule } from 'primeng/message'
 import { PaginatorModule, PaginatorState } from 'primeng/paginator'
 import { TooltipModule } from 'primeng/tooltip'
 
-import { Icon } from 'src/app/shared/generated'
-
-import { ThemeIconDetailComponent } from '../theme-icon-detail/theme-icon-detail.component'
-import { prepareSVGIconSrc } from '../theme-icon.utils'
 import { UserService } from '@onecx/angular-integration-interface'
 import { AngularAcceleratorModule } from '@onecx/angular-accelerator'
+
+import { Icon } from 'src/app/shared/generated'
+
+import { prepareSVGIconSrc } from '../theme-icon.utils'
+import { ThemeIconDetailComponent } from '../theme-icon-detail/theme-icon-detail.component'
 
 export type IconTile = {
   index: number
@@ -29,10 +30,11 @@ export type IconTile = {
   imports: [
     MessageModule,
     PaginatorModule,
-    ThemeIconDetailComponent,
     TooltipModule,
     TranslateModule,
-    AngularAcceleratorModule
+    AngularAcceleratorModule,
+    // component
+    ThemeIconDetailComponent
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './theme-icon-list.component.html',
@@ -80,8 +82,8 @@ export class ThemeIconListComponent implements OnInit {
       .sort((a, b) => a.name.localeCompare(b.name))
   )
 
-  public ngOnInit() {
-    this.initPermissions()
+  public async ngOnInit() {
+    await this.initPermissions()
   }
 
   private async initPermissions(): Promise<void> {

@@ -14,15 +14,32 @@
         *ocxIfPermission="'ICON#EDIT'"
         id="th_detail_icon_detail_locked"
         [formControl]="lockedControl"
-        [onIcon]="'pi pi-lock'"
-        [offIcon]="'pi pi-lock-open'"
-        [onLabel]="'ICONSET.ICONS.DETAIL.LOCKED_ON' | translate"
-        [offLabel]="'ICONSET.ICONS.DETAIL.LOCKED_OFF' | translate"
         [ariaLabel]="'ICONSET.ICONS.DETAIL.LOCKED' | translate"
-        [pTooltip]="'ICONSET.ICONS.DETAIL.LOCKED' | translate"
-        tooltipPosition="top"
-        tooltipEvent="hover"
-      ></p-togglebutton>
+      >
+        <ng-template #content let-checked>
+          <div class="flex flex-row column-gap-2">
+            @if (checked) {
+              <span class="pi pi-thumbtack"></span>
+              <span
+                [pTooltip]="'ICONSET.ICONS.DETAIL.LOCKED_ON.TOOLTIP' | translate"
+                tooltipPosition="top"
+                tooltipEvent="hover"
+              >
+                {{ 'ICONSET.ICONS.DETAIL.LOCKED_ON' | translate }}</span
+              >
+            } @else {
+              <span
+                class="px-2text-center"
+                [pTooltip]="'ICONSET.ICONS.DETAIL.LOCKED_OFF.TOOLTIP' | translate"
+                tooltipPosition="top"
+                tooltipEvent="hover"
+              >
+                {{ 'ICONSET.ICONS.DETAIL.LOCKED_OFF' | translate }}</span
+              >
+            }
+          </div>
+        </ng-template>
+      </p-togglebutton>
     </div>
     @for (row of rows(); track row.id) {
       @if (['name', 'version', 'parent', 'size'].includes(row.id)) {

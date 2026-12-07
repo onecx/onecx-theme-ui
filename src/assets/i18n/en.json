@@ -218,7 +218,7 @@
     "TOOLTIPS": {
       "ADD": "Select an Iconset file (JSON) and upload it",
       "COUNT": "Number of available icons (The original Iconset may contain more icons).",
-      "DELETE": "Delete Iconset (will remove all icons which are not locked)",
+      "DELETE": "Delete Iconset (will remove all icons which are not pinned)",
       "VERSION": "Version of the Iconset"
     },
     "ICONS": {
@@ -233,9 +233,11 @@
         "PREFIX": "Prefix",
         "VERSION": "Version",
         "PARENT": "Parent",
-        "LOCKED": "Pinned",
+        "LOCKED": "Pinned?",
         "LOCKED_ON": "Pinned",
+        "LOCKED_ON.TOOLTIP": "The icon is pinned and will not be removed when the Iconset is deleted.",
         "LOCKED_OFF": "Unpinned",
+        "LOCKED_OFF.TOOLTIP": "The icon is not pinned and will be removed when the Iconset is deleted.",
         "UPDATE_OK": "The icon was updated successfully.",
         "UPDATE_NOK": "An error has occurred. The icon could not be updated.",
         "SIZE": "Size (width x height)"
