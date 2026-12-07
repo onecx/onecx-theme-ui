@@ -2,7 +2,7 @@
 openapi: 3.0.3
 info:
   title: onecx-theme-bff
-  description: Backend-For-Frontend (BFF) service for onecx-theme. This API provides endpoints to manage Themes and related Images
+  description: Backend-For-Frontend (BFF) service for OneCX Theme. This API provides endpoints to manage Themes, Images, IconSets and Icons
   version: '1.0'
 servers:
   - url: http://onecx-theme-bff:8080/
