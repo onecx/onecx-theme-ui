@@ -317,8 +317,7 @@
       "ADD_OVERRIDE": "Neue Überschreibung hinzufügen",
       "REMOVE_OVERRIDE": "Diese Überschreibung entfernen",
       "OVERRIDE_ALIAS": "Optionaler beschreibender Name der Überschreibung",
-      "MOVE_OVERRIDE_UP": "Diese Überschreibung nach oben verschieben",
-      "MOVE_OVERRIDE_DOWN": "Diese Überschreibung nach unten verschieben"
+      "MOVE_OVERRIDE_UP": "Diese Überschreibung nach oben verschieben"
     }
   },
   "VALIDATION": {
@@ -338,7 +337,8 @@
     },
     "HINTS": {
       "FORMAT_URL": "Format: ",
-      "FORMAT_IMAGE_URL": "<br/>Format: http(s)://path-to-image"
+      "FORMAT_IMAGE_URL": "<br/>Format: http(s)://path-to-image",
+      "FORMAT_THEME_NAME": "<br/>Erlaubte Zeichen: a-z, A-Z, 0-9, _, -"
     }
   },
   "EXCEPTIONS": {
