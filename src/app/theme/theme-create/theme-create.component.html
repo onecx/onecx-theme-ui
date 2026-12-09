@@ -21,8 +21,9 @@
           id="th_create_form_name"
           class="w-full text-responsive"
           formControlName="name"
+          [escape]="false"
           [ariaLabel]="'THEME.NAME' | translate"
-          [pTooltip]="'THEME.TOOLTIPS.NAME' | translate"
+          [pTooltip]="('THEME.TOOLTIPS.NAME' | translate) + ' ' + ('VALIDATION.HINTS.FORMAT_THEME_NAME' | translate)"
           tooltipPosition="top"
           tooltipEvent="hover"
         />

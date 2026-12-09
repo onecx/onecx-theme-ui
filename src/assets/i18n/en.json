@@ -317,8 +317,7 @@
       "ADD_OVERRIDE": "Add a new override",
       "REMOVE_OVERRIDE": "Remove this override",
       "OVERRIDE_ALIAS": "Optional descriptive name of the override",
-      "MOVE_OVERRIDE_UP": "Move this override up",
-      "MOVE_OVERRIDE_DOWN": "Move this override down"
+      "MOVE_OVERRIDE_UP": "Move this override up"
     }
   },
   "VALIDATION": {
@@ -338,7 +337,8 @@
     },
     "HINTS": {
       "FORMAT_URL": "Format: ",
-      "FORMAT_IMAGE_URL": "<br/>Format: http(s)://path-to-image"
+      "FORMAT_IMAGE_URL": "<br/>Format: http(s)://path-to-image",
+      "FORMAT_THEME_NAME": "<br/>Allowed characters: a-z, A-Z, 0-9, _, -"
     }
   },
   "EXCEPTIONS": {
