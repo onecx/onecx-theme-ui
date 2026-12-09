@@ -38,6 +38,7 @@ export class ThemeIconsComponent {
   private readonly destroyRef = inject(DestroyRef)
   // signals
   public readonly themeName = input<string | undefined>()
+  public readonly isCurrentTheme = input.required<boolean>()
   // true as soon as the user selected the tab: triggers loading the iconsets
   public readonly activated = input<boolean>(false)
   public readonly iconSets = signal<IconSet[]>([])

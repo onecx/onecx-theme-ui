@@ -6,7 +6,7 @@ import { provideNoopAnimations } from '@angular/platform-browser/animations'
 import { TranslateTestingModule } from 'ngx-translate-testing'
 import { BehaviorSubject, of, throwError } from 'rxjs'
 
-import { PortalMessageService, UserService } from '@onecx/angular-integration-interface'
+import { IconService, PortalMessageService, UserService } from '@onecx/angular-integration-interface'
 
 import { IconsInternalAPIService } from 'src/app/shared/generated'
 
@@ -24,6 +24,8 @@ describe('ThemeIconsComponent', () => {
     'updateIcon'
   ])
   const msgServiceSpy = jasmine.createSpyObj<PortalMessageService>('PortalMessageService', ['success', 'error'])
+  // the detail pane of the icon list previews the css icon class via the IconService
+  const iconServiceSpy = jasmine.createSpyObj<IconService>('IconService', ['requestIcon'])
   // the icons tab is permission gated (ocxIfPermission), which needs a UserService with hasPermission;
   // lang$ feeds the accelerator's factories (DynamicLocaleId, app initializer, TranslationConnectionService)
   const userServiceSpy = {
@@ -42,6 +44,7 @@ describe('ThemeIconsComponent', () => {
   async function initTestComponent(): Promise<void> {
     fixture = TestBed.createComponent(ThemeIconsComponent)
     component = fixture.componentInstance
+    fixture.componentRef.setInput('isCurrentTheme', false)
     fixture.detectChanges()
   }
 
@@ -83,7 +86,8 @@ describe('ThemeIconsComponent', () => {
         provideHttpClient(),
         provideHttpClientTesting(),
         provideNoopAnimations(),
-        { provide: UserService, useValue: userServiceSpy }
+        { provide: UserService, useValue: userServiceSpy },
+        { provide: IconService, useValue: iconServiceSpy }
       ]
     })
       .overrideComponent(ThemeIconsComponent, {
@@ -93,7 +97,8 @@ describe('ThemeIconsComponent', () => {
             // UserService first, so give it the same mock as at the root
             { provide: UserService, useValue: userServiceSpy },
             { provide: IconsInternalAPIService, useValue: iconsApiSpy },
-            { provide: PortalMessageService, useValue: msgServiceSpy }
+            { provide: PortalMessageService, useValue: msgServiceSpy },
+            { provide: IconService, useValue: iconServiceSpy }
           ]
         }
       })
@@ -102,6 +107,8 @@ describe('ThemeIconsComponent', () => {
 
   beforeEach(async () => {
     spyOn(console, 'error')
+    iconServiceSpy.requestIcon.calls.reset()
+    iconServiceSpy.requestIcon.and.returnValue('')
     iconsApiSpy.findIconSetsByRefId.calls.reset()
     iconsApiSpy.uploadIconSet.calls.reset()
     iconsApiSpy.deleteIconSetByRefIdAndPrefix.calls.reset()

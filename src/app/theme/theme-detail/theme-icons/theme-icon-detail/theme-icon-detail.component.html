@@ -5,41 +5,58 @@
 } @else {
   <div id="th_detail_icon_detail" class="mt-2 w-full flex flex-column gap-4">
     <div class="flex flex-row justify-content-between align-items-center gap-3">
-      @if (svgSrc()) {
-        <img [src]="svgSrc()" [alt]="icon()?.name" width="40" height="40" class="mx-4" />
-      } @else {
-        <span class="pi pi-image text-2xl" aria-hidden="true"></span>
-      }
-      <p-togglebutton
-        *ocxIfPermission="'ICON#EDIT'"
-        id="th_detail_icon_detail_locked"
-        [formControl]="lockedControl"
-        [ariaLabel]="'ICONSET.ICONS.DETAIL.LOCKED' | translate"
-      >
-        <ng-template #content let-checked>
-          <div class="flex flex-row column-gap-2">
-            @if (checked) {
-              <span class="pi pi-thumbtack"></span>
-              <span
-                [pTooltip]="'ICONSET.ICONS.DETAIL.LOCKED_ON.TOOLTIP' | translate"
-                tooltipPosition="top"
-                tooltipEvent="hover"
-              >
-                {{ 'ICONSET.ICONS.DETAIL.LOCKED_ON' | translate }}</span
-              >
-            } @else {
-              <span
-                class="px-2text-center"
-                [pTooltip]="'ICONSET.ICONS.DETAIL.LOCKED_OFF.TOOLTIP' | translate"
-                tooltipPosition="top"
-                tooltipEvent="hover"
-              >
-                {{ 'ICONSET.ICONS.DETAIL.LOCKED_OFF' | translate }}</span
-              >
-            }
+      <div class="flex flex-row gap-2 items-center">
+        @if (svgSrc()) {
+          <div class="flex flex-column gap-0">
+            <img class="ml-2 w-3rem h-3rem" [src]="svgSrc()" [alt]="icon()?.name" />
+            <span class="text-xs text-center">img</span>
           </div>
-        </ng-template>
-      </p-togglebutton>
+        } @else {
+          <span class="pi pi-image text-2xl" aria-hidden="true"></span>
+        }
+        @if (isCurrentTheme() === true) {
+          @let iconClass = getIconCSS();
+          <div class="flex flex-column align-items-center gap-0">
+            <span
+              [class]="'w-3rem h-3rem ' + iconClass"
+              [attr.aria-label]="iconClass"
+              [pTooltip]="iconClass"
+              tooltipPosition="top"
+              tooltipEvent="hover"
+            ></span>
+            <span class="text-xs text-center">css</span>
+          </div>
+        }
+      </div>
+      @if (icon()?.locked === true) {
+        <span class="pi pi-thumbtack"></span>
+        <p-button
+          *ocxIfPermission="'ICON#EDIT'"
+          id="th_detail_icon_detail_unlock"
+          size="small"
+          (onClick)="manageLock(false)"
+          [ariaLabel]="'ICONSET.ICONS.DETAIL.LOCKED_OFF' | translate"
+          [pTooltip]="'ICONSET.ICONS.DETAIL.LOCKED_OFF.TOOLTIP' | translate"
+          tooltipPosition="top"
+          tooltipEvent="hover"
+        >
+          {{ 'ICONSET.ICONS.DETAIL.LOCKED_OFF' | translate }}
+        </p-button>
+      } @else {
+        <p-button
+          *ocxIfPermission="'ICON#EDIT'"
+          id="th_detail_icon_detail_lock"
+          size="small"
+          icon="pi pi-thumbtack"
+          (onClick)="manageLock(true)"
+          [label]="'ICONSET.ICONS.DETAIL.LOCKED_ON' | translate"
+          [ariaLabel]="'ICONSET.ICONS.DETAIL.LOCKED_ON' | translate"
+          [pTooltip]="'ICONSET.ICONS.DETAIL.LOCKED_ON.TOOLTIP' | translate"
+          tooltipPosition="top"
+          tooltipEvent="hover"
+        >
+        </p-button>
+      }
     </div>
     @for (row of rows(); track row.id) {
       @if (['name', 'version', 'parent', 'size'].includes(row.id)) {

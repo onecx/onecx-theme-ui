@@ -70,7 +70,11 @@
       </div>
     </div>
     <div *ocxIfPermission="'ICON#VIEW'" class="th-icon-detail w-25rem p-3 pt-1 h-full th-icon-detail border-round-md">
-      <app-theme-icon-detail [icon]="selectedIcon()" (lockedChange)="onLockedChange($event)"></app-theme-icon-detail>
+      <app-theme-icon-detail
+        [icon]="selectedIcon()"
+        (lockedChange)="onLockedChange($event)"
+        [isCurrentTheme]="isCurrentTheme()"
+      ></app-theme-icon-detail>
     </div>
   </div>
 }

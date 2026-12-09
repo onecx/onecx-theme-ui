@@ -172,7 +172,11 @@
         <!-- ICONS -->
         <p-tabpanel value="3">
           <div class="mt-2">
-            <app-theme-icons [themeName]="theme()?.name" [activated]="iconsTabActivated()"></app-theme-icons>
+            <app-theme-icons
+              [themeName]="theme()?.name"
+              [activated]="iconsTabActivated()"
+              [isCurrentTheme]="isCurrentTheme"
+            ></app-theme-icons>
           </div>
         </p-tabpanel>
 

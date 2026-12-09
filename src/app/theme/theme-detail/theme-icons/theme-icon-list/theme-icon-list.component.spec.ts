@@ -6,7 +6,7 @@ import { TranslateModule } from '@ngx-translate/core'
 import { TranslateTestingModule } from 'ngx-translate-testing'
 import { BehaviorSubject } from 'rxjs'
 
-import { UserService } from '@onecx/angular-integration-interface'
+import { IconService, UserService } from '@onecx/angular-integration-interface'
 import { provideAlwaysGrantPermissionChecker } from '@onecx/angular-utils'
 
 import { Icon } from 'src/app/shared/generated'
@@ -24,6 +24,9 @@ describe('ThemeIconListComponent', () => {
     hasPermission: jasmine.createSpy('hasPermission').and.resolveTo(true),
     lang$: new BehaviorSubject<string>('en')
   } as unknown as UserService
+
+  // the detail pane previews the css icon class via the IconService (only for the current theme)
+  const iconServiceSpy = jasmine.createSpyObj<IconService>('IconService', ['requestIcon'])
 
   function createIcons(count: number): Icon[] {
     return Array.from({ length: count }, (_, i) => ({
@@ -61,12 +64,17 @@ describe('ThemeIconListComponent', () => {
         provideHttpClientTesting(),
         provideNoopAnimations(),
         provideAlwaysGrantPermissionChecker(),
-        { provide: UserService, useValue: userServiceSpy }
+        { provide: UserService, useValue: userServiceSpy },
+        { provide: IconService, useValue: iconServiceSpy }
       ]
     }).compileComponents()
 
+    iconServiceSpy.requestIcon.calls.reset()
+    iconServiceSpy.requestIcon.and.returnValue('')
+
     fixture = TestBed.createComponent(ThemeIconListComponent)
     component = fixture.componentInstance
+    fixture.componentRef.setInput('isCurrentTheme', false)
     fixture.detectChanges()
   })
 
@@ -173,12 +181,12 @@ describe('ThemeIconListComponent', () => {
       return (fixture.nativeElement.querySelector('#th_detail_icon_detail_value_' + row) as HTMLInputElement).value
     }
 
-    function togglePressed(): boolean {
-      return (
-        (fixture.nativeElement.querySelector('#th_detail_icon_detail_locked') as HTMLElement).getAttribute(
-          'aria-pressed'
-        ) === 'true'
-      )
+    function lockVisible(): boolean {
+      return !!fixture.nativeElement.querySelector('#th_detail_icon_detail_lock')
+    }
+
+    function unlockVisible(): boolean {
+      return !!fixture.nativeElement.querySelector('#th_detail_icon_detail_unlock')
     }
 
     it('should display the hint when no icon is selected', async () => {
@@ -202,20 +210,22 @@ describe('ThemeIconListComponent', () => {
       expect(detailValue('parent')).toBe('')
     })
 
-    it('should reflect the locked state of the selected icon in the toggle button', async () => {
+    it('should reflect the locked state of the selected icon in the lock/unlock button', async () => {
       await setIcons(icons)
 
       tile('i1').click() // locked
       fixture.detectChanges()
-      await fixture.whenStable() // the *ocxIfPermission gated toggle renders asynchronously
+      await fixture.whenStable() // the *ocxIfPermission gated buttons render asynchronously
       fixture.detectChanges()
-      expect(togglePressed()).toBeTrue()
+      expect(unlockVisible()).toBeTrue()
+      expect(lockVisible()).toBeFalse()
 
       tile('i2').click() // not locked
       fixture.detectChanges()
       await fixture.whenStable()
       fixture.detectChanges()
-      expect(togglePressed()).toBeFalse()
+      expect(unlockVisible()).toBeFalse()
+      expect(lockVisible()).toBeTrue()
     })
 
     it('should forward the changed locked state of the selected icon', async () => {

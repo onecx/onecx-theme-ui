@@ -235,9 +235,9 @@
         "PARENT": "Parent",
         "LOCKED": "Pinned?",
         "LOCKED_ON": "Pinned",
-        "LOCKED_ON.TOOLTIP": "The icon is pinned and will not be removed when the Iconset is deleted.",
+        "LOCKED_ON.TOOLTIP": "Pin the Icon to prevent it from being removed when the Iconset is deleted.",
         "LOCKED_OFF": "Unpinned",
-        "LOCKED_OFF.TOOLTIP": "The icon is not pinned and will be removed when the Iconset is deleted.",
+        "LOCKED_OFF.TOOLTIP": "Unpin the Icon to allow it to be deleted when the Iconset is removed.",
         "UPDATE_OK": "The icon was updated successfully.",
         "UPDATE_NOK": "An error has occurred. The icon could not be updated.",
         "SIZE": "Size (width x height)"

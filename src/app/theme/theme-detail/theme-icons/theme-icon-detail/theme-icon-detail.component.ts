@@ -1,15 +1,13 @@
-import { ChangeDetectionStrategy, Component, computed, DestroyRef, effect, inject, input, output } from '@angular/core'
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
+import { ChangeDetectionStrategy, Component, computed, inject, input, output, resource } from '@angular/core'
 import { DomSanitizer } from '@angular/platform-browser'
-import { FormControl, ReactiveFormsModule } from '@angular/forms'
 import { TranslateModule } from '@ngx-translate/core'
 
 import { FloatLabelModule } from 'primeng/floatlabel'
 import { InputTextModule } from 'primeng/inputtext'
-import { ToggleButtonModule } from 'primeng/togglebutton'
 import { TooltipModule } from 'primeng/tooltip'
 
 import { AngularAcceleratorPrimeNgModule, AngularAcceleratorModule } from '@onecx/angular-accelerator'
+import { IconService } from '@onecx/angular-integration-interface'
 
 import { Icon } from 'src/app/shared/generated'
 import { prepareSVGIconSrc } from '../theme-icon.utils'
@@ -22,10 +20,8 @@ type DetailRow = { id: string; labelKey: string; value: string }
   imports: [
     TranslateModule,
     AngularAcceleratorPrimeNgModule,
-    ReactiveFormsModule,
     FloatLabelModule,
     InputTextModule,
-    ToggleButtonModule,
     TooltipModule,
     AngularAcceleratorModule
   ],
@@ -35,11 +31,10 @@ type DetailRow = { id: string; labelKey: string; value: string }
 })
 export class ThemeIconDetailComponent {
   private readonly sanitizer = inject(DomSanitizer)
-  private readonly destroyRef = inject(DestroyRef)
+  private readonly iconService = inject(IconService)
   // signals
   public readonly icon = input<Icon | undefined>(undefined)
-  // the locked state of the selected icon, driven by the toggle button
-  public readonly lockedControl = new FormControl<boolean>(false)
+  public readonly isCurrentTheme = input.required<boolean>()
   // emits the new locked state so the parent (which owns the api) can persist it
   public readonly lockedChange = output<{ id: string; prefix: string; locked: boolean }>()
   // the icon body rendered as an image
@@ -47,6 +42,15 @@ export class ThemeIconDetailComponent {
     const icon = this.icon()
     return icon ? (prepareSVGIconSrc(this.sanitizer, icon) as string) : undefined
   })
+  // the css icon class is only displayed for the current theme, so the request is only made then
+  public readonly svgResource = resource({
+    request: () => ({ name: this.icon()?.name, current: this.isCurrentTheme() }),
+    loader: async ({ request: { name, current } }) => {
+      if (!current || !name) return undefined
+      return await this.iconService.requestIcon(name, 'svg')
+    }
+  })
+  public readonly getIconCSS = computed(() => this.svgResource.value())
   // rows of the properties of the selected icon
   public readonly rows = computed<DetailRow[]>(() => {
     const icon = this.icon()
@@ -67,18 +71,9 @@ export class ThemeIconDetailComponent {
     ]
   })
 
-  constructor() {
-    // the button always reflects the committed locked state of the selected icon
-    effect(() => {
-      const icon = this.icon()
-      this.lockedControl.setValue(icon ? (icon.locked ?? false) : false, { emitEvent: false })
-    })
-
-    // when the user flips the button, hand the new locked state to the parent
-    this.lockedControl.valueChanges.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((value) => {
-      const icon = this.icon()
-      if (!icon || value == null || value === (icon.locked ?? false)) return // unchanged or already applied
-      this.lockedChange.emit({ id: icon.id ?? '', prefix: icon.prefix ?? '', locked: value })
-    })
+  public manageLock(locked: boolean) {
+    const icon = this.icon()
+    if (!icon) return
+    this.lockedChange.emit({ id: icon?.id ?? '', prefix: icon?.prefix ?? '', locked })
   }
 }

@@ -68,7 +68,11 @@
             </p-message>
           } @else if (iconList) {
             <div class="p-3">
-              <app-theme-icon-list [icons]="iconList" (lockedChange)="onLockedChange($event)"></app-theme-icon-list>
+              <app-theme-icon-list
+                [icons]="iconList"
+                (lockedChange)="onLockedChange($event)"
+                [isCurrentTheme]="isCurrentTheme()"
+              ></app-theme-icon-list>
             </div>
           }
         </p-accordion-content>

@@ -47,6 +47,7 @@ export class ThemeIconListComponent implements OnInit {
   public readonly icons = input<Icon[]>([])
   public readonly rows = signal(60)
   public readonly first = signal(0)
+  public readonly isCurrentTheme = input.required<boolean>()
   public readonly hasViewPermission = signal(false)
   public readonly hasEditPermission = signal(false)
   // index of the selected icon inside icons() (-1 when none is selected)
