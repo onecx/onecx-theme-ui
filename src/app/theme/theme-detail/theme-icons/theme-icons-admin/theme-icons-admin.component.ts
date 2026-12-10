@@ -86,12 +86,13 @@ export class ThemeIconsAdminComponent {
 
     effect(() => {
       const updated = this.updatedIcon()
-      if (!updated?.prefix) return
+      const prefix = updated?.prefix
+      if (!updated || !prefix) return
       this.iconsByPrefix.update((byPrefix) =>
-        updated.prefix! in byPrefix
+        prefix in byPrefix
           ? {
               ...byPrefix,
-              [updated.prefix!]: byPrefix[updated.prefix!].map((i) => (i.id === updated.id ? updated : i))
+              [prefix]: byPrefix[prefix].map((i) => (i.id === updated.id ? updated : i))
             }
           : byPrefix
       )
