@@ -184,6 +184,23 @@ describe('ThemeIconsComponent', () => {
     expect(query('.th-icon-detail-header')?.textContent).toContain('mdi:home')
   })
 
+  it('should track the number of icons of the view and pass it to the detail pane', async () => {
+    await activate()
+
+    expect(component.iconCount()).toBe(icons.length)
+    expect(query('#th_detail_icon_detail_hint')?.classList.contains('hidden')).toBeFalse()
+
+    iconsApiSpy.findIconsByCriteria.and.returnValue(of({ icons: [] }) as any)
+    fixture.componentRef.setInput('activated', false)
+    fixture.detectChanges()
+    fixture.componentRef.setInput('activated', true)
+    fixture.detectChanges()
+    await settle()
+
+    expect(component.iconCount()).toBe(0)
+    expect(query('#th_detail_icon_detail_hint')?.classList.contains('hidden')).toBeTrue()
+  })
+
   it('should forward the selection of the admin list to the detail pane', async () => {
     await activate()
     component.switchMode(true)
