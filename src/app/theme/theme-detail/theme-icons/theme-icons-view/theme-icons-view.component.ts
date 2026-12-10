@@ -28,6 +28,8 @@ export class ThemeIconsViewComponent {
   // true as soon as the user selected the tab: triggers loading the icons
   public readonly activated = input<boolean>(false)
   // the user with the ICONSET#EDIT permission switched to the iconset management view
+  // an icon was changed elsewhere (e.g. locked); it replaces the icon with the same id
+  public readonly updatedIcon = input<Icon | undefined>()
   public readonly manage = output<void>()
   // the user selected an icon in the list; the parent shows its details
   public readonly iconSelected = output<Icon | undefined>()
@@ -42,6 +44,10 @@ export class ThemeIconsViewComponent {
       const name = this.themeName()
       if (this.activated() && name) this.loadIcons(name)
       else this.resetData()
+    })
+    effect(() => {
+      const updated = this.updatedIcon()
+      if (updated) this.icons.update((icons) => icons.map((icon) => (icon.id === updated.id ? updated : icon)))
     })
   }
 

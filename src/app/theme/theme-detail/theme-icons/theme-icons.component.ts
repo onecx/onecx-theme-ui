@@ -34,8 +34,7 @@ import { ThemeIconsViewComponent } from './theme-icons-view/theme-icons-view.com
     TranslateModule
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  templateUrl: './theme-icons.component.html',
-  styleUrls: ['./theme-icons.component.scss']
+  templateUrl: './theme-icons.component.html'
 })
 export class ThemeIconsComponent {
   private readonly iconsApi = inject(IconsInternalAPIService)
@@ -49,6 +48,8 @@ export class ThemeIconsComponent {
   public readonly adminView = signal(false)
   // the icon selected in one of the lists, shown in the detail pane
   public readonly selectedIcon = signal<Icon | undefined>(undefined)
+  // the last persisted icon; the lists patch it into their data so the tiles show the new state
+  public readonly updatedIcon = signal<Icon | undefined>(undefined)
 
   constructor() {
     // re-entering the tab always starts with the flat view and no selection
@@ -56,6 +57,7 @@ export class ThemeIconsComponent {
       if (!this.activated() || !this.themeName()) {
         this.adminView.set(false)
         this.selectedIcon.set(undefined)
+        this.updatedIcon.set(undefined)
       }
     })
   }
@@ -64,6 +66,7 @@ export class ThemeIconsComponent {
   public switchMode(admin: boolean): void {
     this.adminView.set(admin)
     this.selectedIcon.set(undefined)
+    this.updatedIcon.set(undefined)
   }
 
   // a list reported the icon the user selected (undefined when the selection is cleared)
@@ -78,10 +81,11 @@ export class ThemeIconsComponent {
     this.iconsApi.updateIcon({ refId, id: change.id, updateIcon: { locked: change.locked } }).subscribe({
       next: () => {
         this.msgService.success({ summaryKey: 'ICONSET.ICONS.DETAIL.UPDATE_OK' })
-        // the detail pane shows the new state immediately; the list tile updates on the next load
         const selected = this.selectedIcon()
         if (selected?.id === change.id) {
-          this.selectedIcon.update((icon) => ({ ...icon!, locked: change.locked }))
+          const updated = { ...selected, locked: change.locked }
+          this.selectedIcon.set(updated)
+          this.updatedIcon.set(updated)
         }
       },
       error: (err) => {

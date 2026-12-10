@@ -236,6 +236,15 @@ describe('ThemeIconsComponent', () => {
       expect(component.selectedIcon()?.locked).toBeTrue()
     })
 
+    it('should publish the updated icon so the lists can show the new state', async () => {
+      await activate()
+      component.selectedIcon.set({ ...icons[0], locked: false })
+
+      component.onLockedChange({ id: 'i1', prefix: 'mdi', locked: true })
+
+      expect(component.updatedIcon()).toEqual({ ...icons[0], locked: true })
+    })
+
     it('should not touch the detail pane when another icon is selected', async () => {
       await activate()
       const other = { id: 'i2', name: 'mdi:abacus', type: 'SVG', body: '<path d="M1 1"/>' }

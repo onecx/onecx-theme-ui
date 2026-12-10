@@ -228,6 +228,36 @@ describe('ThemeIconsAdminComponent', () => {
   })
 
   describe('icons of an iconset', async () => {
+    it('should update the loaded icon of its prefix when an updated icon is given', async () => {
+      await activate()
+      await openPanel('mdi')
+
+      fixture.componentRef.setInput('updatedIcon', { ...icons[0], prefix: 'mdi', locked: true })
+      fixture.detectChanges()
+
+      expect(component.iconsByPrefix()['mdi'][0].locked).toBeTrue()
+      expect(component.iconsByPrefix()['mdi'][1].id).toBe('i2')
+    })
+
+    it('should ignore an updated icon when its prefix is not loaded', async () => {
+      await activate()
+
+      fixture.componentRef.setInput('updatedIcon', { ...icons[0], prefix: 'mdi', locked: true })
+      fixture.detectChanges()
+
+      expect(component.iconsByPrefix()).toEqual({})
+    })
+
+    it('should ignore an updated icon without prefix', async () => {
+      await activate()
+      await openPanel('mdi')
+
+      fixture.componentRef.setInput('updatedIcon', { ...icons[0], locked: true })
+      fixture.detectChanges()
+
+      expect(component.iconsByPrefix()['mdi'][0].locked).toBeUndefined()
+    })
+
     it('should not load icons before a panel is opened', async () => {
       await activate()
 

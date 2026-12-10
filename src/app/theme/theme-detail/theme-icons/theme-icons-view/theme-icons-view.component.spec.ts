@@ -111,6 +111,16 @@ describe('ThemeIconsViewComponent', () => {
     expect(iconsApiSpy.findIconsByCriteria).not.toHaveBeenCalled()
   })
 
+  it('should replace the icon with the same id when an updated icon is given', async () => {
+    await activate()
+
+    fixture.componentRef.setInput('updatedIcon', { ...icons[1], locked: true })
+    fixture.detectChanges()
+
+    expect(component.icons()[1].locked).toBeTrue()
+    expect(component.icons()[0]).toEqual(icons[0])
+  })
+
   it('should load all icons of the theme without criteria when the tab is activated', async () => {
     await activate()
 

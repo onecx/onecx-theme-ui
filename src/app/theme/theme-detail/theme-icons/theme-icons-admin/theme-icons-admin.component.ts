@@ -40,6 +40,8 @@ export class ThemeIconsAdminComponent {
   public readonly themeName = input<string | undefined>()
   // true as soon as the user selected the tab: triggers loading the iconsets
   public readonly activated = input<boolean>(false)
+  // an icon was changed elsewhere (e.g. locked); it replaces the icon with the same id
+  public readonly updatedIcon = input<Icon | undefined>()
   // the user selected an icon in a panel; the parent shows its details
   public readonly iconSelected = output<Icon | undefined>()
   public readonly iconSets = signal<IconSet[]>([])
@@ -80,6 +82,19 @@ export class ThemeIconsAdminComponent {
       const name = this.themeName()
       if (this.activated() && name) this.loadTrigger$.next(name)
       else this.resetData()
+    })
+
+    effect(() => {
+      const updated = this.updatedIcon()
+      if (!updated?.prefix) return
+      this.iconsByPrefix.update((byPrefix) =>
+        updated.prefix! in byPrefix
+          ? {
+              ...byPrefix,
+              [updated.prefix!]: byPrefix[updated.prefix!].map((i) => (i.id === updated.id ? updated : i))
+            }
+          : byPrefix
+      )
     })
   }
 

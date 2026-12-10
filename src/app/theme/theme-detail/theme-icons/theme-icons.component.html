@@ -4,12 +4,14 @@
       <app-theme-icons-admin
         [themeName]="themeName()"
         [activated]="activated()"
+        [updatedIcon]="updatedIcon()"
         (iconSelected)="onIconSelected($event)"
       ></app-theme-icons-admin>
     } @else {
       <app-theme-icons-view
         [themeName]="themeName()"
         [activated]="activated()"
+        [updatedIcon]="updatedIcon()"
         (manage)="switchMode(true)"
         (iconSelected)="onIconSelected($event)"
       ></app-theme-icons-view>
