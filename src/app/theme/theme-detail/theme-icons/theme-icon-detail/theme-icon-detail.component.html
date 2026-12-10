@@ -1,67 +1,105 @@
-@if (!icon()) {
-  <p-message id="th_detail_icon_detail_hint" styleClass="m-1 w-fit" severity="info">
+@let item = icon();
+@if (!item) {
+  <p-message id="th_detail_icon_detail_hint" styleClass="w-20rem" severity="info">
     {{ 'ICONSET.ICONS.DETAIL.HINT' | translate }}
   </p-message>
 } @else {
-  <div id="th_detail_icon_detail" class="mt-2 w-full flex flex-column gap-4">
-    <div class="flex flex-row justify-content-between align-items-center gap-3">
-      @if (svgSrc()) {
-        <img [src]="svgSrc()" [alt]="icon()?.name" width="40" height="40" class="mx-4" />
-      } @else {
-        <span class="pi pi-image text-2xl" aria-hidden="true"></span>
-      }
-      <p-togglebutton
-        *ocxIfPermission="'ICON#EDIT'"
-        id="th_detail_icon_detail_locked"
-        [formControl]="lockedControl"
-        [ariaLabel]="'ICONSET.ICONS.DETAIL.LOCKED' | translate"
-      >
-        <ng-template #content let-checked>
-          <div class="flex flex-row column-gap-2">
-            @if (checked) {
-              <span class="pi pi-thumbtack"></span>
-              <span
-                [pTooltip]="'ICONSET.ICONS.DETAIL.LOCKED_ON.TOOLTIP' | translate"
-                tooltipPosition="top"
-                tooltipEvent="hover"
-              >
-                {{ 'ICONSET.ICONS.DETAIL.LOCKED_ON' | translate }}</span
-              >
-            } @else {
-              <span
-                class="px-2text-center"
-                [pTooltip]="'ICONSET.ICONS.DETAIL.LOCKED_OFF.TOOLTIP' | translate"
-                tooltipPosition="top"
-                tooltipEvent="hover"
-              >
-                {{ 'ICONSET.ICONS.DETAIL.LOCKED_OFF' | translate }}</span
-              >
-            }
+  <div id="th_detail_icon_detail" class="w-20rem flex flex-column border-round-md th-icon-detail">
+    <!-- HEADER -->
+    <div class="p-2 pr-3 flex flex-row justify-content-between align-items-center column-gap-4 th-icon-detail-header">
+      <div class="flex flex-column gap-1" role="note">
+        <div class="flex flex row gap-0">
+          <div
+            class="mt-1 text-lg max-w-15rem font-bold"
+            [ariaLabel]="'ICONSET.ICONS.DETAIL.NAME' | translate"
+            [pTooltip]="'ICONSET.ICONS.DETAIL.NAME' | translate"
+            tooltipPosition="top"
+            tooltipEvent="hover"
+          >
+            {{ item?.name }}
           </div>
-        </ng-template>
-      </p-togglebutton>
-    </div>
-    @for (row of rows(); track row.id) {
-      @if (['name', 'version', 'parent', 'size'].includes(row.id)) {
-        <p-floatlabel variant="on">
-          @let parentClass = row.id === 'parent' && icon()?.parent ? 'th-icon-detail-parent' : '';
-          <input
-            pInputText
-            type="text"
-            [id]="'th_detail_icon_detail_value_' + row.id"
-            [class]="'w-full text-responsive ' + parentClass"
-            [value]="row.value"
-            [disabled]="true"
-            [ariaLabel]="row.labelKey | translate"
-            [pTooltip]="row.labelKey | translate"
+          <p-button
+            id="th_detail_icon_detail_copy_name"
+            class="p-button-text p-button-icon-only w-2rem h-2rem p-0"
+            pButton
+            iconOnly
+            [rounded]="true"
+            variant="text"
+            severity="secondary"
+            icon="pi pi-copy"
+            (click)="Utils.copyToClipboard(item?.name)"
+            [ariaLabel]="'ACTIONS.COPY.CLIPBOARD' | translate"
+            [pTooltip]="'ACTIONS.COPY.CLIPBOARD' | translate"
             tooltipPosition="top"
             tooltipEvent="hover"
           />
-          <label [for]="'th_detail_icon_detail_value_' + row.id" aria-hidden="true">
-            {{ row.labelKey | translate }}
-          </label>
-        </p-floatlabel>
+        </div>
+        <div
+          class="text-sm max-w-15rem text-responsive"
+          [ariaLabel]="'ICONSET.ICONS.DETAIL.VERSION' | translate"
+          [pTooltip]="'ICONSET.ICONS.DETAIL.VERSION' | translate"
+          tooltipPosition="top"
+          tooltipEvent="hover"
+        >
+          {{ item?.version }}
+        </div>
+        <div
+          class="text-sm max-w-15rem text-responsive"
+          [ariaLabel]="'ICONSET.ICONS.DETAIL.SIZE' | translate"
+          [pTooltip]="'ICONSET.ICONS.DETAIL.SIZE' | translate"
+          tooltipPosition="top"
+          tooltipEvent="hover"
+        >
+          {{ item?.width + ' x ' + item?.height }}
+        </div>
+      </div>
+      @if (svgSrc()) {
+        <div class="flex flex-column gap-0">
+          <img class="ml-2 w-3rem h-3rem" [src]="svgSrc()" [alt]="item?.name" />
+          <span class="text-xs text-center">{{ item.type }}</span>
+        </div>
+      } @else {
+        <span class="pi pi-image text-2xl" aria-hidden="true"></span>
       }
-    }
+    </div>
+    <!-- CONTENT -->
+    <div class="px-3 py-2 flex flex-row justify-content-between align-items-center gap-4">
+      @if (isCurrentTheme() === true) {
+        @let iconClass = getIconCSS();
+        <div class="flex flex-column justify-content-center align-items-center gap-0">
+          <span [class]="'w-3rem h-3rem ' + iconClass" [attr.aria-label]="iconClass"></span>
+          <span class="text-xs text-center">{{ 'ICONSET.ICONS.DETAIL.CSS_LOADED' | translate }}</span>
+        </div>
+      }
+      @if (item?.locked === true) {
+        <span class="pi pi-thumbtack"></span>
+        <p-button
+          *ocxIfPermission="'ICON#EDIT'"
+          id="th_detail_icon_detail_unlock"
+          size="small"
+          (onClick)="manageLock(false)"
+          [ariaLabel]="'ICONSET.ICONS.DETAIL.LOCKED_OFF' | translate"
+          [pTooltip]="'ICONSET.ICONS.DETAIL.LOCKED_OFF.TOOLTIP' | translate"
+          tooltipPosition="top"
+          tooltipEvent="hover"
+        >
+          {{ 'ICONSET.ICONS.DETAIL.LOCKED_OFF' | translate }}
+        </p-button>
+      } @else {
+        <p-button
+          *ocxIfPermission="'ICON#EDIT'"
+          id="th_detail_icon_detail_lock"
+          size="small"
+          icon="pi pi-thumbtack"
+          (onClick)="manageLock(true)"
+          [label]="'ICONSET.ICONS.DETAIL.LOCKED_ON' | translate"
+          [ariaLabel]="'ICONSET.ICONS.DETAIL.LOCKED_ON' | translate"
+          [pTooltip]="'ICONSET.ICONS.DETAIL.LOCKED_ON.TOOLTIP' | translate"
+          tooltipPosition="top"
+          tooltipEvent="hover"
+        >
+        </p-button>
+      }
+    </div>
   </div>
 }

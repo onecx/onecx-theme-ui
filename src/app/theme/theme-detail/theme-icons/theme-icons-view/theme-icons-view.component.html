@@ -1,0 +1,16 @@
+@let exception = exceptionKey();
+@if (exception) {
+  <p-message id="th_detail_icons_view_error_message" styleClass="m-2 w-fit" severity="error">
+    {{ exception | translate }}
+  </p-message>
+} @else if (loading()) {
+  <p-message id="th_detail_icons_view_loading" styleClass="my-2 w-fit" severity="info">
+    {{ 'ICONSET.ICONS.LOADING' | translate }}
+  </p-message>
+} @else if (icons().length === 0) {
+  <p-message id="th_detail_icons_view_no_data_message" styleClass="my-2 w-fit" severity="info">
+    {{ 'ICONSET.ICONS.NO_DATA' | translate }}
+  </p-message>
+} @else if (icons().length > 0) {
+  <app-theme-icon-list [icons]="icons()" (iconSelected)="iconSelected.emit($event)"></app-theme-icon-list>
+}

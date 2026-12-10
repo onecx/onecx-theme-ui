@@ -3,7 +3,7 @@
     {{ 'ICONSET.ICONS.NO_DATA' | translate }}
   </p-message>
 } @else {
-  <div class="flex flex-column sm:flex-row justify-content-between gap-4">
+  <div class="flex flex-column gap-4">
     <div class="w-full flex flex-column justify-content-start gap-2">
       <div id="th_detail_icons_list" class="flex flex-wrap gap-3">
         @for (tile of tiles(); track tile.name) {
@@ -68,9 +68,6 @@
           [currentPageReportTemplate]="'{first} - {last} ' + ('ACTIONS.SEARCH.OF' | translate) + ' {totalRecords}'"
         ></p-paginator>
       </div>
-    </div>
-    <div *ocxIfPermission="'ICON#VIEW'" class="th-icon-detail w-25rem p-3 pt-1 h-full th-icon-detail border-round-md">
-      <app-theme-icon-detail [icon]="selectedIcon()" (lockedChange)="onLockedChange($event)"></app-theme-icon-detail>
     </div>
   </div>
 }

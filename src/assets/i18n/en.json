@@ -6,6 +6,10 @@
       "NO.TOOLTIP": "Cancel without change",
       "YES.TOOLTIP": "Confirm and execute"
     },
+    "COPY": {
+      "LABEL": "Copy",
+      "CLIPBOARD": "Copy to clipboard"
+    },
     "CREATE": {
       "THEME": "Create",
       "THEME.TOOLTIP": "Create a new Theme",
@@ -204,6 +208,10 @@
   },
   "ICONSET": {
     "ADD": "Add Iconset",
+    "ADMIN": {
+      "MANAGE": "Manage Icons",
+      "BACK": "Back to icon list"
+    },
     "NO_DATA": "No Iconsets available",
     "UPLOAD": {
       "OK": "The Iconset was uploaded successfully",
@@ -226,6 +234,7 @@
       "LOADING": "Loading Icons...",
       "LOAD_ERROR": "An error has occurred. The Icons could not be loaded.",
       "DETAIL": {
+        "CSS_LOADED": "Loaded via CSS class",
         "HINT": "Select an icon to display its details here.",
         "ID": "ID",
         "NAME": "Name",

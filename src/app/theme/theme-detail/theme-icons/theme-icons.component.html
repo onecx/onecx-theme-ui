@@ -1,102 +1,55 @@
-@let exception = exceptionKey();
-@if (exception) {
-  <p-message id="th_detail_icons_error_message" styleClass="m-2 w-fit" severity="error">
-    {{ exception | translate }}
-  </p-message>
-} @else {
-  @if (iconSets().length === 0 && !loading()) {
-    <p-message id="th_detail_icons_no_data_message" styleClass="my-2 w-fit" severity="info">
-      {{ 'ICONSET.NO_DATA' | translate }}
-    </p-message>
-  }
-
-  <p-accordion
-    id="th_detail_icons_accordion"
-    class="block w-full"
-    [multiple]="true"
-    [value]="openPanels()"
-    (valueChange)="onPanelChange($event)"
-  >
-    @for (iconSet of iconSets(); track iconSet.prefix) {
-      <p-accordion-panel [value]="iconSet.prefix">
-        <p-accordion-header>
-          <div class="w-full px-4 flex flex-row justify-content-between align-items-center gap-3">
-            <span class="flex flex-row justify-content-start gap-3">
-              <span [id]="'th_detail_icons_header_' + iconSet.prefix + '_name'" class="w-20rem text-responsive">
-                {{ iconSet.name }}
-              </span>
-              <span
-                [id]="'th_detail_icons_header_' + iconSet.prefix + '_count'"
-                class="w-8rem"
-                [pTooltip]="'ICONSET.TOOLTIPS.COUNT' | translate"
-                tooltipPosition="top"
-                tooltipEvent="hover"
-              >
-                Icons: {{ iconSet.iconCount }}
-              </span>
-              @if (iconSet.version) {
-                <span
-                  [id]="'th_detail_icons_header_' + iconSet.prefix + '_version'"
-                  [pTooltip]="'ICONSET.TOOLTIPS.VERSION' | translate"
-                  tooltipPosition="top"
-                  tooltipEvent="hover"
-                >
-                  Version: {{ iconSet.version }}
-                </span>
-              }
-            </span>
-            <p-button
-              *ocxIfPermission="'ICONSET#DELETE'"
-              [id]="'th_detail_icons_action_delete_' + iconSet.prefix"
-              icon="pi pi-trash"
-              class="action-button p-button-icon-only"
-              (onClick)="$event.stopPropagation(); onDelete(iconSet)"
-              (keydown.enter)="$event.stopPropagation()"
-              (keydown.space)="$event.stopPropagation()"
-              [ariaLabel]="'ICONSET.TOOLTIPS.DELETE' | translate"
-              [pTooltip]="'ICONSET.TOOLTIPS.DELETE' | translate"
-              tooltipPosition="top"
-              tooltipEvent="hover"
-            ></p-button>
-          </div>
-        </p-accordion-header>
-        <p-accordion-content>
-          @let iconList = iconsByPrefix()[iconSet.prefix];
-          @if (isLoadingIcons(iconSet.prefix)) {
-            <p-message [id]="'th_detail_icons_loading_' + iconSet.prefix" severity="info" styleClass="m-3 w-fit">
-              {{ 'ICONSET.ICONS.LOADING' | translate }}
-            </p-message>
-          } @else if (iconList) {
-            <div class="p-3">
-              <app-theme-icon-list [icons]="iconList" (lockedChange)="onLockedChange($event)"></app-theme-icon-list>
-            </div>
-          }
-        </p-accordion-content>
-      </p-accordion-panel>
+<div class="flex flex-column sm:flex-row justify-content-between gap-4">
+  <div class="w-full flex flex-column justify-content-start gap-2">
+    @if (adminView()) {
+      <app-theme-icons-admin
+        [themeName]="themeName()"
+        [activated]="activated()"
+        [updatedIcon]="updatedIcon()"
+        (iconSelected)="onIconSelected($event)"
+      ></app-theme-icons-admin>
+    } @else {
+      <app-theme-icons-view
+        [themeName]="themeName()"
+        [activated]="activated()"
+        [updatedIcon]="updatedIcon()"
+        (manage)="switchMode(true)"
+        (iconSelected)="onIconSelected($event)"
+      ></app-theme-icons-view>
     }
-  </p-accordion>
-
-  <ng-container *ocxIfPermission="'ICONSET#CREATE'">
-    <!-- helper input because p-button cannot open the file dialog by itself -->
-    <input
-      #fileUpload
-      id="th_detail_icons_upload_input"
-      hidden
-      type="file"
-      accept=".json,application/json"
-      (change)="onFileSelected($event)"
-    />
-    <label class="hidden" for="th_detail_icons_upload_input" aria-hidden="true"> exists only for Sonar report </label>
-    <p-button
-      id="th_detail_icons_action_add"
-      class="action-button block mt-3"
-      icon="pi pi-plus"
-      [label]="'ICONSET.ADD' | translate"
-      (onClick)="fileUpload.click()"
-      [ariaLabel]="'ICONSET.TOOLTIPS.ADD' | translate"
-      [pTooltip]="'ICONSET.TOOLTIPS.ADD' | translate"
-      tooltipPosition="top"
-      tooltipEvent="hover"
-    ></p-button>
-  </ng-container>
-}
+  </div>
+  <div class="w-full sm:w-25rem flex flex-column justify-content-start align-items-end gap-3">
+    @if (adminView()) {
+      <p-button
+        id="th_detail_icons_admin_back"
+        class="action-button block"
+        icon="pi pi-arrow-left"
+        [label]="'ICONSET.ADMIN.BACK' | translate"
+        (onClick)="switchMode(false)"
+        [ariaLabel]="'ICONSET.ADMIN.BACK' | translate"
+        [pTooltip]="'ICONSET.ADMIN.BACK' | translate"
+        tooltipPosition="top"
+        tooltipEvent="hover"
+      ></p-button>
+    } @else {
+      <p-button
+        *ocxIfPermission="'ICONSET#EDIT'"
+        id="th_detail_icons_view_manage"
+        class="action-button block"
+        icon="pi pi-cog"
+        [label]="'ICONSET.ADMIN.MANAGE' | translate"
+        (onClick)="switchMode(true)"
+        [ariaLabel]="'ICONSET.ADMIN.MANAGE' | translate"
+        [pTooltip]="'ICONSET.ADMIN.MANAGE' | translate"
+        tooltipPosition="top"
+        tooltipEvent="hover"
+      ></p-button>
+    }
+    <ng-container *ocxIfPermission="'ICON#VIEW'">
+      <app-theme-icon-detail
+        [icon]="selectedIcon()"
+        (lockedChange)="onLockedChange($event)"
+        [isCurrentTheme]="isCurrentTheme()"
+      ></app-theme-icon-detail>
+    </ng-container>
+  </div>
+</div>

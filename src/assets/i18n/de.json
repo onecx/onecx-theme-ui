@@ -6,6 +6,10 @@
       "NO.TOOLTIP": "Abbruch ohne Änderung",
       "YES.TOOLTIP": "Bestätigen und Ausführen"
     },
+    "COPY": {
+      "LABEL": "Kopieren",
+      "CLIPBOARD": "In die Zwischenablage kopieren"
+    },
     "CREATE": {
       "THEME": "Erstellen",
       "THEME.TOOLTIP": "Ein neues Theme erstellen.",
@@ -204,6 +208,10 @@
   },
   "ICONSET": {
     "ADD": "Iconset hinzufügen",
+    "ADMIN": {
+      "MANAGE": "Icons verwalten",
+      "BACK": "Zurück zur Icon-Liste"
+    },
     "NO_DATA": "Keine Iconsets vorhanden",
     "UPLOAD": {
       "OK": "Das Iconset wurde erfolgreich hochgeladen",
@@ -226,6 +234,7 @@
       "LOADING": "Icons werden geladen...",
       "LOAD_ERROR": "Ein Fehler ist aufgetreten. Die Icons konnten nicht geladen werden.",
       "DETAIL": {
+        "CSS_LOADED": "via CSS Klasse geladen",
         "HINT": "Wählen Sie ein Icon aus, um dessen Details hier anzuzeigen.",
         "ID": "ID",
         "NAME": "Name",
@@ -236,7 +245,7 @@
         "LOCKED": "Fixiert?",
         "LOCKED_ON": "fixiert",
         "LOCKED_ON.TOOLTIP": "Das Icon ist fixiert und wird beim Entfernen des Iconsets nicht gelöscht.",
-        "LOCKED_OFF": "frei",
+        "LOCKED_OFF": "lösen",
         "LOCKED_OFF.TOOLTIP": "Das Icon ist nicht fixiert und wird beim Entfernen des Iconsets gelöscht.",
         "UPDATE_OK": "Das Icon wurde erfolgreich aktualisiert.",
         "UPDATE_NOK": "Ein Fehler ist aufgetreten. Das Icon konnte nicht aktualisiert werden.",
