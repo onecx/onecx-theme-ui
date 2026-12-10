@@ -6,7 +6,7 @@ import { TranslateModule } from '@ngx-translate/core'
 import { TranslateTestingModule } from 'ngx-translate-testing'
 import { BehaviorSubject } from 'rxjs'
 
-import { UserService } from '@onecx/angular-integration-interface'
+import { IconService, UserService } from '@onecx/angular-integration-interface'
 import { provideAlwaysGrantPermissionChecker } from '@onecx/angular-utils'
 
 import { Icon } from 'src/app/shared/generated'
@@ -17,35 +17,55 @@ describe('ThemeIconDetailComponent', () => {
   let component: ThemeIconDetailComponent
   let fixture: ComponentFixture<ThemeIconDetailComponent>
 
-  // the lock toggle is gated by *ocxIfPermission, which needs a UserService at the ROOT injector
+  // the lock/unlock button is gated by *ocxIfPermission, which needs a UserService at the ROOT injector
   // (a component-level entry would shadow it); lang$ feeds the accelerator's factories
   // (DynamicLocaleId, app initializer, TranslationConnectionService)
   const userServiceSpy = {
     lang$: new BehaviorSubject<string>('en')
   } as unknown as UserService
 
-  // the *ocxIfPermission gated toggle renders asynchronously, so wait for stability
+  // the component previews the css icon class of the current theme via the IconService
+  const iconServiceSpy = jasmine.createSpyObj<IconService>('IconService', ['requestIcon'])
+
+  // the *ocxIfPermission gated buttons render asynchronously, so wait for stability
   async function setIcon(icon: Icon | undefined): Promise<void> {
     fixture.componentRef.setInput('icon', icon)
+    fixture.componentRef.setInput('isCurrentTheme', false)
     fixture.detectChanges()
     await fixture.whenStable()
     fixture.detectChanges()
   }
 
-  function toggleButton(): HTMLElement {
-    return fixture.nativeElement.querySelector('#th_detail_icon_detail_locked') as HTMLElement
+  // the permission check of *ocxIfPermission resolves in a later task than whenStable observes
+  async function settle(): Promise<void> {
+    await new Promise((resolve) => setTimeout(resolve, 50))
+    fixture.detectChanges()
+    await fixture.whenStable()
+    fixture.detectChanges()
   }
 
-  function togglePressed(): boolean {
-    return toggleButton().getAttribute('aria-pressed') === 'true'
+  function lockButton(): HTMLElement {
+    return fixture.nativeElement.querySelector('#th_detail_icon_detail_lock') as HTMLElement
+  }
+
+  function unlockButton(): HTMLElement {
+    return fixture.nativeElement.querySelector('#th_detail_icon_detail_unlock') as HTMLElement
+  }
+
+  // the id is on the p-button host, the clickable element is the inner button
+  function click(selector: string): void {
+    const host = fixture.nativeElement.querySelector(selector) as HTMLElement
+    ;(host.matches('button') ? host : host.querySelector('button'))?.click()
+    fixture.detectChanges()
   }
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [
         ThemeIconDetailComponent,
-        // TranslateModule.forRoot() puts TranslateStore + TranslateService into the root injector, where
-        // the accelerator's eager TranslationConnectionService initializer resolves them
+        // TranslateModule.forRoot() is needed here (not just in the component's providers below): Angular
+        // flattens every imported NgModule's providers into the root injector, where the accelerator's
+        // eager TranslationConnectionService initializer resolves its TranslateService (-> TranslateStore)
         TranslateModule.forRoot(),
         TranslateTestingModule.withTranslations({
           de: require('src/assets/i18n/de.json'),
@@ -59,22 +79,32 @@ describe('ThemeIconDetailComponent', () => {
         provideAlwaysGrantPermissionChecker(),
         { provide: UserService, useValue: userServiceSpy }
       ]
-    }).compileComponents()
+    })
+      .overrideComponent(ThemeIconDetailComponent, {
+        add: {
+          providers: [{ provide: IconService, useValue: iconServiceSpy }]
+        }
+      })
+      .compileComponents()
+
+    spyOn(console, 'error')
+    iconServiceSpy.requestIcon.calls.reset()
+    iconServiceSpy.requestIcon.and.returnValue('')
 
     fixture = TestBed.createComponent(ThemeIconDetailComponent)
     component = fixture.componentInstance
+    fixture.componentRef.setInput('isCurrentTheme', false)
+    fixture.detectChanges()
   })
 
-  it('should show a hint and no toggle when no icon is selected', async () => {
-    fixture.detectChanges()
+  it('should show a hint when no icon is selected', async () => {
+    await setIcon(undefined)
 
     expect(fixture.nativeElement.querySelector('#th_detail_icon_detail_hint')).toBeTruthy()
     expect(fixture.nativeElement.querySelector('#th_detail_icon_detail')).toBeNull()
-    expect(fixture.nativeElement.querySelector('#th_detail_icon_detail_locked')).toBeNull()
-    expect(component.rows()).toEqual([])
   })
 
-  it('should display the name, version, parent and size of the icon', async () => {
+  it('should display the name, version, size, type and preview of the icon', async () => {
     await setIcon({
       id: 'i1',
       name: 'mdi:home',
@@ -86,88 +116,144 @@ describe('ThemeIconDetailComponent', () => {
       height: 24
     })
 
-    const value = (row: string) =>
-      (fixture.nativeElement.querySelector('#th_detail_icon_detail_value_' + row) as HTMLInputElement).value
-    expect(value('name')).toBe('mdi:home')
-    expect(value('version')).toBe('7.4.47')
-    expect(value('parent')).toBe('mdi:root')
-    expect(value('size')).toBe('24 x 24')
+    const header = fixture.nativeElement.querySelector('.th-icon-detail-header') as HTMLElement
+    expect(header.textContent).toContain('mdi:home')
+    expect(header.textContent).toContain('7.4.47')
+    expect(header.textContent).toContain('24 x 24')
+    expect(header.textContent).toContain('regular')
+    const img = header.querySelector('img') as HTMLImageElement
+    expect(img.getAttribute('src')).toContain('data:image/svg+xml')
+    expect(img.getAttribute('alt')).toBe('mdi:home')
   })
 
-  it('should reflect the locked state of the icon in the toggle button', async () => {
+  it('should have no image source when no icon is given', async () => {
+    await setIcon(undefined)
+
+    expect(component.svgSrc()).toBeUndefined()
+  })
+
+  it('should show a placeholder when the icon has no body', async () => {
+    const icon = { id: 'i1', name: 'mdi:nobody', type: 'SVG' } as Icon
+    // the component tolerates incomplete data from the api
+    await setIcon(icon)
+
+    const header = fixture.nativeElement.querySelector('.th-icon-detail-header') as HTMLElement
+    expect(header.querySelector('img')).toBeNull()
+    expect(header.querySelector('.pi-image')).toBeTruthy()
+  })
+
+  it('should show the unlock button with a thumbtack when the icon is locked', async () => {
     await setIcon({ id: 'i1', name: 'mdi:home', type: 'SVG', body: '<path d="M0 0"/>', locked: true })
-    expect(togglePressed()).toBeTrue()
+    await settle()
 
-    await setIcon({ id: 'i1', name: 'mdi:home', type: 'SVG', body: '<path d="M0 0"/>', locked: false })
-    expect(togglePressed()).toBeFalse()
+    expect(unlockButton()).toBeTruthy()
+    expect(lockButton()).toBeNull()
   })
 
-  it('should emit the new locked state when the toggle is flipped', async () => {
-    await setIcon({ id: 'i1', name: 'mdi:home', type: 'SVG', body: '<path d="M0 0"/>', prefix: 'mdi', locked: false })
+  it('should show the lock button when the icon is not locked', async () => {
+    await setIcon({ id: 'i1', name: 'mdi:home', type: 'SVG', body: '<path d="M0 0"/>', locked: false })
+    await settle()
+
+    expect(lockButton()).toBeTruthy()
+    expect(unlockButton()).toBeNull()
+  })
+
+  it('should show the lock button by default when the icon has no locked state', async () => {
+    await setIcon({ id: 'i1', name: 'mdi:home', type: 'SVG', body: '<path d="M0 0"/>' })
+    await settle()
+
+    expect(lockButton()).toBeTruthy()
+  })
+
+  it('should emit the new locked state when the unlock button is clicked', async () => {
+    await setIcon({ id: 'i1', name: 'mdi:home', type: 'SVG', body: '<path d="M0 0"/>', prefix: 'mdi', locked: true })
+    await settle()
     const spy = jasmine.createSpy()
     component.lockedChange.subscribe(spy)
 
-    component.lockedControl.setValue(true, { emitEvent: true })
+    click('#th_detail_icon_detail_unlock')
+
+    expect(spy).toHaveBeenCalledOnceWith({ id: 'i1', prefix: 'mdi', locked: false })
+  })
+
+  it('should emit the new locked state when the lock button is clicked', async () => {
+    await setIcon({ id: 'i1', name: 'mdi:home', type: 'SVG', body: '<path d="M0 0"/>', prefix: 'mdi', locked: false })
+    await settle()
+    const spy = jasmine.createSpy()
+    component.lockedChange.subscribe(spy)
+
+    click('#th_detail_icon_detail_lock')
 
     expect(spy).toHaveBeenCalledOnceWith({ id: 'i1', prefix: 'mdi', locked: true })
   })
 
-  it('should not emit when the toggle is set back to the current locked state', async () => {
-    await setIcon({ id: 'i1', name: 'mdi:home', type: 'SVG', body: '<path d="M0 0"/>', prefix: 'mdi', locked: true })
+  it('should not emit when the buttons are not rendered (no icon)', async () => {
+    await setIcon(undefined)
     const spy = jasmine.createSpy()
     component.lockedChange.subscribe(spy)
 
-    component.lockedControl.setValue(true, { emitEvent: true }) // unchanged
+    expect(lockButton()).toBeNull()
+    expect(unlockButton()).toBeNull()
+    expect(spy).not.toHaveBeenCalled()
+  })
+
+  it('should not emit when the lock is toggled without an icon', async () => {
+    const spy = jasmine.createSpy()
+    component.lockedChange.subscribe(spy)
+
+    component.manageLock(true)
 
     expect(spy).not.toHaveBeenCalled()
   })
 
-  it('should expose no svg and not emit when the toggle is flipped without an icon', async () => {
-    const spy = jasmine.createSpy()
-    component.lockedChange.subscribe(spy)
-
-    expect(component.svgSrc()).toBeUndefined()
-
-    component.lockedControl.setValue(true, { emitEvent: true })
-
-    expect(spy).not.toHaveBeenCalled()
-  })
-
-  it('should not emit when the toggle value is null', async () => {
-    await setIcon({ id: 'i1', name: 'mdi:home', type: 'SVG', body: '<path d="M0 0"/>', prefix: 'mdi', locked: false })
-    const spy = jasmine.createSpy()
-    component.lockedChange.subscribe(spy)
-
-    component.lockedControl.setValue(null as unknown as boolean, { emitEvent: true })
-
-    expect(spy).not.toHaveBeenCalled()
-  })
-
-  it('should default to empty values when the icon has no id, name, type or locked state', async () => {
-    const icon: Icon = { name: 'mdi:home', type: 'SVG', body: '<path d="M0 0"/>', version: '1.0' }
-    const partial = icon as Partial<Icon>
-    delete partial.name
-    delete partial.type // the component tolerates incomplete data from the api
+  it('should tolerate an icon without name and type', async () => {
+    const icon = { id: 'i1', type: 'SVG', body: '<path d="M0 0"/>', version: '1.0' } as Icon
+    // the component tolerates incomplete data from the api
     await setIcon(icon)
 
-    expect(component.rows().find((r) => r.id === 'id')?.value).toBe('')
-    expect(component.rows().find((r) => r.id === 'name')?.value).toBe('')
-    expect(component.rows().find((r) => r.id === 'type')?.value).toBe('')
+    expect(fixture.nativeElement.querySelector('#th_detail_icon_detail')).toBeTruthy()
+    expect(lockButton()).toBeTruthy()
   })
 
-  it('should default the id, prefix and locked value when they are missing', async () => {
-    // an icon without id, prefix or locked state: the row values and the emitted event fall back to defaults
+  it('should default the id and prefix when they are missing', async () => {
+    // an icon without id or prefix: the emitted event falls back to empty defaults
     const icon: Icon = { name: 'mdi:home', type: 'SVG', body: '<path d="M0 0"/>' }
     delete icon.id
     delete icon.prefix
     await setIcon(icon)
+    await settle()
     const spy = jasmine.createSpy()
     component.lockedChange.subscribe(spy)
 
-    component.lockedControl.setValue(true, { emitEvent: true })
+    click('#th_detail_icon_detail_lock')
 
-    expect(component.rows().find((r) => r.id === 'id')?.value).toBe('')
-    expect(component.rows().find((r) => r.id === 'prefix')?.value).toBe('')
     expect(spy).toHaveBeenCalledOnceWith({ id: '', prefix: '', locked: true })
+  })
+
+  it('should preview the css icon class of the current theme', async () => {
+    // the typed spy resolves to undefined, so the resolved class name is cast in
+    iconServiceSpy.requestIcon.and.returnValue('icon-mdi-home' as unknown as ReturnType<IconService['requestIcon']>)
+    fixture.componentRef.setInput('icon', { id: 'i1', name: 'mdi:home', type: 'SVG', body: '<path d="M0 0"/>' })
+    fixture.componentRef.setInput('isCurrentTheme', true)
+    fixture.detectChanges()
+    await fixture.whenStable()
+    fixture.detectChanges()
+    // the resource loader resolves in a later task than whenStable observes
+    await new Promise((resolve) => setTimeout(resolve, 50))
+    fixture.detectChanges()
+    await fixture.whenStable()
+    fixture.detectChanges()
+
+    expect(iconServiceSpy.requestIcon).toHaveBeenCalledOnceWith('mdi:home', 'svg')
+    const preview = fixture.nativeElement.querySelector('[aria-label="icon-mdi-home"]') as HTMLElement
+    expect(preview).toBeTruthy()
+    expect(fixture.nativeElement.textContent).toContain('Loaded via CSS class')
+  })
+
+  it('should not request the css icon class when the theme is not the current one', async () => {
+    await setIcon({ id: 'i1', name: 'mdi:home', type: 'SVG', body: '<path d="M0 0"/>' })
+
+    expect(iconServiceSpy.requestIcon).not.toHaveBeenCalled()
+    expect(fixture.nativeElement.textContent).not.toContain('Loaded via CSS class')
   })
 })

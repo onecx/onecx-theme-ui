@@ -25,6 +25,10 @@ export const Utils = {
     }
   },
 
+  copyToClipboard(text?: string): void {
+    if (text) navigator.clipboard.writeText(text).catch((err) => console.error(err))
+  },
+
   sortByLocale(a: string, b: string): number {
     return a.toUpperCase().localeCompare(b.toUpperCase())
   },

@@ -17,7 +17,7 @@ describe('ThemeIconListComponent', () => {
   let component: ThemeIconListComponent
   let fixture: ComponentFixture<ThemeIconListComponent>
 
-  // the component resolves ICON#VIEW/ICON#EDIT via UserService.hasPermission and the detail pane is
+  // the component resolves ICON#VIEW/ICON#EDIT via UserService.hasPermission and the tiles are
   // gated by *ocxIfPermission, so grant everything; lang$ feeds the accelerator's factories
   // (DynamicLocaleId, app initializer, TranslationConnectionService)
   const userServiceSpy = {
@@ -169,64 +169,16 @@ describe('ThemeIconListComponent', () => {
       return fixture.nativeElement.querySelector('#th_detail_icons_list_item_' + id) as HTMLElement
     }
 
-    function detailValue(row: string): string {
-      return (fixture.nativeElement.querySelector('#th_detail_icon_detail_value_' + row) as HTMLInputElement).value
-    }
-
-    function togglePressed(): boolean {
-      return (
-        (fixture.nativeElement.querySelector('#th_detail_icon_detail_locked') as HTMLElement).getAttribute(
-          'aria-pressed'
-        ) === 'true'
-      )
-    }
-
-    it('should display the hint when no icon is selected', async () => {
-      await setIcons(icons)
-
-      expect(fixture.nativeElement.querySelector('#th_detail_icon_detail_hint')).toBeTruthy()
-      expect(fixture.nativeElement.querySelector('#th_detail_icon_detail')).toBeNull()
-    })
-
-    it('should select the icon when its tile is clicked and show its details', async () => {
+    it('should select the icon and emit it when its tile is clicked', async () => {
+      const spy = jasmine.createSpy()
+      const sub = component.iconSelected.subscribe(spy)
       await setIcons(icons)
 
       tile('i1').click()
       fixture.detectChanges()
 
       expect(tile('i1').classList.contains('th-icon-tile-selected')).toBeTrue()
-      expect(fixture.nativeElement.querySelector('#th_detail_icon_detail')).toBeTruthy()
-      expect(detailValue('name')).toBe('mdi:home')
-      expect(detailValue('version')).toBe('7.4.47')
-      expect(detailValue('size')).toBe('24 x 24')
-      expect(detailValue('parent')).toBe('')
-    })
-
-    it('should reflect the locked state of the selected icon in the toggle button', async () => {
-      await setIcons(icons)
-
-      tile('i1').click() // locked
-      fixture.detectChanges()
-      await fixture.whenStable() // the *ocxIfPermission gated toggle renders asynchronously
-      fixture.detectChanges()
-      expect(togglePressed()).toBeTrue()
-
-      tile('i2').click() // not locked
-      fixture.detectChanges()
-      await fixture.whenStable()
-      fixture.detectChanges()
-      expect(togglePressed()).toBeFalse()
-    })
-
-    it('should forward the changed locked state of the selected icon', async () => {
-      const spy = jasmine.createSpy()
-      fixture.componentRef.setInput('icons', icons)
-      const sub = component.lockedChange.subscribe(spy)
-
-      component.onLockedChange({ id: 'i1', prefix: 'mdi', locked: true })
-      fixture.detectChanges()
-
-      expect(spy).toHaveBeenCalledWith({ id: 'i1', prefix: 'mdi', locked: true })
+      expect(spy).toHaveBeenCalledWith(icons[0])
       sub.unsubscribe()
     })
 
@@ -239,21 +191,6 @@ describe('ThemeIconListComponent', () => {
       fixture.detectChanges()
 
       expect(item.classList.contains('th-icon-tile-selected')).toBeTrue()
-      expect(fixture.nativeElement.querySelector('#th_detail_icon_detail')).toBeTruthy()
-    })
-
-    it('should show empty values for properties the icon does not have', async () => {
-      await setIcons(icons)
-
-      tile('i2').click()
-      fixture.detectChanges()
-
-      expect(tile('i2').classList.contains('th-icon-tile-selected')).toBeTrue()
-      expect(tile('i1').classList.contains('th-icon-tile-selected')).toBeFalse()
-      expect(detailValue('name')).toBe('mdi:abacus')
-      expect(detailValue('size')).toBe('')
-      expect(detailValue('parent')).toBe('')
-      expect(detailValue('version')).toBe('')
     })
 
     it('should not highlight a tile when no icon is selected', async () => {
@@ -263,7 +200,9 @@ describe('ThemeIconListComponent', () => {
       expect(tile('i2').classList.contains('th-icon-tile-selected')).toBeFalse()
     })
 
-    it('should deselect the icon on next click', async () => {
+    it('should deselect the icon and emit undefined on next click', async () => {
+      const spy = jasmine.createSpy()
+      const sub = component.iconSelected.subscribe(spy)
       await setIcons(icons)
 
       tile('i1').click()
@@ -273,6 +212,8 @@ describe('ThemeIconListComponent', () => {
       tile('i1').click()
       fixture.detectChanges()
       expect(tile('i1').classList.contains('th-icon-tile-selected')).toBeFalse()
+      expect(spy).toHaveBeenCalledWith(undefined)
+      sub.unsubscribe()
     })
   })
 })

@@ -1,7 +1,9 @@
-:host {
-  --p-togglebutton-checked-background: var(--th-icon-tile-locked-bg);
+.th-icon-detail {
+  box-shadow:
+    rgba(60, 64, 67, 0.3) 0px 1px 2px 0px,
+    rgba(60, 64, 67, 0.15) 0px 1px 3px 1px;
+}
 
-  .p-inputtext:disabled.th-icon-detail-parent {
-    background-color: var(--th-icon-tile-bg, #eff5ff);
-  }
+.th-icon-detail-header {
+  background-color: rgb(from var(--primary-color) r g b / 0.1);
 }
