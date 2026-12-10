@@ -44,6 +44,11 @@ describe('ThemeIconDetailComponent', () => {
     fixture.detectChanges()
   }
 
+  function setIconCount(count: number): void {
+    fixture.componentRef.setInput('iconCount', count)
+    fixture.detectChanges()
+  }
+
   function lockButton(): HTMLElement {
     return fixture.nativeElement.querySelector('#th_detail_icon_detail_lock') as HTMLElement
   }
@@ -97,11 +102,30 @@ describe('ThemeIconDetailComponent', () => {
     fixture.detectChanges()
   })
 
-  it('should show a hint when no icon is selected', async () => {
+  it('should hide the hint while no icons are available', async () => {
     await setIcon(undefined)
 
-    expect(fixture.nativeElement.querySelector('#th_detail_icon_detail_hint')).toBeTruthy()
+    const hint = fixture.nativeElement.querySelector('#th_detail_icon_detail_hint') as HTMLElement
+    expect(hint).toBeTruthy()
+    expect(hint.classList.contains('hidden')).toBeTrue()
     expect(fixture.nativeElement.querySelector('#th_detail_icon_detail')).toBeNull()
+  })
+
+  it('should display the hint when icons are available and no icon is selected', async () => {
+    setIconCount(3)
+    await setIcon(undefined)
+
+    const hint = fixture.nativeElement.querySelector('#th_detail_icon_detail_hint') as HTMLElement
+    expect(hint.classList.contains('hidden')).toBeFalse()
+  })
+
+  it('should hide the hint again when the last icon is removed', async () => {
+    setIconCount(2)
+    await setIcon(undefined)
+    setIconCount(0)
+
+    const hint = fixture.nativeElement.querySelector('#th_detail_icon_detail_hint') as HTMLElement
+    expect(hint.classList.contains('hidden')).toBeTrue()
   })
 
   it('should display the name, version, size, type and preview of the icon', async () => {

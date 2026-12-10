@@ -277,6 +277,16 @@ describe('ThemeIconsAdminComponent', () => {
       expect(fixture.nativeElement.querySelectorAll('app-theme-icon-list img')).toHaveSize(2)
     })
 
+    it('should emit the number of loaded icons for the detail pane hint', async () => {
+      await activate()
+      const spy = jasmine.createSpy()
+      component.iconsLoaded.subscribe(spy)
+
+      await openPanel('mdi')
+
+      expect(spy).toHaveBeenCalledWith(icons.length)
+    })
+
     it('should not load the icons again when the panel is opened a second time', async () => {
       await activate()
 

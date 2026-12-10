@@ -1,6 +1,6 @@
 @let item = icon();
 @if (!item) {
-  <p-message id="th_detail_icon_detail_hint" styleClass="w-20rem" severity="info">
+  <p-message id="th_detail_icon_detail_hint" class="w-20rem" [class.hidden]="iconCount() === 0" severity="info">
     {{ 'ICONSET.ICONS.DETAIL.HINT' | translate }}
   </p-message>
 } @else {

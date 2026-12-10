@@ -33,6 +33,8 @@ export class ThemeIconsViewComponent {
   public readonly manage = output<void>()
   // the user selected an icon in the list; the parent shows its details
   public readonly iconSelected = output<Icon | undefined>()
+  // the icons of the theme were loaded (or reset); the parent passes the count to the detail pane
+  public readonly iconsLoaded = output<number>()
   public readonly icons = signal<Icon[]>([])
   public readonly loading = signal(false)
   public readonly exceptionKey = signal<string | undefined>(undefined)
@@ -49,6 +51,8 @@ export class ThemeIconsViewComponent {
       const updated = this.updatedIcon()
       if (updated) this.icons.update((icons) => icons.map((icon) => (icon.id === updated.id ? updated : icon)))
     })
+    // the parent shows the hint only while icons exist
+    effect(() => this.iconsLoaded.emit(this.icons().length))
   }
 
   private loadIcons(refId: string): void {

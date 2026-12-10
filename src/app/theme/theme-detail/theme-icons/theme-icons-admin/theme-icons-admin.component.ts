@@ -44,6 +44,8 @@ export class ThemeIconsAdminComponent {
   public readonly updatedIcon = input<Icon | undefined>()
   // the user selected an icon in a panel; the parent shows its details
   public readonly iconSelected = output<Icon | undefined>()
+  // the icons of the loaded panels changed; the parent passes the count to the detail pane
+  public readonly iconsLoaded = output<number>()
   public readonly iconSets = signal<IconSet[]>([])
   public readonly loading = signal(false)
   public readonly exceptionKey = signal<string | undefined>(undefined)
@@ -97,6 +99,8 @@ export class ThemeIconsAdminComponent {
           : byPrefix
       )
     })
+    // the parent shows the hint only while icons exist
+    effect(() => this.iconsLoaded.emit(Object.values(this.iconsByPrefix()).reduce((sum, list) => sum + list.length, 0)))
   }
 
   public onPanelChange(value: string | number | string[] | number[] | null | undefined): void {

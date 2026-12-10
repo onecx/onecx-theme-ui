@@ -48,6 +48,8 @@ export class ThemeIconsComponent {
   public readonly adminView = signal(false)
   // the icon selected in one of the lists, shown in the detail pane
   public readonly selectedIcon = signal<Icon | undefined>(undefined)
+  // the number of icons available in the current view, shown as a hint in the detail pane
+  public readonly iconCount = signal(0)
   // the last persisted icon; the lists patch it into their data so the tiles show the new state
   public readonly updatedIcon = signal<Icon | undefined>(undefined)
 

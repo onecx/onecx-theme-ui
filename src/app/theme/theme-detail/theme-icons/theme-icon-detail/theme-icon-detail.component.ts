@@ -33,6 +33,8 @@ export class ThemeIconDetailComponent {
   // signals
   public readonly icon = input<Icon | undefined>(undefined)
   public readonly isCurrentTheme = input.required<boolean>()
+  // the number of icons available in the current view; the hint is only shown when there are some
+  public readonly iconCount = input<number>(0)
   // emits the new locked state so the parent (which owns the api) can persist it
   public readonly lockedChange = output<{ id: string; prefix: string; locked: boolean }>()
   // the icon body rendered as an image

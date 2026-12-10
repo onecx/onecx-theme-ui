@@ -6,6 +6,7 @@
         [activated]="activated()"
         [updatedIcon]="updatedIcon()"
         (iconSelected)="onIconSelected($event)"
+        (iconsLoaded)="iconCount.set($event)"
       ></app-theme-icons-admin>
     } @else {
       <app-theme-icons-view
@@ -14,6 +15,7 @@
         [updatedIcon]="updatedIcon()"
         (manage)="switchMode(true)"
         (iconSelected)="onIconSelected($event)"
+        (iconsLoaded)="iconCount.set($event)"
       ></app-theme-icons-view>
     }
   </div>
@@ -49,6 +51,7 @@
         [icon]="selectedIcon()"
         (lockedChange)="onLockedChange($event)"
         [isCurrentTheme]="isCurrentTheme()"
+        [iconCount]="iconCount()"
       ></app-theme-icon-detail>
     </ng-container>
   </div>
