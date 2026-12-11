@@ -25,7 +25,7 @@ describe('ThemeIconsAdminComponent', () => {
   ])
   const msgServiceSpy = jasmine.createSpyObj<PortalMessageService>('PortalMessageService', ['success', 'error'])
   // the detail pane of the icon list previews the css icon class via the IconService
-  const iconServiceSpy = jasmine.createSpyObj<IconService>('IconService', ['requestIcon'])
+  const iconServiceSpy = jasmine.createSpyObj<IconService>('IconService', ['requestIconClass'])
   // the icons tab is permission gated (ocxIfPermission), which needs a UserService with hasPermission;
   // lang$ feeds the accelerator's factories (DynamicLocaleId, app initializer, TranslationConnectionService)
   const userServiceSpy = {
@@ -106,8 +106,8 @@ describe('ThemeIconsAdminComponent', () => {
 
   beforeEach(async () => {
     spyOn(console, 'error')
-    iconServiceSpy.requestIcon.calls.reset()
-    iconServiceSpy.requestIcon.and.returnValue('')
+    iconServiceSpy.requestIconClass.calls.reset()
+    iconServiceSpy.requestIconClass.and.returnValue('')
     iconsApiSpy.findIconSetsByRefId.calls.reset()
     iconsApiSpy.uploadIconSet.calls.reset()
     iconsApiSpy.deleteIconSetByRefIdAndPrefix.calls.reset()

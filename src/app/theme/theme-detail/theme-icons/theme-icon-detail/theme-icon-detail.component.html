@@ -70,6 +70,8 @@
           <span [class]="'w-3rem h-3rem ' + iconClass" [attr.aria-label]="iconClass"></span>
           <span class="text-xs text-center">{{ 'ICONSET.ICONS.DETAIL.CSS_LOADED' | translate }}</span>
         </div>
+      } @else {
+        <div></div>
       }
       @if (item?.locked === true) {
         <span class="pi pi-thumbtack"></span>

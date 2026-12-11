@@ -31,7 +31,7 @@ describe('ThemeIconsComponent', () => {
     hasPermission: jasmine.createSpy('hasPermission').and.resolveTo(true),
     lang$: new BehaviorSubject<string>('en')
   } as unknown as UserService
-  const iconServiceSpy = jasmine.createSpyObj<IconService>('IconService', ['requestIcon'])
+  const iconServiceSpy = jasmine.createSpyObj<IconService>('IconService', ['requestIconClass'])
   const icons = [{ id: 'i1', name: 'mdi:home', type: 'SVG', body: '<path d="M0 0"/>' }]
 
   // the permission checks of *ocxIfPermission resolve in a later task than whenStable observes
@@ -73,8 +73,8 @@ describe('ThemeIconsComponent', () => {
       })
       .compileComponents()
 
-    iconServiceSpy.requestIcon.calls.reset()
-    iconServiceSpy.requestIcon.and.returnValue('')
+    iconServiceSpy.requestIconClass.calls.reset()
+    iconServiceSpy.requestIconClass.and.returnValue('')
     iconsApiSpy.findIconsByCriteria.calls.reset()
     iconsApiSpy.findIconSetsByRefId.calls.reset()
     iconsApiSpy.updateIcon.calls.reset()

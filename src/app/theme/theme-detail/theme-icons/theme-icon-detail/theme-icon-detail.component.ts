@@ -47,7 +47,7 @@ export class ThemeIconDetailComponent {
     request: () => ({ name: this.icon()?.name, current: this.isCurrentTheme() }),
     loader: async ({ request: { name, current } }) => {
       if (!current || !name) return undefined
-      return await this.iconService.requestIcon(name, 'svg')
+      return await this.iconService.requestIconClass(name, 'svg')
     }
   })
   public readonly getIconCSS = computed(() => this.svgResource.value())

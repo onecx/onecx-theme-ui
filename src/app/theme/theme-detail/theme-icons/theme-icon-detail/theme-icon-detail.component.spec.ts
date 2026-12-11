@@ -25,7 +25,7 @@ describe('ThemeIconDetailComponent', () => {
   } as unknown as UserService
 
   // the component previews the css icon class of the current theme via the IconService
-  const iconServiceSpy = jasmine.createSpyObj<IconService>('IconService', ['requestIcon'])
+  const iconServiceSpy = jasmine.createSpyObj<IconService>('IconService', ['requestIconClass'])
 
   // the *ocxIfPermission gated buttons render asynchronously, so wait for stability
   async function setIcon(icon: Icon | undefined): Promise<void> {
@@ -93,8 +93,8 @@ describe('ThemeIconDetailComponent', () => {
       .compileComponents()
 
     spyOn(console, 'error')
-    iconServiceSpy.requestIcon.calls.reset()
-    iconServiceSpy.requestIcon.and.returnValue('')
+    iconServiceSpy.requestIconClass.calls.reset()
+    iconServiceSpy.requestIconClass.and.returnValue('')
 
     fixture = TestBed.createComponent(ThemeIconDetailComponent)
     component = fixture.componentInstance
@@ -256,7 +256,9 @@ describe('ThemeIconDetailComponent', () => {
 
   it('should preview the css icon class of the current theme', async () => {
     // the typed spy resolves to undefined, so the resolved class name is cast in
-    iconServiceSpy.requestIcon.and.returnValue('icon-mdi-home' as unknown as ReturnType<IconService['requestIcon']>)
+    iconServiceSpy.requestIconClass.and.returnValue(
+      'icon-mdi-home' as unknown as ReturnType<IconService['requestIconClass']>
+    )
     fixture.componentRef.setInput('icon', { id: 'i1', name: 'mdi:home', type: 'SVG', body: '<path d="M0 0"/>' })
     fixture.componentRef.setInput('isCurrentTheme', true)
     fixture.detectChanges()
@@ -268,7 +270,7 @@ describe('ThemeIconDetailComponent', () => {
     await fixture.whenStable()
     fixture.detectChanges()
 
-    expect(iconServiceSpy.requestIcon).toHaveBeenCalledOnceWith('mdi:home', 'svg')
+    expect(iconServiceSpy.requestIconClass).toHaveBeenCalledOnceWith('mdi:home', 'svg')
     const preview = fixture.nativeElement.querySelector('[aria-label="icon-mdi-home"]') as HTMLElement
     expect(preview).toBeTruthy()
     expect(fixture.nativeElement.textContent).toContain('Loaded via CSS class')
@@ -277,7 +279,7 @@ describe('ThemeIconDetailComponent', () => {
   it('should not request the css icon class when the theme is not the current one', async () => {
     await setIcon({ id: 'i1', name: 'mdi:home', type: 'SVG', body: '<path d="M0 0"/>' })
 
-    expect(iconServiceSpy.requestIcon).not.toHaveBeenCalled()
+    expect(iconServiceSpy.requestIconClass).not.toHaveBeenCalled()
     expect(fixture.nativeElement.textContent).not.toContain('Loaded via CSS class')
   })
 })
