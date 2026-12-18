@@ -3,10 +3,11 @@ import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { SimpleChange } from '@angular/core'
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing'
 import { provideNoopAnimations } from '@angular/platform-browser/animations'
-import { TranslateTestingModule } from 'ngx-translate-testing'
+import { TranslateService } from '@ngx-translate/core'
 import { of, throwError } from 'rxjs'
 
 import { PortalMessageService } from '@onecx/angular-integration-interface'
+import { provideTranslateTestingService } from '@onecx/angular-testing'
 
 import { MimeType, ImagesInternalAPIService, Theme } from 'src/app/shared/generated'
 import { Utils, LogoRefType } from 'src/app/shared/utils'
@@ -48,14 +49,16 @@ describe('ThemePropsComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [
-        ThemePropsComponent,
-        TranslateTestingModule.withTranslations({
+      imports: [ThemePropsComponent],
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideNoopAnimations(),
+        provideTranslateTestingService({
           de: require('src/assets/i18n/de.json'),
           en: require('src/assets/i18n/en.json')
-        }).withDefaultLanguage('de')
-      ],
-      providers: [provideHttpClient(), provideHttpClientTesting(), provideNoopAnimations()]
+        })
+      ]
     })
       .overrideComponent(ThemePropsComponent, {
         add: {
@@ -66,6 +69,9 @@ describe('ThemePropsComponent', () => {
         }
       })
       .compileComponents()
+
+    const translate = TestBed.inject(TranslateService)
+    translate.setFallbackLang('en')
   }))
 
   beforeEach(() => {

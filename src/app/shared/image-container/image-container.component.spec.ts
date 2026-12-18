@@ -1,12 +1,13 @@
+import { provideHttpClient } from '@angular/common/http'
+import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing'
-import { TranslateTestingModule } from 'ngx-translate-testing'
-import { EMPTY, of } from 'rxjs'
+import { TranslateService } from '@ngx-translate/core'
+import { of } from 'rxjs'
 
 import { AppStateService } from '@onecx/angular-integration-interface'
+import { provideTranslateTestingService } from '@onecx/angular-testing'
 
 import { ImageContainerComponent } from './image-container.component'
-import { provideHttpClientTesting } from '@angular/common/http/testing'
-import { provideHttpClient } from '@angular/common/http'
 
 class MockAppStateService {
   currentMfe$ = of({
@@ -26,19 +27,20 @@ describe('ImageContainerComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [
-        ImageContainerComponent,
-        TranslateTestingModule.withTranslations({
-          de: require('src/assets/i18n/de.json'),
-          en: require('src/assets/i18n/en.json')
-        }).withDefaultLanguage('en')
-      ],
+      imports: [ImageContainerComponent],
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
+        provideTranslateTestingService({
+          de: require('src/assets/i18n/de.json'),
+          en: require('src/assets/i18n/en.json')
+        }),
         { provide: AppStateService, useValue: new MockAppStateService() }
       ]
     }).compileComponents()
+
+    const translate = TestBed.inject(TranslateService)
+    translate.setFallbackLang('en')
   }))
 
   beforeEach(() => {
@@ -171,44 +173,18 @@ describe('ImageContainerComponent', () => {
       expect(component.imageLoadResult.emit).toHaveBeenCalledWith(false)
     })
   })
-})
 
-describe('ImageContainerComponent without default image URL', () => {
-  let component: ImageContainerComponent
-  let fixture: ComponentFixture<ImageContainerComponent>
+  describe('imageContainerComponent without default image URL', () => {
+    it('should not cascade to default URL when no default image URL is available', () => {
+      spyOn(component.imageLoadResult, 'emit')
+      component['_url'].set('/bff/url')
+      component['urlType'] = 'bff-url'
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
-      imports: [
-        ImageContainerComponent,
-        TranslateTestingModule.withTranslations({
-          de: require('src/assets/i18n/de.json'),
-          en: require('src/assets/i18n/en.json')
-        }).withDefaultLanguage('en')
-      ],
-      providers: [
-        provideHttpClient(),
-        provideHttpClientTesting(),
-        { provide: AppStateService, useValue: { currentMfe$: EMPTY } }
-      ]
-    }).compileComponents()
-  }))
+      component.onImageLoadError()
 
-  beforeEach(() => {
-    fixture = TestBed.createComponent(ImageContainerComponent)
-    component = fixture.componentInstance
-    fixture.detectChanges()
-  })
-
-  it('should not cascade to default URL when no default image URL is available', () => {
-    spyOn(component.imageLoadResult, 'emit')
-    component['_url'].set('/bff/url')
-    component['urlType'] = 'bff-url'
-
-    component.onImageLoadError()
-
-    expect(component.url()).toBe('/bff/url')
-    expect(component['urlType']).toBe('bff-url')
-    expect(component.imageLoadResult.emit).toHaveBeenCalledWith(false)
+      expect(component.url()).toBe('/bff/url')
+      expect(component['urlType']).toBe('bff-url')
+      expect(component.imageLoadResult.emit).toHaveBeenCalledWith(false)
+    })
   })
 })

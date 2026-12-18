@@ -1,12 +1,13 @@
 import { ComponentFixture, fakeAsync, flush, TestBed, waitForAsync } from '@angular/core/testing'
-import { TranslateTestingModule } from 'ngx-translate-testing'
+import { FormControl } from '@angular/forms'
+import { TranslateService } from '@ngx-translate/core'
 
 import { PortalMessageService } from '@onecx/angular-integration-interface'
+import { provideTranslateTestingService } from '@onecx/angular-testing'
 
 import { Theme } from 'src/app/shared/generated'
-import { themeVariables } from '../theme-variables'
 import { colorValueValidator, ThemeColorsComponent } from './theme-colors.component'
-import { FormControl } from '@angular/forms'
+import { themeVariables } from '../theme-variables'
 
 const generalColors = {
   'primary-color': '#000000',
@@ -41,14 +42,13 @@ describe('ThemeColorsComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [
-        ThemeColorsComponent,
-        TranslateTestingModule.withTranslations({
+      imports: [ThemeColorsComponent],
+      providers: [
+        provideTranslateTestingService({
           de: require('src/assets/i18n/de.json'),
           en: require('src/assets/i18n/en.json')
-        }).withDefaultLanguage('de')
-      ],
-      providers: []
+        })
+      ]
     })
       .overrideComponent(ThemeColorsComponent, {
         add: {
@@ -56,6 +56,9 @@ describe('ThemeColorsComponent', () => {
         }
       })
       .compileComponents()
+
+    const translate = TestBed.inject(TranslateService)
+    translate.setFallbackLang('de')
   }))
 
   beforeEach(() => {

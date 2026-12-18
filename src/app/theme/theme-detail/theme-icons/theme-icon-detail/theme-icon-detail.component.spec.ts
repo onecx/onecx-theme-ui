@@ -2,15 +2,14 @@ import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { provideNoopAnimations } from '@angular/platform-browser/animations'
-import { TranslateModule } from '@ngx-translate/core'
-import { TranslateTestingModule } from 'ngx-translate-testing'
+import { TranslateService } from '@ngx-translate/core'
 import { BehaviorSubject } from 'rxjs'
 
 import { IconService, UserService } from '@onecx/angular-integration-interface'
+import { provideTranslateTestingService } from '@onecx/angular-testing'
 import { provideAlwaysGrantPermissionChecker } from '@onecx/angular-utils'
 
 import { Icon } from 'src/app/shared/generated'
-
 import { ThemeIconDetailComponent } from './theme-icon-detail.component'
 
 describe('ThemeIconDetailComponent', () => {
@@ -66,22 +65,16 @@ describe('ThemeIconDetailComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [
-        ThemeIconDetailComponent,
-        // TranslateModule.forRoot() is needed here (not just in the component's providers below): Angular
-        // flattens every imported NgModule's providers into the root injector, where the accelerator's
-        // eager TranslationConnectionService initializer resolves its TranslateService (-> TranslateStore)
-        TranslateModule.forRoot(),
-        TranslateTestingModule.withTranslations({
-          de: require('src/assets/i18n/de.json'),
-          en: require('src/assets/i18n/en.json')
-        }).withDefaultLanguage('en')
-      ],
+      imports: [ThemeIconDetailComponent],
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
         provideNoopAnimations(),
         provideAlwaysGrantPermissionChecker(),
+        provideTranslateTestingService({
+          de: require('src/assets/i18n/de.json'),
+          en: require('src/assets/i18n/en.json')
+        }),
         { provide: UserService, useValue: userServiceSpy }
       ]
     })
@@ -92,6 +85,8 @@ describe('ThemeIconDetailComponent', () => {
       })
       .compileComponents()
 
+    const translate = TestBed.inject(TranslateService)
+    translate.setFallbackLang('en')
     spyOn(console, 'error')
     iconServiceSpy.requestIconClass.calls.reset()
     iconServiceSpy.requestIconClass.and.returnValue('')

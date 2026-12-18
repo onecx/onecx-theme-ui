@@ -1,17 +1,18 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing'
 import { Location } from '@angular/common'
 import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing'
 import { provideNoopAnimations } from '@angular/platform-browser/animations'
-import { TranslateTestingModule } from 'ngx-translate-testing'
+import { TranslateService } from '@ngx-translate/core'
 import { of, ReplaySubject, throwError } from 'rxjs'
 
 import { SlotService } from '@onecx/angular-remote-components'
+import { provideTranslateTestingService } from '@onecx/angular-testing'
 import { REMOTE_COMPONENT_CONFIG, RemoteComponentConfig } from '@onecx/angular-utils'
 
 import { SearchThemeResponse, ThemesAPIService } from 'src/app/shared/generated'
-import { environment } from 'src/environments/environment'
 import { Utils, LogoRefType } from 'src/app/shared/utils'
+import { environment } from 'src/environments/environment'
 import { ExtendedTheme, OneCXThemeDataComponent } from './theme-data.component'
 
 const theme1: ExtendedTheme = {
@@ -52,17 +53,14 @@ describe('OneCXThemeDataComponent', () => {
     baseUrlSubject = new ReplaySubject<any>(1)
 
     TestBed.configureTestingModule({
-      declarations: [],
-      imports: [
-        TranslateTestingModule.withTranslations({
-          de: require('src/assets/i18n/de.json'),
-          en: require('src/assets/i18n/en.json')
-        }).withDefaultLanguage('en')
-      ],
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
         provideNoopAnimations(),
+        provideTranslateTestingService({
+          de: require('src/assets/i18n/de.json'),
+          en: require('src/assets/i18n/en.json')
+        }),
         { provide: REMOTE_COMPONENT_CONFIG, useValue: baseUrlSubject },
         { provide: SlotService, useValue: slotServiceSpy }
       ]
@@ -74,6 +72,8 @@ describe('OneCXThemeDataComponent', () => {
       })
       .compileComponents()
 
+    const translate = TestBed.inject(TranslateService)
+    translate.setFallbackLang('en')
     slotServiceSpy.isSomeComponentDefinedForSlot.calls.reset()
     themeApiSpy.searchThemes.calls.reset()
     themeApiSpy.getThemeByName.calls.reset()
