@@ -184,11 +184,21 @@ describe('ThemeIconsComponent', () => {
     expect(query('.th-icon-detail-header')?.textContent).toContain('mdi:home')
   })
 
-  it('should track the number of icons of the view and pass it to the detail pane', async () => {
+  it('should track the number of loaded and displayed icons', async () => {
     await activate()
 
     expect(component.iconCount()).toBe(icons.length)
+    expect(component.tileCount()).toBe(icons.length)
     expect(query('#th_detail_icon_detail_hint')?.classList.contains('hidden')).toBeFalse()
+
+    // typing into the filter narrows the displayed icons, the total count stays
+    const filterInput = query('#th_search_filter') as HTMLInputElement
+    filterInput.value = 'nothing'
+    filterInput.dispatchEvent(new Event('input'))
+    await settle()
+
+    expect(component.iconCount()).toBe(icons.length)
+    expect(component.tileCount()).toBe(0)
 
     iconsApiSpy.findIconsByCriteria.and.returnValue(of({ icons: [] }) as any)
     fixture.componentRef.setInput('activated', false)

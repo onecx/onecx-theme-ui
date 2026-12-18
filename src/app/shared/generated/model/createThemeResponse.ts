@@ -1,6 +1,6 @@
 /**
  * onecx-theme-bff
- * Backend-For-Frontend (BFF) service for onecx-theme. This API provides endpoints to manage Themes and related Images
+ * Backend-For-Frontend (BFF) service for OneCX Theme. This API provides endpoints to manage Themes, Images, IconSets and Icons
  *
  * The version of the OpenAPI document: 1.0
  * 

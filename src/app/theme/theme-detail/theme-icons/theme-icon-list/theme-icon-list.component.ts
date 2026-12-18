@@ -1,5 +1,15 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, output, signal, OnInit } from '@angular/core'
-import { DomSanitizer, SafeUrl } from '@angular/platform-browser'
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+  output,
+  signal,
+  OnInit,
+  effect
+} from '@angular/core'
+import { DomSanitizer } from '@angular/platform-browser'
 import { TranslateModule } from '@ngx-translate/core'
 
 import { MessageModule } from 'primeng/message'
@@ -12,16 +22,7 @@ import { AngularAcceleratorModule } from '@onecx/angular-accelerator'
 import { Icon } from 'src/app/shared/generated'
 
 import { prepareSVGIconSrc } from '../theme-icon.utils'
-
-export type IconTile = {
-  index: number
-  id: string | undefined
-  name: string
-  label: string
-  locked: boolean
-  parent: string | undefined
-  src: SafeUrl | undefined
-}
+import type { IconTile } from '../theme-icon-detail/theme-icon-detail.component'
 
 @Component({
   selector: 'app-theme-icon-list',
@@ -36,21 +37,32 @@ export class ThemeIconListComponent implements OnInit {
   private readonly sanitizer = inject(DomSanitizer)
   // signals
   public readonly icons = input<Icon[]>([])
-  public readonly rows = signal(60)
+  public readonly iconFilterValue = input<string>('')
+  public readonly rows = signal(100)
   public readonly first = signal(0)
   public readonly hasViewPermission = signal(false)
   public readonly hasEditPermission = signal(false)
-  // index of the selected icon inside icons() (-1 when none is selected)
-  private readonly selectedIndex = signal(-1)
+  // the selected icon; the selection is cleared when the icon is filtered away
+  private readonly selectedIcon = signal<Icon | undefined>(undefined)
   // the selected icon is shown by the detail pane of the parent (theme-icons)
   public readonly iconSelected = output<Icon | undefined>()
   public readonly manageIcons = output<void>()
+  public readonly iconsDisplayed = output<number>()
+
+  // the filtered icons, sorted by name; the paginator pages through them
+  public readonly filteredIcons = computed<Icon[]>(() => {
+    const filter = this.iconFilterValue().toLowerCase()
+    // slice first: sort mutates the array, the input belongs to the parent
+    return this.icons()
+      .slice()
+      .filter((icon) => (icon.name ?? '').toLowerCase().includes(filter))
+      .sort((a, b) => (a.name ?? '').localeCompare(b.name ?? ''))
+  })
 
   // only the icons of the current page are converted
   public readonly tiles = computed<IconTile[]>(() =>
-    this.icons()
+    this.filteredIcons()
       .slice(this.first(), this.first() + this.rows())
-      // the index is the position in the original list, so it is mapped before sorting
       .map((icon, i) => {
         const name = icon.name ?? ''
         return {
@@ -63,8 +75,23 @@ export class ThemeIconListComponent implements OnInit {
           src: prepareSVGIconSrc(this.sanitizer, icon)
         }
       })
-      .sort((a, b) => a.name.localeCompare(b.name))
   )
+
+  // the paginator pages through the filtered icons, so the page is reset when the filter changes
+  constructor() {
+    effect(() => {
+      this.iconFilterValue()
+      this.first.set(0)
+    })
+    effect(() => {
+      this.iconsDisplayed.emit(this.filteredIcons().length)
+      const selected = this.selectedIcon()
+      if (selected && !this.filteredIcons().some((icon) => (icon.name ?? '') === (selected.name ?? ''))) {
+        this.selectedIcon.set(undefined)
+        this.iconSelected.emit(undefined)
+      }
+    })
+  }
 
   public async ngOnInit() {
     await this.initPermissions()
@@ -82,13 +109,14 @@ export class ThemeIconListComponent implements OnInit {
 
   // the clicked tile selects the icon (or deselects it) and forwards the selection to the parent
   public onIconClick(tile: IconTile): void {
-    const deselect = this.selectedIndex() === tile.index
-    this.selectedIndex.set(deselect ? -1 : tile.index)
-    this.iconSelected.emit(deselect ? undefined : this.icons()[tile.index])
+    const icon = this.filteredIcons()[tile.index]
+    const deselect = this.selectedIcon() === icon
+    this.selectedIcon.set(deselect ? undefined : icon)
+    this.iconSelected.emit(deselect ? undefined : icon)
   }
 
-  // whether the tile of the given index is the selected one
+  // whether the tile of the given icon is the selected one
   public isTileSelected(tile: IconTile): boolean {
-    return this.selectedIndex() === tile.index
+    return this.selectedIcon()?.name === tile.name
   }
 }

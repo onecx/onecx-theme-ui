@@ -37,7 +37,7 @@ describe('ThemeIconListComponent', () => {
   // the permission checks (*ocxIfPermission, hasViewPermission) resolve asynchronously, so wait
   // for stability before asserting on the rendered result
   async function setIcons(icons: Icon[]): Promise<void> {
-    fixture.componentRef.instance['selectedIndex'].set(-1)
+    fixture.componentRef.instance['selectedIcon'].set(undefined)
     fixture.componentRef.setInput('icons', icons)
     fixture.detectChanges()
     await fixture.whenStable()
@@ -74,7 +74,7 @@ describe('ThemeIconListComponent', () => {
     await fixture.whenStable()
     fixture.detectChanges()
 
-    expect(fixture.nativeElement.querySelector('#th_detail_icons_list_no_data_message')).toBeTruthy()
+    expect(fixture.nativeElement.querySelector('#th_detail_icons_list_no_icons_message')).toBeTruthy()
   })
 
   it('should display a tile with image and label without prefix for each icon', async () => {
@@ -126,17 +126,18 @@ describe('ThemeIconListComponent', () => {
   it('should show only the first page of the icons', async () => {
     await setIcons(createIcons(130))
 
-    expect(component.tiles()).toHaveSize(60)
+    expect(component.tiles()).toHaveSize(100)
     expect(fixture.nativeElement.querySelector('#th_detail_icons_list_paginator')).toBeTruthy()
   })
 
   it('should show the next page when the page changes', async () => {
     await setIcons(createIcons(130))
 
-    component.onPageChange({ first: 120, rows: 60 })
+    component.onPageChange({ first: 100, rows: 100 })
 
-    expect(component.tiles()).toHaveSize(10)
-    expect(component.tiles()[0].name).toBe('mdi:icon120')
+    // the tiles are sorted by name, so the page starts at icon72
+    expect(component.tiles()).toHaveSize(30)
+    expect(component.tiles()[0].name).toBe('mdi:icon72')
   })
 
   it('should keep the page size when the page event has no rows', async () => {
@@ -145,7 +146,48 @@ describe('ThemeIconListComponent', () => {
     component.onPageChange({})
 
     expect(component.first()).toBe(0)
-    expect(component.rows()).toBe(60)
+    expect(component.rows()).toBe(100)
+  })
+
+  it('should filter the tiles by name and emit the filtered count', async () => {
+    const spy = jasmine.createSpy()
+    const sub = component.iconsDisplayed.subscribe(spy)
+    await setIcons(createIcons(130))
+
+    fixture.componentRef.setInput('iconFilterValue', 'icon12')
+    fixture.detectChanges()
+
+    // icon12, icon120..icon129 -> 11 tiles, all within the first page
+    expect(component.tiles()).toHaveSize(11)
+    expect(component.tiles().every((tile) => tile.name.includes('icon12'))).toBeTrue()
+    expect(spy).toHaveBeenCalledWith(11)
+    sub.unsubscribe()
+  })
+
+  it('should show the filtered hint and emit zero when nothing matches', async () => {
+    const spy = jasmine.createSpy()
+    const sub = component.iconsDisplayed.subscribe(spy)
+    await setIcons(createIcons(3))
+
+    fixture.componentRef.setInput('iconFilterValue', 'nothing')
+    fixture.detectChanges()
+
+    expect(component.tiles()).toHaveSize(0)
+    expect(spy).toHaveBeenCalledWith(0)
+    expect(fixture.nativeElement.querySelector('#th_detail_icons_list_no_tiles_message')).toBeTruthy()
+    sub.unsubscribe()
+  })
+
+  it('should reset to the first page when the filter changes', async () => {
+    await setIcons(createIcons(130))
+
+    component.onPageChange({ first: 100, rows: 100 })
+    expect(component.first()).toBe(100)
+
+    fixture.componentRef.setInput('iconFilterValue', 'icon1')
+    fixture.detectChanges()
+
+    expect(component.first()).toBe(0)
   })
 
   describe('icon selection', () => {

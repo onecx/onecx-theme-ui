@@ -30,11 +30,13 @@ export class ThemeIconsViewComponent {
   // the user with the ICONSET#EDIT permission switched to the iconset management view
   // an icon was changed elsewhere (e.g. locked); it replaces the icon with the same id
   public readonly updatedIcon = input<Icon | undefined>()
+  public readonly iconFilterValue = input<string>('')
   public readonly manage = output<void>()
   // the user selected an icon in the list; the parent shows its details
   public readonly iconSelected = output<Icon | undefined>()
   // the icons of the theme were loaded (or reset); the parent passes the count to the detail pane
   public readonly iconsLoaded = output<number>()
+  public readonly iconsDisplayed = output<number>()
   public readonly icons = signal<Icon[]>([])
   public readonly loading = signal(false)
   public readonly exceptionKey = signal<string | undefined>(undefined)
@@ -51,10 +53,13 @@ export class ThemeIconsViewComponent {
       const updated = this.updatedIcon()
       if (updated) this.icons.update((icons) => icons.map((icon) => (icon.id === updated.id ? updated : icon)))
     })
-    // the parent shows the hint only while icons exist
     effect(() => this.iconsLoaded.emit(this.icons().length))
   }
 
+  /**
+   * Loads all icons for the given theme (name = reference ID).
+   * @param refId The theme name
+   */
   private loadIcons(refId: string): void {
     // a second activation while the first request is still running replaces it
     this.loadSubscription?.unsubscribe()

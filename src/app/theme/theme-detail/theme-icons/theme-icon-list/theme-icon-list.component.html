@@ -1,6 +1,10 @@
 @if (icons().length === 0) {
-  <p-message id="th_detail_icons_list_no_data_message" styleClass="m-3 w-fit" severity="info">
+  <p-message id="th_detail_icons_list_no_icons_message" styleClass="m-2 w-fit" severity="info">
     {{ 'ICONSET.ICONS.NO_DATA' | translate }}
+  </p-message>
+} @else if (tiles().length === 0) {
+  <p-message id="th_detail_icons_list_no_tiles_message" styleClass="m-2 w-fit" severity="info">
+    {{ 'ICONSET.ICONS.NO_FILTERED_DATA' | translate }}
   </p-message>
 } @else {
   <div class="flex flex-column gap-4">
@@ -60,9 +64,9 @@
           id="th_detail_icons_list_paginator"
           [alwaysShow]="false"
           [first]="first()"
-          [rows]="100"
+          [rows]="rows()"
           [rowsPerPageOptions]="[100, 300, 500]"
-          [totalRecords]="icons().length"
+          [totalRecords]="filteredIcons().length"
           (onPageChange)="onPageChange($event)"
           [showCurrentPageReport]="true"
           [currentPageReportTemplate]="'{first} - {last} ' + ('ACTIONS.SEARCH.OF' | translate) + ' {totalRecords}'"

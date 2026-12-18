@@ -210,7 +210,9 @@
     "ADD": "Iconset hinzufügen",
     "ADMIN": {
       "MANAGE": "Icons verwalten",
-      "BACK": "Zurück zur Icon-Liste"
+      "MANAGE.TOOLTIP": "Icons über die Verwaltung der Iconsets hochladen und löschen",
+      "BACK": "Zurück zur Icon-Liste",
+      "BACK.TOOLTIP": "Zurück zur Liste aller Icons"
     },
     "NO_DATA": "Keine Iconsets vorhanden",
     "UPLOAD": {
@@ -231,6 +233,7 @@
     },
     "ICONS": {
       "NO_DATA": "Keine Icons vorhanden",
+      "NO_FILTERED_DATA": "Keine gefilterten Icons vorhanden",
       "LOADING": "Icons werden geladen...",
       "LOAD_ERROR": "Ein Fehler ist aufgetreten. Die Icons konnten nicht geladen werden.",
       "DETAIL": {
@@ -241,9 +244,9 @@
         "TYPE": "Typ",
         "PREFIX": "Präfix",
         "VERSION": "Version",
-        "PARENT": "Eltern",
+        "PARENT": "verweist auf...",
         "LOCKED": "Fixiert?",
-        "LOCKED_ON": "fixiert",
+        "LOCKED_ON": "fixieren",
         "LOCKED_ON.TOOLTIP": "Das Icon ist fixiert und wird beim Entfernen des Iconsets nicht gelöscht.",
         "LOCKED_OFF": "lösen",
         "LOCKED_OFF.TOOLTIP": "Das Icon ist nicht fixiert und wird beim Entfernen des Iconsets gelöscht.",
