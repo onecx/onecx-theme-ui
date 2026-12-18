@@ -123,6 +123,17 @@ describe('ThemeIconListComponent', () => {
     expect(component.tiles()[0].label).toBe('')
   })
 
+  it('should sort nameless icons without failing', async () => {
+    const nameless1: Icon = { id: 'n1', name: 'mdi:one', type: 'SVG', body: '<g/>' }
+    const nameless2: Icon = { id: 'n2', name: 'mdi:two', type: 'SVG', body: '<g/>' }
+    delete (nameless1 as Partial<Icon>).name
+    delete (nameless2 as Partial<Icon>).name
+    await setIcons([nameless1, nameless2])
+
+    // both names fall back to '' when sorting, so the comparison must not throw
+    expect(component.tiles().map((tile) => tile.id)).toEqual(['n1', 'n2'])
+  })
+
   it('should show only the first page of the icons', async () => {
     await setIcons(createIcons(130))
 
@@ -255,6 +266,69 @@ describe('ThemeIconListComponent', () => {
       fixture.detectChanges()
       expect(tile('i1').classList.contains('th-icon-tile-selected')).toBeFalse()
       expect(spy).toHaveBeenCalledWith(undefined)
+      sub.unsubscribe()
+    })
+
+    it('should clear the selection and emit undefined when the selected icon is filtered away', async () => {
+      const spy = jasmine.createSpy()
+      const sub = component.iconSelected.subscribe(spy)
+      await setIcons(icons)
+
+      tile('i1').click()
+      fixture.detectChanges()
+      expect(spy).toHaveBeenCalledWith(icons[0])
+      spy.calls.reset()
+
+      // 'abacus' does not match 'home', so the selection is cleared by the filter
+      fixture.componentRef.setInput('iconFilterValue', 'abacus')
+      fixture.detectChanges()
+      await fixture.whenStable()
+      fixture.detectChanges()
+
+      // the selection is cleared and forwarded as undefined
+      expect(spy).toHaveBeenCalledWith(undefined)
+      sub.unsubscribe()
+    })
+
+    it('should clear a nameless selection when it is filtered away', async () => {
+      const spy = jasmine.createSpy()
+      const sub = component.iconSelected.subscribe(spy)
+      // the nameless icon only matches the empty filter, so filtering by name clears it
+      const nameless: Icon = { id: 'n1', name: 'mdi:nameless', type: 'SVG', body: '<g/>' }
+      delete (nameless as Partial<Icon>).name
+      const named: Icon = { id: 'n2', name: 'mdi:shiny', type: 'SVG', body: '<g/>' }
+      await setIcons([nameless, named])
+
+      tile('n1').click()
+      fixture.detectChanges()
+      spy.calls.reset()
+
+      fixture.componentRef.setInput('iconFilterValue', 'shiny')
+      fixture.detectChanges()
+      await fixture.whenStable()
+      fixture.detectChanges()
+
+      expect(spy).toHaveBeenCalledWith(undefined)
+      sub.unsubscribe()
+    })
+
+    it('should keep the selection when the filter still matches the selected icon', async () => {
+      const spy = jasmine.createSpy()
+      const sub = component.iconSelected.subscribe(spy)
+      await setIcons(icons)
+
+      tile('i2').click()
+      fixture.detectChanges()
+      spy.calls.reset()
+
+      fixture.componentRef.setInput('iconFilterValue', 'abacus')
+      fixture.detectChanges()
+      await fixture.whenStable()
+      fixture.detectChanges()
+
+      // the selected icon still matches the filter, so nothing is emitted
+      expect(spy).not.toHaveBeenCalled()
+      expect(tile('i2').classList.contains('th-icon-tile-selected')).toBeTrue()
       sub.unsubscribe()
     })
   })
