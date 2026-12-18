@@ -50,7 +50,7 @@
               [id]="'th_detail_icons_action_delete_' + iconSet.prefix"
               icon="pi pi-trash"
               class="action-button p-button-icon-only"
-              (onClick)="$event.stopPropagation(); onDelete(iconSet)"
+              (onClick)="$event.stopPropagation(); iconSelected.emit(undefined); onDelete(iconSet)"
               (keydown.enter)="$event.stopPropagation()"
               (keydown.space)="$event.stopPropagation()"
               [ariaLabel]="'ICONSET.TOOLTIPS.DELETE' | translate"

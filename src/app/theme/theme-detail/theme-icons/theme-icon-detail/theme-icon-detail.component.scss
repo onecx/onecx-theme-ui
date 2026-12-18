@@ -1,3 +1,7 @@
+@use 'src/app/_th-mixins.scss' as th-mixins;
+
+@include th-mixins.word-break-all;
+
 .th-icon-detail {
   box-shadow:
     rgba(60, 64, 67, 0.3) 0px 1px 2px 0px,

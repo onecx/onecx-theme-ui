@@ -10,7 +10,8 @@
       <div class="flex flex-column gap-1" role="note">
         <div class="flex flex row gap-0">
           <div
-            class="mt-1 text-lg max-w-15rem font-bold"
+            id="th_detail_icon_detail_name"
+            class="mt-1 text-lg max-w-15rem font-bold word-break-all"
             [ariaLabel]="'ICONSET.ICONS.DETAIL.NAME' | translate"
             [pTooltip]="'ICONSET.ICONS.DETAIL.NAME' | translate"
             tooltipPosition="top"
@@ -34,7 +35,20 @@
             tooltipEvent="hover"
           />
         </div>
+        @if (item?.parent) {
+          <div
+            id="th_detail_icon_detail_parent"
+            class="p-1 max-w-15rem text-sm text-responsive border-round-md border-1 border-dashed border-300"
+            [ariaLabel]="'ICONSET.ICONS.DETAIL.PARENT' | translate"
+            [pTooltip]="'ICONSET.ICONS.DETAIL.PARENT' | translate"
+            tooltipPosition="top"
+            tooltipEvent="hover"
+          >
+            {{ item?.parent }}
+          </div>
+        }
         <div
+          id="th_detail_icon_detail_version"
           class="text-sm max-w-15rem text-responsive"
           [ariaLabel]="'ICONSET.ICONS.DETAIL.VERSION' | translate"
           [pTooltip]="'ICONSET.ICONS.DETAIL.VERSION' | translate"
@@ -44,6 +58,7 @@
           {{ item?.version }}
         </div>
         <div
+          id="th_detail_icon_detail_size"
           class="text-sm max-w-15rem text-responsive"
           [ariaLabel]="'ICONSET.ICONS.DETAIL.SIZE' | translate"
           [pTooltip]="'ICONSET.ICONS.DETAIL.SIZE' | translate"

@@ -210,7 +210,9 @@
     "ADD": "Add Iconset",
     "ADMIN": {
       "MANAGE": "Manage Icons",
-      "BACK": "Back to icon list"
+      "MANAGE.TOOLTIP": "Manage Icons via managing the Iconsets (upload and delete)",
+      "BACK": "Back to Icon list",
+      "BACK.TOOLTIP": "Return to the list of all Icons"
     },
     "NO_DATA": "No Iconsets available",
     "UPLOAD": {
@@ -231,6 +233,7 @@
     },
     "ICONS": {
       "NO_DATA": "No Icons available",
+      "NO_FILTERED_DATA": "No filtered Icons available",
       "LOADING": "Loading Icons...",
       "LOAD_ERROR": "An error has occurred. The Icons could not be loaded.",
       "DETAIL": {
@@ -241,7 +244,7 @@
         "TYPE": "Type",
         "PREFIX": "Prefix",
         "VERSION": "Version",
-        "PARENT": "Parent",
+        "PARENT": "using...",
         "LOCKED": "Pinned?",
         "LOCKED_ON": "Pinned",
         "LOCKED_ON.TOOLTIP": "The icon is pinned and will not be removed when the Iconset is deleted.",

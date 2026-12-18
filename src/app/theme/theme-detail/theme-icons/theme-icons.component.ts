@@ -2,6 +2,10 @@ import { ChangeDetectionStrategy, Component, effect, inject, input, signal } fro
 import { TranslateModule } from '@ngx-translate/core'
 
 import { ButtonModule } from 'primeng/button'
+import { FloatLabelModule } from 'primeng/floatlabel'
+import { InputGroupModule } from 'primeng/inputgroup'
+import { InputGroupAddonModule } from 'primeng/inputgroupaddon'
+import { InputTextModule } from 'primeng/inputtext'
 import { TooltipModule } from 'primeng/tooltip'
 
 import { AngularAcceleratorModule } from '@onecx/angular-accelerator'
@@ -27,6 +31,10 @@ import { ThemeIconsViewComponent } from './theme-icons-view/theme-icons-view.com
   imports: [
     AngularAcceleratorModule,
     ButtonModule,
+    FloatLabelModule,
+    InputGroupModule,
+    InputGroupAddonModule,
+    InputTextModule,
     ThemeIconDetailComponent,
     ThemeIconsAdminComponent,
     ThemeIconsViewComponent,
@@ -49,7 +57,8 @@ export class ThemeIconsComponent {
   // the icon selected in one of the lists, shown in the detail pane
   public readonly selectedIcon = signal<Icon | undefined>(undefined)
   // the number of icons available in the current view, shown as a hint in the detail pane
-  public readonly iconCount = signal(0)
+  public readonly iconCount = signal(0) // total icons
+  public readonly tileCount = signal(0) // filtered icons
   // the last persisted icon; the lists patch it into their data so the tiles show the new state
   public readonly updatedIcon = signal<Icon | undefined>(undefined)
 

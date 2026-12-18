@@ -1,6 +1,6 @@
 /**
  * onecx-theme-bff
- * Backend-For-Frontend (BFF) service for onecx-theme. This API provides endpoints to manage Themes and related Images
+ * Backend-For-Frontend (BFF) service for OneCX Theme. This API provides endpoints to manage Themes, Images, IconSets and Icons
  *
  * The version of the OpenAPI document: 1.0
  * 
@@ -19,5 +19,9 @@ export interface IconSet {
     width?: number;
     height?: number;
     iconCount?: number;
+    /**
+     * The \"info\" part of the iconset data in JSON format
+     */
+    info?: object;
 }
 

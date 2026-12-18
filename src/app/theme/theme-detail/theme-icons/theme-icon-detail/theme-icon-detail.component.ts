@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, output, resource } from '@angular/core'
-import { DomSanitizer } from '@angular/platform-browser'
+import { DomSanitizer, SafeUrl } from '@angular/platform-browser'
 import { TranslateModule } from '@ngx-translate/core'
 
 import { ButtonModule, ButtonDirective } from 'primeng/button'
@@ -11,6 +11,16 @@ import { IconService } from '@onecx/angular-integration-interface'
 import { Utils } from 'src/app/shared/utils'
 import { Icon } from 'src/app/shared/generated'
 import { prepareSVGIconSrc } from '../theme-icon.utils'
+
+export type IconTile = {
+  index: number
+  id: string | undefined
+  name: string
+  label: string
+  locked: boolean
+  parent: string | undefined
+  src: SafeUrl | undefined
+}
 
 @Component({
   selector: 'app-theme-icon-detail',

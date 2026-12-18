@@ -1,5 +1,5 @@
 <div class="flex flex-column sm:flex-row justify-content-between gap-4">
-  <div class="w-full flex flex-column justify-content-start gap-2">
+  <div class="w-full flex flex-column justify-content-start">
     @if (adminView()) {
       <app-theme-icons-admin
         [themeName]="themeName()"
@@ -14,8 +14,10 @@
         [activated]="activated()"
         [updatedIcon]="updatedIcon()"
         (manage)="switchMode(true)"
+        [iconFilterValue]="iconFilterInput.value"
         (iconSelected)="onIconSelected($event)"
         (iconsLoaded)="iconCount.set($event)"
+        (iconsDisplayed)="tileCount.set($event)"
       ></app-theme-icons-view>
     }
   </div>
@@ -27,8 +29,8 @@
         icon="pi pi-arrow-left"
         [label]="'ICONSET.ADMIN.BACK' | translate"
         (onClick)="switchMode(false)"
-        [ariaLabel]="'ICONSET.ADMIN.BACK' | translate"
-        [pTooltip]="'ICONSET.ADMIN.BACK' | translate"
+        [ariaLabel]="'ICONSET.ADMIN.BACK.TOOLTIP' | translate"
+        [pTooltip]="'ICONSET.ADMIN.BACK.TOOLTIP' | translate"
         tooltipPosition="top"
         tooltipEvent="hover"
       ></p-button>
@@ -40,18 +42,59 @@
         icon="pi pi-cog"
         [label]="'ICONSET.ADMIN.MANAGE' | translate"
         (onClick)="switchMode(true)"
-        [ariaLabel]="'ICONSET.ADMIN.MANAGE' | translate"
-        [pTooltip]="'ICONSET.ADMIN.MANAGE' | translate"
+        [ariaLabel]="'ICONSET.ADMIN.MANAGE.TOOLTIP' | translate"
+        [pTooltip]="'ICONSET.ADMIN.MANAGE.TOOLTIP' | translate"
         tooltipPosition="top"
         tooltipEvent="hover"
       ></p-button>
     }
+    <!---- Icon Filter -->
+    <p-inputgroup class="w-auto">
+      <p-inputgroup-addon>
+        <i class="pi pi-filter" aria-hidden="true"></i>
+      </p-inputgroup-addon>
+      <p-floatlabel variant="on">
+        <input
+          #iconFilterInput
+          type="text"
+          pInputText
+          id="th_search_filter"
+          class="text-responsive"
+          [ariaLabel]="'DIALOG.DATAVIEW.FILTER.LABEL' | translate"
+          [pTooltip]="
+            ('DIALOG.DATAVIEW.FILTER.OF' | translate) +
+            ('THEME.THEME_NAME' | translate) +
+            ', ' +
+            ('THEME.DISPLAY_NAME' | translate)
+          "
+          tooltipPosition="top"
+          tooltipEvent="hover"
+        />
+        <label for="th_search_filter" aria-hidden="true">
+          {{ 'DIALOG.DATAVIEW.FILTER.LABEL' | translate }}
+        </label>
+      </p-floatlabel>
+      <p-inputgroup-addon>
+        <p-button
+          id="th_search_filter_clear"
+          icon="pi pi-filter-slash"
+          (onClick)="iconFilterInput.value = ''"
+          [disabled]="iconFilterInput.value === ''"
+          [ariaLabel]="'DIALOG.DATAVIEW.FILTER.CLEAR' | translate"
+          [pTooltip]="'DIALOG.DATAVIEW.FILTER.CLEAR' | translate"
+          tooltipPosition="top"
+          tooltipEvent="hover"
+        />
+      </p-inputgroup-addon>
+    </p-inputgroup>
+
+    <!-- DETAIL -->
     <ng-container *ocxIfPermission="'ICON#VIEW'">
       <app-theme-icon-detail
         [icon]="selectedIcon()"
         (lockedChange)="onLockedChange($event)"
         [isCurrentTheme]="isCurrentTheme()"
-        [iconCount]="iconCount()"
+        [iconCount]="tileCount()"
       ></app-theme-icon-detail>
     </ng-container>
   </div>

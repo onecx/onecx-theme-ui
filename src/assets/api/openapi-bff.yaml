@@ -584,6 +584,9 @@ components:
         iconCount:
           type: integer
           format: int32
+        info:
+          type: object
+          description: The "info" part of the iconset data in JSON format
     RefType:
       type: string
       enum: [logo, logo-small, favicon]
