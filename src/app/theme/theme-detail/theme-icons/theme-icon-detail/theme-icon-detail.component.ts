@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, output, re
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser'
 import { TranslateModule } from '@ngx-translate/core'
 
-import { ButtonModule, ButtonDirective } from 'primeng/button'
+import { ButtonModule } from 'primeng/button'
 import { TooltipModule } from 'primeng/tooltip'
 
 import { AngularAcceleratorPrimeNgModule, AngularAcceleratorModule } from '@onecx/angular-accelerator'
@@ -25,14 +25,7 @@ export type IconTile = {
 @Component({
   selector: 'app-theme-icon-detail',
   standalone: true,
-  imports: [
-    AngularAcceleratorModule,
-    AngularAcceleratorPrimeNgModule,
-    ButtonModule,
-    ButtonDirective,
-    TooltipModule,
-    TranslateModule
-  ],
+  imports: [AngularAcceleratorModule, AngularAcceleratorPrimeNgModule, ButtonModule, TooltipModule, TranslateModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './theme-icon-detail.component.html',
   styleUrls: ['./theme-icon-detail.component.scss']

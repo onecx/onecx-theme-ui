@@ -3,6 +3,7 @@ import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { DestroyRef, signal } from '@angular/core'
 import { ComponentFixture, fakeAsync, TestBed, tick, waitForAsync } from '@angular/core/testing'
+import { provideNoopAnimations } from '@angular/platform-browser/animations'
 import { ActivatedRoute, provideRouter, Router } from '@angular/router'
 import { TranslateService } from '@ngx-translate/core'
 import { BehaviorSubject, of, throwError } from 'rxjs'
@@ -12,11 +13,9 @@ import { PortalMessageService, ThemeService, UserService } from '@onecx/angular-
 import { SlotService } from '@onecx/angular-remote-components'
 import { provideTranslateTestingService } from '@onecx/angular-testing'
 import { providePermissionService } from '@onecx/angular-utils'
-import { provideNoopAnimations } from '@angular/platform-browser/animations'
 
 import { ImagesInternalAPIService, Theme, ThemesAPIService } from 'src/app/shared/generated'
 import { Utils, LogoRefType } from 'src/app/shared/utils'
-
 import { ThemeData, ThemeDetailComponent } from './theme-detail.component'
 import { Workspace } from './theme-use/theme-use.component'
 

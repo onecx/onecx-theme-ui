@@ -2,7 +2,7 @@ import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing'
 import { TranslateService } from '@ngx-translate/core'
-import { of } from 'rxjs'
+import { BehaviorSubject } from 'rxjs'
 
 import { AppStateService } from '@onecx/angular-integration-interface'
 import { provideTranslateTestingService } from '@onecx/angular-testing'
@@ -10,7 +10,7 @@ import { provideTranslateTestingService } from '@onecx/angular-testing'
 import { ImageContainerComponent } from './image-container.component'
 
 class MockAppStateService {
-  currentMfe$ = of({
+  currentMfe$ = new BehaviorSubject<{ remoteBaseUrl?: string }>({
     remoteBaseUrl: '/base/'
   })
 }
@@ -177,6 +177,9 @@ describe('ImageContainerComponent', () => {
   describe('imageContainerComponent without default image URL', () => {
     it('should not cascade to default URL when no default image URL is available', () => {
       spyOn(component.imageLoadResult, 'emit')
+      const appState = TestBed.inject(AppStateService) as unknown as MockAppStateService
+      appState.currentMfe$.next({})
+      fixture.detectChanges()
       component['_url'].set('/bff/url')
       component['urlType'] = 'bff-url'
 
