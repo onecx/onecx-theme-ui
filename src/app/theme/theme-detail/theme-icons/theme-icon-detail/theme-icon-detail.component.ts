@@ -54,8 +54,8 @@ export class ThemeIconDetailComponent {
   })
   // the css icon class is only displayed for the current theme, so the request is only made then
   public readonly svgResource = resource({
-    request: () => ({ name: this.icon()?.name, current: this.isCurrentTheme() }),
-    loader: async ({ request: { name, current } }) => {
+    params: () => ({ name: this.icon()?.name, current: this.isCurrentTheme() }),
+    loader: async ({ params: { name, current } }) => {
       if (!current || !name) return undefined
       return await this.iconService.requestIconClass(name, 'svg')
     }

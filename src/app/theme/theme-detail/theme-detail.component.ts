@@ -320,8 +320,8 @@ export class ThemeDetailComponent implements OnInit {
     this.location.back()
   }
 
-  public onTabChange(tabValue: string | number, theme?: Theme): void {
-    if (theme) {
+  public onTabChange(tabValue: string | number | undefined, theme?: Theme): void {
+    if (theme && tabValue !== undefined) {
       this.showOperatorMessage = false
       this.selectedTabIndex = typeof tabValue === 'number' ? tabValue.toString() : tabValue
       if (this.selectedTabIndex === '3') this.iconsTabActivated.set(true)

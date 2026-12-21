@@ -78,7 +78,7 @@ describe('ThemeCreateComponent', () => {
     it('should reset form and patch values from themeToBeCreated', () => {
       component.themeToBeCreated.set(theme)
       fixture.detectChanges()
-      TestBed.flushEffects()
+      TestBed.tick()
 
       expect(component.formGroup.value.name).toBe(theme.name)
       expect(component.formGroup.value.displayName).toBe(theme.displayName)
@@ -88,11 +88,11 @@ describe('ThemeCreateComponent', () => {
     it('should reset form without patching when themeToBeCreated is undefined', () => {
       component.themeToBeCreated.set(theme)
       fixture.detectChanges()
-      TestBed.flushEffects()
+      TestBed.tick()
 
       component.themeToBeCreated.set(undefined)
       fixture.detectChanges()
-      TestBed.flushEffects()
+      TestBed.tick()
 
       expect(component.formGroup.value.name).toBeNull()
     })
