@@ -90,7 +90,7 @@
       <p-button
         id="th_detail_basic_action_remove_logo"
         icon="pi pi-trash"
-        class="action-button p-button-icon-only"
+        styleClass="action-button p-button-icon-only"
         (onClick)="onRemoveImage(LogoRefType.Logo)"
         [disabled]="!(bffUrl[LogoRefType.Logo] && !basicForm.controls['logoUrl'].value)"
         [ariaLabel]="'IMAGE.TOOLTIPS.REMOVE' | translate"
@@ -101,7 +101,7 @@
       <p-button
         id="th_detail_basic_action_upload_logo"
         icon="pi pi-upload"
-        class="action-button p-button-icon-only"
+        styleClass="action-button p-button-icon-only"
         (onClick)="fileUploadLogo.click()"
         [disabled]="basicForm.controls['logoUrl'].value"
         [ariaLabel]="'IMAGE.TOOLTIPS.UPLOAD' | translate"
@@ -184,7 +184,7 @@
       <p-button
         id="th_detail_basic_action_remove_logo_small"
         icon="pi pi-trash"
-        class="action-button p-button-icon-only"
+        styleClass="action-button p-button-icon-only"
         (onClick)="onRemoveImage(LogoRefType.LogoSmall)"
         [disabled]="!(bffUrl[LogoRefType.LogoSmall] && !basicForm.controls['smallLogoUrl'].value)"
         [ariaLabel]="'IMAGE.TOOLTIPS.REMOVE' | translate"
@@ -195,7 +195,7 @@
       <p-button
         id="th_detail_basic_action_upload_logo_small"
         icon="pi pi-upload"
-        class="action-button p-button-icon-only"
+        styleClass="action-button p-button-icon-only"
         [disabled]="basicForm.controls['smallLogoUrl'].value"
         (onClick)="fileUploadLogoSmall.click()"
         [ariaLabel]="'IMAGE.TOOLTIPS.UPLOAD' | translate"
@@ -278,7 +278,7 @@
       <p-button
         id="th_detail_basic_action_remove_favicon"
         icon="pi pi-trash"
-        class="action-button p-button-icon-only"
+        styleClass="action-button p-button-icon-only"
         (onClick)="onRemoveImage(LogoRefType.Favicon)"
         [disabled]="!(bffUrl[LogoRefType.Favicon] && !basicForm.controls['faviconUrl'].value)"
         [ariaLabel]="'IMAGE.TOOLTIPS.REMOVE' | translate"
@@ -289,7 +289,7 @@
       <p-button
         id="th_detail_basic_action_upload_favicon"
         icon="pi pi-upload"
-        class="action-button p-button-icon-only"
+        styleClass="action-button p-button-icon-only"
         (onClick)="fileUploadFavicon.click()"
         [disabled]="basicForm.controls['faviconUrl'].value"
         [ariaLabel]="'IMAGE.TOOLTIPS.UPLOAD' | translate"
