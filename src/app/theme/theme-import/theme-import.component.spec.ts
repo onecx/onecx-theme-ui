@@ -1,12 +1,13 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing'
 import { HttpResponse, provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing'
 import { FormControl, FormGroup } from '@angular/forms'
 import { provideNoopAnimations } from '@angular/platform-browser/animations'
-import { TranslateTestingModule } from 'ngx-translate-testing'
+import { TranslateService } from '@ngx-translate/core'
 import { of, throwError } from 'rxjs'
 
 import { PortalMessageService } from '@onecx/angular-integration-interface'
+import { provideTranslateTestingService } from '@onecx/angular-testing'
 
 import { Theme, ThemesAPIService } from 'src/app/shared/generated'
 import { ThemeImportComponent } from './theme-import.component'
@@ -32,14 +33,16 @@ describe('ThemeImportComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [
-        ThemeImportComponent,
-        TranslateTestingModule.withTranslations({
+      imports: [ThemeImportComponent],
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideNoopAnimations(),
+        provideTranslateTestingService({
           de: require('src/assets/i18n/de.json'),
           en: require('src/assets/i18n/en.json')
-        }).withDefaultLanguage('en')
-      ],
-      providers: [provideHttpClient(), provideHttpClientTesting(), provideNoopAnimations()]
+        })
+      ]
     })
       .overrideComponent(ThemeImportComponent, {
         add: {
@@ -51,6 +54,8 @@ describe('ThemeImportComponent', () => {
       })
       .compileComponents()
 
+    const translate = TestBed.inject(TranslateService)
+    translate.setFallbackLang('en')
     msgServiceSpy.success.calls.reset()
     msgServiceSpy.error.calls.reset()
     themesApiSpy.importThemes.calls.reset()

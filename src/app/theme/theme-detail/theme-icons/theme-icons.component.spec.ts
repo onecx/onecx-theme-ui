@@ -1,16 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
-import { TranslateModule } from '@ngx-translate/core'
+import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { provideNoopAnimations } from '@angular/platform-browser/animations'
-import { TranslateTestingModule } from 'ngx-translate-testing'
+import { TranslateService } from '@ngx-translate/core'
 import { BehaviorSubject, of, Subject, throwError } from 'rxjs'
 
 import { IconService, PortalMessageService, UserService } from '@onecx/angular-integration-interface'
+import { provideTranslateTestingService } from '@onecx/angular-testing'
 import { provideAlwaysGrantPermissionChecker } from '@onecx/angular-utils'
 
 import { IconsInternalAPIService } from 'src/app/shared/generated'
-
 import { ThemeIconsAdminComponent } from './theme-icons-admin/theme-icons-admin.component'
 import { ThemeIconsViewComponent } from './theme-icons-view/theme-icons-view.component'
 import { ThemeIconsComponent } from './theme-icons.component'
@@ -44,19 +43,16 @@ describe('ThemeIconsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [
-        ThemeIconsComponent,
-        TranslateModule.forRoot(),
-        TranslateTestingModule.withTranslations({
-          de: require('src/assets/i18n/de.json'),
-          en: require('src/assets/i18n/en.json')
-        }).withDefaultLanguage('en')
-      ],
+      imports: [ThemeIconsComponent],
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
         provideNoopAnimations(),
         provideAlwaysGrantPermissionChecker(),
+        provideTranslateTestingService({
+          de: require('src/assets/i18n/de.json'),
+          en: require('src/assets/i18n/en.json')
+        }),
         { provide: UserService, useValue: userServiceSpy },
         { provide: IconService, useValue: iconServiceSpy }
       ]
@@ -73,6 +69,8 @@ describe('ThemeIconsComponent', () => {
       })
       .compileComponents()
 
+    const translate = TestBed.inject(TranslateService)
+    translate.setFallbackLang('en')
     iconServiceSpy.requestIconClass.calls.reset()
     iconServiceSpy.requestIconClass.and.returnValue('')
     iconsApiSpy.findIconsByCriteria.calls.reset()

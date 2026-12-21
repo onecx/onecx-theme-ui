@@ -1,21 +1,21 @@
-import { DestroyRef, signal } from '@angular/core'
-import { ComponentFixture, fakeAsync, TestBed, tick, waitForAsync } from '@angular/core/testing'
 import { Location } from '@angular/common'
 import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
+import { DestroyRef, signal } from '@angular/core'
+import { ComponentFixture, fakeAsync, TestBed, tick, waitForAsync } from '@angular/core/testing'
+import { provideNoopAnimations } from '@angular/platform-browser/animations'
 import { ActivatedRoute, provideRouter, Router } from '@angular/router'
-import { TranslateTestingModule } from 'ngx-translate-testing'
+import { TranslateService } from '@ngx-translate/core'
 import { BehaviorSubject, of, throwError } from 'rxjs'
 import FileSaver from 'file-saver'
 
 import { PortalMessageService, ThemeService, UserService } from '@onecx/angular-integration-interface'
-import { providePermissionService } from '@onecx/angular-utils'
-import { provideNoopAnimations } from '@angular/platform-browser/animations'
 import { SlotService } from '@onecx/angular-remote-components'
+import { provideTranslateTestingService } from '@onecx/angular-testing'
+import { providePermissionService } from '@onecx/angular-utils'
 
 import { ImagesInternalAPIService, Theme, ThemesAPIService } from 'src/app/shared/generated'
 import { Utils, LogoRefType } from 'src/app/shared/utils'
-
 import { ThemeData, ThemeDetailComponent } from './theme-detail.component'
 import { Workspace } from './theme-use/theme-use.component'
 
@@ -61,18 +61,16 @@ describe('ThemeDetailComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [
-        ThemeDetailComponent,
-        TranslateTestingModule.withTranslations({
-          de: require('src/assets/i18n/de.json'),
-          en: require('src/assets/i18n/en.json')
-        }).withDefaultLanguage('en')
-      ],
+      imports: [ThemeDetailComponent],
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
         providePermissionService(),
         provideNoopAnimations(),
+        provideTranslateTestingService({
+          de: require('src/assets/i18n/de.json'),
+          en: require('src/assets/i18n/en.json')
+        }),
         provideRouter([{ path: '', component: ThemeDetailComponent }]),
         { provide: Location, useValue: locationSpy },
         { provide: ThemeService, useValue: mockThemeService },
@@ -91,6 +89,9 @@ describe('ThemeDetailComponent', () => {
         }
       })
       .compileComponents()
+
+    const translate = TestBed.inject(TranslateService)
+    translate.setFallbackLang('en')
     slotServiceSpy = TestBed.inject(SlotService) as jasmine.SpyObj<SlotService>
   }))
 

@@ -1,269 +1,166 @@
 # Coding Standards — onecx-theme-ui
 
-In this section, the term _theme_ is used as main business topic (feature) in this project.
-
----
+This project is a theme-management micro-frontend built as a Module Federation remote. The architecture and conventions below reflect the repository and are the source of truth for changes.
 
 ## Architecture
 
+```text
+src/
+  app/
+    app.module.ts                       # Standalone-shell application bootstrap
+    app.component.ts                    # Application root component
+    app-entrypoint.component.ts        # Host integration wrapper
+    onecx-theme-remote.module.ts        # Module Federation remote bootstrap
+    remotes/
+      current-theme-logo/               # Current theme logo web component
+      theme-data/                       # Theme and image data web component
+    shared/
+      generated/                        # Auto-generated API client; do not edit
+      models/                           # Theme models and property paths
+      image-container/                  # Shared image and fallback rendering
+      label.resolver.ts                 # Route breadcrumb resolver
+      slot.initializer.ts               # SlotService initialization
+      utils.ts                          # Shared Utils object
+    theme/
+      theme.module.ts                   # Lazy-loaded feature routing
+      theme-search/                     # Search and list themes
+      theme-create/                     # Create a theme
+      theme-import/                     # Import themes
+      theme-detail/                     # Theme details, colors, properties, icons, and workspace use
+  assets/
+    api/                                # OpenAPI specification
+    i18n/                               # Translation JSON
+    images/                             # Default images
+  environments/                         # Environment configuration
 ```
-src/app/
-  app.module.ts              # Root NgModule (Module Federation shell bootstrap)
-  app.component.ts           # Root app component
-  app.component.spec.ts      # Root app component tests
-  app-entrypoint.component.ts
-  app-entrypoint.component.html
-  onecx-*theme*-remote.module.ts  # Module Federation shell bootstrap
-  remotes/                   # Remote web components exposed via Module Federation
-  shared/
-    generated/               # ⚠️ AUTO-GENERATED — do not edit (run npm run apigen)
-    models/                  # Domain model types
-    label.resolver.ts        # Route breadcrumb resolver
-    slot.initializer.ts      # SlotService factory helper
-    utils.ts                 # Shared utility functions (object pattern)
-  *theme*/                   # Root directory for business components (feature)
-    *theme*.module.ts        # Lazy-loaded feature module
-    *theme*-search/          # Smart container — list all themes
-    *theme*-detail/          # Smart container — view/edit one theme
-    *theme*-delete/          # Dialog: confirm delete
-src/assets/                  # Assets
-  env.json                   # Environment variables
-  api/                       # Openapi definition file provided by BFF
-  i18n/                      # Translation files
-  images/                    # Optional images
-src/environments/            # Environment files
-```
+
+Use the existing NgModule bootstrap and feature routing with standalone feature components. Do not convert the application wholesale to standalone bootstrap or introduce additional bootstrap architectures.
 
 ### Generated API layer
 
-`src/app/shared/generated/` is **entirely auto-generated** from `src/assets/api/openapi-bff.yaml`.
-Do not edit those files — run `npm run apigen` to regenerate after changing the spec.
+`src/app/shared/generated/` is generated from `src/assets/api/openapi-bff.yaml`; do not edit it manually. Run `npm run apigen` after changing the API contract or generator configuration.
 
----
+### Build, lint, and test
 
-## Code style
+- `npm start` starts the development server with the configured proxy.
+- `npm run build` builds the application using the existing Module Federation configuration.
+- `npm run lint` runs Angular ESLint and checks Prettier formatting.
+- `npm test` runs Karma/Jasmine in watch mode; `npm run test:ci` runs once with coverage.
+- `npm run karma` removes previous reports and runs the CI test command. Test reports are written under `reports/`.
+- Karma uses `ChromeHeadlessNoSandbox`; set `CHROME_BIN` to the local Chrome executable when it is not discoverable.
 
-The project use Prettier + ESLint (`npm run lint`). Key settings contained in `.prettierrc.json` and `.eslintrc.json`.
+## Angular 20 code style
 
-- Component selectors: `app-` prefix, kebab-case element (`app-theme-search`)
-- Directive selectors: `app` prefix, camelCase attribute
-- `@typescript-eslint/no-explicit-any` is disabled — but prefer typed alternatives when feasible
-- Enforce the ID pattern: `<app-abbreviation>_<page|dialog|section>_<subsection>_<name>` using underscores only.
-- If ID is calulated then use the pattern `[id]="'app_page_action_' + element.id"`, prevent using {{}} syntax
+The project uses Angular 20, TypeScript, PrimeNG, Karma/Jasmine, Prettier, and ESLint flat configuration.
 
----
+- Use `app-` kebab-case component selectors and `app` camelCase directive selectors.
+- Prefer typed code over `any`. Keep imports ordered by Angular, RxJS interop, RxJS, third-party, OneCX, and local imports; combine imports from the same module.
+- Use English for comments and documentation.
+- Give interactive elements stable IDs following `<app-abbreviation>_<page|dialog|section>_<subsection>_<name>`, plus an accessible label and tooltip where applicable. Bind calculated IDs with `[id]`, not interpolation.
+- Use standalone components, OnPush change detection, and `inject()` for dependency injection. Do not import `CommonModule` or `BrowserModule` in standalone component templates; import only the required directives or pipes.
 
-## Coding patterns
+## Component patterns
 
-### Interactive HTML Elements
+Group related fields with short section comments such as `// signals`, `// data`, `// dialog`, and `// image`. Define string-literal union types for component-level modes and states when appropriate.
 
-- Every interactive element (`a`, `p-button`, `input`, etc.) **MUST** have an `id`, `[ariaLabel]`, and `[pTooltip]`.
+### Signals and component API
 
-### Class member grouping
+- Mark writable and computed signals `readonly`. Keep `computed()` pure: no signal writes, side effects, or DOM access.
+- Use `input()`, `output()`, `model()`, and signal queries for normal component APIs. Use `effect()` for reactive side effects and `toSignal()` for observable-to-signal conversion.
+- Preserve decorator-based `@Input()` fields required by `ocxRemoteComponent` / `ocxRemoteWebcomponent`, including contract event emitters. Separate component inputs may use signal APIs.
+- The application remains zone-based. Do not introduce zoneless change detection without an explicit decision.
 
-Use short inline section comments to group class members consistently:
+### Templates
 
-```typescript
-// signals
-public readonly visible = signal(false)
-// data
-private readonly dataSubject$ = new BehaviorSubject<Theme[]>([])
-public data$: Observable<Theme[]> = this.dataSubject$.asObservable()
-// dialog
-public loading = false
-public exceptionKey: string | undefined = undefined
-// image
-public imageBasePath = this.imageApi.configuration.basePath
-```
+- Use `@if`, `@for`, and `@switch`, not legacy Angular structural directives. Track collections with unique, stable keys.
+- Extract multi-operand conditions into named computed signals. Bind signal values directly and use `async` only for observables not converted to signals.
 
-### Type aliases for UI state
+### Observables and subscriptions
 
-Define string literal union types at the top of the file for component-level states and modes:
+- Use `takeUntilDestroyed(this.destroyRef)` for subscriptions requiring cleanup; do not introduce `@UntilDestroy()`.
+- Use a `Subject` and `switchMap` for cancellable HTTP work. Single-emission HTTP calls may subscribe without additional cleanup.
+- Use `Subject` for internal event streams. Use `EventEmitter` only for decorator-based outputs or external contracts such as remote inputs and `ocx-slot [outputs]`.
 
-```typescript
-export type ChangeMode = 'VIEW' | 'EDIT'
-export type LoadingState = 'initial' | 'ready' | 'loading' | 'timeout'
-```
+### Data loading and errors
 
-### Error handling with `exceptionKey`
+For reloadable streams, prefer a `BehaviorSubject` for data and a `Subject` with `switchMap` as the reload trigger. Map user-visible HTTP errors through `Utils.mapping_error_status()` and log the original error with `console.error('<methodName>', err)`. Where a component uses `exceptionKey`, retain its existing representation and display the translated error through the template.
 
-Use a single `exceptionKey` property (not a signal) to hold the i18n key for errors displayed via `<p-message>`. Map HTTP status codes through `Utils.mapping_error_status()`:
+### Shared utilities
 
-```typescript
-public exceptionKey: string | undefined = undefined
+Put shared utility functions in the `Utils` object in `src/app/shared/utils.ts`, not in standalone exports, so Jasmine can spy on them. Reuse existing helpers for URL construction, sorting, error mapping, and typed theme-property paths.
 
-catchError((err) => {
-  this.exceptionKey = 'EXCEPTIONS.HTTP_STATUS_' + Utils.mapping_error_status(err.status) + '.THEME'
-  console.error('methodName', err)
-  return of(undefined)
-})
-```
+### Locale and slots
 
-Always log the raw error with `console.error('calledMethodName', err)`.
+- When displaying locale-sensitive dates, derive the format from the user's language and use the existing `UserService` pattern.
+- Use `injectInitializedSlotService()` when initializing slot integrations. Convert slot observables to signals when appropriate.
+- `ocx-slot [outputs]` requires `EventEmitter` instances; subscribe with `takeUntilDestroyed(this.destroyRef)` where cleanup is needed.
 
-### Data loading with Subject trigger
+### Theme remote components
 
-For reloadable lists, use a `BehaviorSubject` for the data stream and a `Subject` as the reload trigger:
+The remote components in `src/app/remotes/` implement `ocxRemoteComponent` / `ocxRemoteWebcomponent`. Preserve their `@Input()` remote configuration and event-emitter contracts, configuration initialization, image URL priority, fallback behavior, and image-loading result events. Keep each remote's implementation, spec, `*.component.main.ts`, and `*.component.bootstrap.ts` entry points consistent.
 
-```typescript
-private readonly dataSubject$ = new BehaviorSubject<RowListGridData[]>([])
-public data$: Observable<RowListGridData[]> = this.dataSubject$.asObservable()
-private readonly loadTrigger$ = new Subject<void>()
+### Theme and OneCX
 
-constructor() {
-  this.loadTrigger$
-    .pipe(
-      switchMap(() => {
-        this.loading = true
-        return this.api.search({}).pipe(
-          map((data) => data.stream ?? []),
-          catchError((err) => { this.exceptionKey = ...; return of([]) }),
-          finalize(() => (this.loading = false))
-        )
-      }),
-      takeUntilDestroyed(this.destroyRef)
-    )
-    .subscribe((data) => this.dataSubject$.next(data))
-}
+- Preserve theme creation, import/export, workspace use, properties, colors, and icon API contracts when modifying those features.
+- Use the correct permission for each operation and preserve permission-gated behavior.
+- Use `PortalMessageService` for user-visible notifications. The portal shell owns the global toast outlet; do not add `ToastModule` or `<p-toast>`.
+- Use functional ngx-translate providers for application configuration. Do not add `BrowserAnimationsModule` or `provideAnimations()` to new code; do not remove existing bootstrap configuration as an unrelated change.
+- Keep existing OneCX theme styles and avoid overriding PrimeNG internals with `::ng-deep`.
 
-public loadData(): void {
-  this.loadTrigger$.next()
-}
-```
+## Testing standards (Karma / Jasmine)
 
-### Utils — object pattern for Jasmine spy compatibility
+### Standard TestBed setup
 
-All shared utility functions live in the `Utils` const object in `src/app/shared/utils.ts` — not as standalone exports. This allows `spyOn(Utils, 'methodName')` in Jasmine:
+Use `TestBed.createComponent()` and configure collaborators explicitly. For a standard feature component, use the following shape, adapted to the component's dependencies:
 
 ```typescript
-// ✅ correct — spyable
-export const Utils = {
-  sortByDisplayName(a: { displayName?: string }, b: { displayName?: string }): number { ... }
-}
+describe('ThemeComponent', () => {
+  let component: ThemeComponent
+  let fixture: ComponentFixture<ThemeComponent>
 
-// ❌ wrong — standalone functions cannot be spied on in Jasmine
-export function sortByDisplayName(...): number { ... }
-```
-
-### Locale-aware date formatting
-
-Read the user's language from `UserService.lang$.getValue()` in `ngOnInit()` and derive `dateFormat`:
-
-```typescript
-this.dateFormat = this.user.lang$.getValue() === 'de' ? 'dd.MM.yyyy HH:mm:ss' : 'M/d/yy, hh:mm:ss a'
-```
-
-### Slot mechanism (cross-micro-frontend communication)
-
-Use `injectInitializedSlotService()` instead of injecting `SlotService` directly:
-
-```typescript
-private readonly slotService = injectInitializedSlotService()
-public readonly isComponentDefined = toSignal(
-  this.slotService.isSomeComponentDefinedForSlot('slot-name'), { initialValue: false }
-)
-```
-
-When receiving data back from a slot, use `EventEmitter` (not `Subject`) because `ocx-slot [outputs]` calls `.emit()` on the provided instance:
-
-```typescript
-// EventEmitter required here — ocx-slot [outputs] is typed as { [key: string]: EventEmitter<any> }
-public readonly slotEmitter = new EventEmitter<Workspace[]>()
-```
-
-Subscribe in `ngOnInit()` with `takeUntilDestroyed(this.destroyRef)`. Requires: `destroyRef = inject(DestroyRef)` within the inject() section.
-
-### Remote components
-
-Components in `src/app/remotes/` implement `ocxRemoteComponent` and `ocxRemoteWebcomponent`. They **must** use `@Input()` (not `input()`) for the web-component interface contract:
-
-```typescript
-@Input() set ocxRemoteComponentConfig(config: RemoteComponentConfig) {
-  this.ocxInitRemoteComponent(config)
-}
-// output to the host via @Input EventEmitter — required by the remote component protocol
-@Input() imageLoadingFailed = new EventEmitter<boolean>()
-```
-
-All other inputs on the same remote component may use `input()` signals.
-
----
-
-## Testing patterns (project-specific)
-
-The use of a TestBed setup is mandatory.
-
-### Standard TestBed setup (for example XComponent)
-
-- `X` is used in the following as a placeholder for a feature name
-
-```typescript
-describe('XComponent', () => {
-  let component: XComponent
-  let fixture: ComponentFixture<XComponent>
-
-  // Declare spies at describe-level for access across all beforeEach/it blocks
-  const apiSpy = jasmine.createSpyObj<APIService>('APIService', ['getX', 'updateX'])
-  const msgServiceSpy = jasmine.createSpyObj<PortalMessageService>('PortalMessageService', ['success', 'error'])
+  const apiSpy = jasmine.createSpyObj<ThemesAPIService>('ThemesAPIService', ['searchThemes'])
 
   function initTestComponent(): void {
-    fixture = TestBed.createComponent(XComponent)
+    fixture = TestBed.createComponent(ThemeComponent)
     component = fixture.componentInstance
     fixture.detectChanges()
   }
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [
-        XComponent,
-        TranslateTestingModule.withTranslations({
-          de: require('src/assets/i18n/de.json'),
-          en: require('src/assets/i18n/en.json')
-        }).withDefaultLanguage('en')
-      ],
+      imports: [ThemeComponent],
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
-        providePermissionService(),
         provideNoopAnimations(),
-        provideRouter([{ path: '', component: XComponent }])
+        providePermissionService(),
+        provideTranslateTestingService({
+          de: require('src/assets/i18n/de.json'),
+          en: require('src/assets/i18n/en.json')
+        })
       ]
     })
-      .overrideComponent(XComponent, {
-        add: {
-          providers: [
-            { provide: XAPIService, useValue: apiSpy },
-            { provide: PortalMessageService, useValue: msgServiceSpy }
-          ]
-        }
+      .overrideComponent(ThemeComponent, {
+        add: { providers: [{ provide: ThemesAPIService, useValue: apiSpy }] }
       })
       .compileComponents()
-  })
 
-  beforeEach(() => {
-    // Reset all spies and set sensible defaults BEFORE creating the component
-    apiSpy.getX.calls.reset()
-    msgServiceSpy.success.calls.reset()
-    apiSpy.getX.and.returnValue(of({ resource: {} }) as XResponse)
-
+    TestBed.inject(TranslateService).setFallbackLang('en')
+    apiSpy.searchThemes.calls.reset()
+    apiSpy.searchThemes.and.returnValue(of({ stream: [] }))
     initTestComponent()
   })
 })
 ```
 
-**Rules:**
+### Testing rules
 
-- Inject API services via `overrideComponent(..., { add: { providers: [...] } })`, not in root `providers`.
-- Type spy objects: `jasmine.createSpyObj<ServiceType>()`.
-- Reset **all** spy call counters and re-set default return values in `beforeEach()` **before** `initTestComponent()`.
-- Use `TranslateTestingModule.withTranslations({ de: require(...), en: require(...) })` — never stub `TranslatePipe` inline.
-- Always add `provideNoopAnimations()` and `providePermissionService()`.
-- Keep `initTestComponent()` as a local helper so tests can re-create the component after changing spy defaults (e.g. to cover constructor branches).
-
-### Testing signals and effects
-
-- Set `model`/`input` signal values with `fixture.componentRef.setInput('name', value)` followed by `fixture.detectChanges()`
-- To test constructor logic that depends on a spy return value, change the spy **then** call `initTestComponent()`.
-- Avoid `fakeAsync` + `tick()` entirely. It depends on legacy Zone.js and is incompatible with zoneless Angular architectures.
-- For standard asynchronous tasks (Promises, Observables, Rendering), always use native `async/await` combined with `await fixture.whenStable()`.
-- For time-delayed logic (e.g., `setTimeout` or debounce timers), use the native fake timers of your test runner (`jasmine.clock().tick()` or `jest.advanceTimersByTime()`).
+- Require 100% statement, branch, function, and line coverage for new or changed code.
+- Use real component templates; do not use shallow rendering, `NO_ERRORS_SCHEMA`, or empty template overrides.
+- Set signal inputs with `fixture.componentRef.setInput()` and call `fixture.detectChanges()`; prefer change detection over effect-flushing helpers in zone-based tests.
+- Mock collaborators with typed Jasmine spies. Reset call counters and default return values before component creation. Keep an initialization helper for recreating the fixture with different spy defaults.
+- Provide API mocks with `overrideComponent(..., { add: { providers: [...] } })` for components with a host TestBed context. Use root providers for standalone remote bootstrap dependencies where necessary.
+- Load real `de` and `en` translation JSON using `provideTranslateTestingService()` or `TranslateTestingModule.withTranslations(...)`. Add HTTP, router, `provideNoopAnimations()`, and `providePermissionService()` providers where relevant.
+- Use native `async`/`await` and `fixture.whenStable()` for asynchronous work. Prefer Jasmine's clock for tests specifically involving timers; do not introduce `fakeAsync` / `tick()` in new tests.
+- Test one behavior per `it()` and use the name `should <behavior> when <condition>`. Check the public API before writing assertions.
+- Verify diagnostic logging with a test-local `console` spy when logging itself is under test; do not globally silence console output or weaken assertions merely to remove logs.

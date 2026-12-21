@@ -1,5 +1,7 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing'
-import { TranslateTestingModule } from 'ngx-translate-testing'
+import { TranslateService } from '@ngx-translate/core'
+
+import { provideTranslateTestingService } from '@onecx/angular-testing'
 
 import { OverrideType, Theme } from 'src/app/shared/generated'
 import { ThemeExtraComponent } from './theme-extra.component'
@@ -41,14 +43,17 @@ describe('ThemeExtraComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [
-        ThemeExtraComponent,
-        TranslateTestingModule.withTranslations({
+      imports: [ThemeExtraComponent],
+      providers: [
+        provideTranslateTestingService({
           de: require('src/assets/i18n/de.json'),
           en: require('src/assets/i18n/en.json')
-        }).withDefaultLanguage('de')
+        })
       ]
     }).compileComponents()
+
+    const translate = TestBed.inject(TranslateService)
+    translate.setFallbackLang('de')
   }))
 
   it('should create', () => {

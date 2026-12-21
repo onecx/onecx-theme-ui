@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, output, re
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser'
 import { TranslateModule } from '@ngx-translate/core'
 
-import { ButtonModule, ButtonDirective } from 'primeng/button'
+import { ButtonModule } from 'primeng/button'
 import { TooltipModule } from 'primeng/tooltip'
 
 import { AngularAcceleratorPrimeNgModule, AngularAcceleratorModule } from '@onecx/angular-accelerator'
@@ -25,14 +25,7 @@ export type IconTile = {
 @Component({
   selector: 'app-theme-icon-detail',
   standalone: true,
-  imports: [
-    AngularAcceleratorModule,
-    AngularAcceleratorPrimeNgModule,
-    ButtonModule,
-    ButtonDirective,
-    TooltipModule,
-    TranslateModule
-  ],
+  imports: [AngularAcceleratorModule, AngularAcceleratorPrimeNgModule, ButtonModule, TooltipModule, TranslateModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './theme-icon-detail.component.html',
   styleUrls: ['./theme-icon-detail.component.scss']
@@ -54,8 +47,8 @@ export class ThemeIconDetailComponent {
   })
   // the css icon class is only displayed for the current theme, so the request is only made then
   public readonly svgResource = resource({
-    request: () => ({ name: this.icon()?.name, current: this.isCurrentTheme() }),
-    loader: async ({ request: { name, current } }) => {
+    params: () => ({ name: this.icon()?.name, current: this.isCurrentTheme() }),
+    loader: async ({ params: { name, current } }) => {
       if (!current || !name) return undefined
       return await this.iconService.requestIconClass(name, 'svg')
     }

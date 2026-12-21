@@ -1,13 +1,13 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing'
 import { outputToObservable } from '@angular/core/rxjs-interop'
 import { provideNoopAnimations } from '@angular/platform-browser/animations'
-import { TranslateTestingModule } from 'ngx-translate-testing'
+import { TranslateService } from '@ngx-translate/core'
 import { firstValueFrom, of, throwError } from 'rxjs'
 
 import { PortalMessageService } from '@onecx/angular-integration-interface'
+import { provideTranslateTestingService } from '@onecx/angular-testing'
 
 import { Theme, ThemesAPIService } from 'src/app/shared/generated'
-
 import { ThemeDeleteComponent } from './theme-delete.component'
 
 describe('ThemeDeleteComponent', () => {
@@ -29,14 +29,14 @@ describe('ThemeDeleteComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [
-        ThemeDeleteComponent,
-        TranslateTestingModule.withTranslations({
+      imports: [ThemeDeleteComponent],
+      providers: [
+        provideNoopAnimations(),
+        provideTranslateTestingService({
           de: require('src/assets/i18n/de.json'),
           en: require('src/assets/i18n/en.json')
-        }).withDefaultLanguage('de')
-      ],
-      providers: [provideNoopAnimations()]
+        })
+      ]
     })
       .overrideComponent(ThemeDeleteComponent, {
         add: {
@@ -47,6 +47,9 @@ describe('ThemeDeleteComponent', () => {
         }
       })
       .compileComponents()
+
+    const translate = TestBed.inject(TranslateService)
+    translate.setFallbackLang('de')
   }))
 
   beforeEach(() => {

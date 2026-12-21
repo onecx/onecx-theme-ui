@@ -1,14 +1,15 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing'
 import { TranslateService } from '@ngx-translate/core'
-import { TranslateTestingModule } from 'ngx-translate-testing'
 import { throwError } from 'rxjs'
 
-import { PortalMessageService } from '@onecx/angular-integration-interface'
-
-import { ThemeApplyComponent } from './theme-apply.component'
 import { ConfirmationService } from 'primeng/api'
 import { Select } from 'primeng/select'
+
+import { PortalMessageService } from '@onecx/angular-integration-interface'
+import { provideTranslateTestingService } from '@onecx/angular-testing'
+
 import { Theme } from 'src/app/shared/generated'
+import { ThemeApplyComponent } from './theme-apply.component'
 
 describe('ThemeApplyComponent', () => {
   let component: ThemeApplyComponent
@@ -19,14 +20,14 @@ describe('ThemeApplyComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [
-        ThemeApplyComponent,
-        TranslateTestingModule.withTranslations({
+      imports: [ThemeApplyComponent],
+      providers: [
+        ConfirmationService,
+        provideTranslateTestingService({
           de: require('src/assets/i18n/de.json'),
           en: require('src/assets/i18n/en.json')
-        }).withDefaultLanguage('de')
-      ],
-      providers: [ConfirmationService]
+        })
+      ]
     })
       .overrideComponent(ThemeApplyComponent, {
         add: {
@@ -34,6 +35,9 @@ describe('ThemeApplyComponent', () => {
         }
       })
       .compileComponents()
+
+    const translate = TestBed.inject(TranslateService)
+    translate.setFallbackLang('de')
   }))
 
   beforeEach(() => {
