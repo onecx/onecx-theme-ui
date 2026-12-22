@@ -5,10 +5,8 @@
 @include ocx-required-label;
 @include ocx-p-inputgroup;
 @include ocx-p-tabs;
-@include ocx-interactive-data-view-fixes;
 @include dialog-footer-buttons;
 @include dialog-non-full-size-modal;
-@include readable-disabled-components;
 
 :host ::ng-deep {
   .ocx-content .ocx-card {
@@ -24,13 +22,13 @@
       padding: 0.3rem 1rem;
     }
   }
+  /* temporary displayed on top left corner of tabpanel */
   .operator-message {
+    left: 5px;
     top: 42px;
+    width: max-content;
   }
 
-  .max-w-11 {
-    max-width: 90%;
-  }
   .animation-delay-3000 {
     animation-delay: 1000ms;
   }

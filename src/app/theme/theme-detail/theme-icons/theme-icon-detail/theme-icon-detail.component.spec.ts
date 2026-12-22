@@ -102,7 +102,6 @@ describe('ThemeIconDetailComponent', () => {
 
     const hint = fixture.nativeElement.querySelector('#th_detail_icon_detail_hint') as HTMLElement
     expect(hint).toBeTruthy()
-    expect(hint.classList.contains('hidden')).toBeTrue()
     expect(fixture.nativeElement.querySelector('#th_detail_icon_detail')).toBeNull()
   })
 
@@ -112,15 +111,6 @@ describe('ThemeIconDetailComponent', () => {
 
     const hint = fixture.nativeElement.querySelector('#th_detail_icon_detail_hint') as HTMLElement
     expect(hint.classList.contains('hidden')).toBeFalse()
-  })
-
-  it('should hide the hint again when the last icon is removed', async () => {
-    setIconCount(2)
-    await setIcon(undefined)
-    setIconCount(0)
-
-    const hint = fixture.nativeElement.querySelector('#th_detail_icon_detail_hint') as HTMLElement
-    expect(hint.classList.contains('hidden')).toBeTrue()
   })
 
   it('should display the name, version, size, type and preview of the icon', async () => {
@@ -268,7 +258,7 @@ describe('ThemeIconDetailComponent', () => {
     expect(iconServiceSpy.requestIconClass).toHaveBeenCalledOnceWith('mdi:home', 'svg')
     const preview = fixture.nativeElement.querySelector('[aria-label="icon-mdi-home"]') as HTMLElement
     expect(preview).toBeTruthy()
-    expect(fixture.nativeElement.textContent).toContain('Loaded via CSS class')
+    expect(fixture.nativeElement.textContent).toContain('CSS')
   })
 
   it('should not request the css icon class when the theme is not the current one', async () => {

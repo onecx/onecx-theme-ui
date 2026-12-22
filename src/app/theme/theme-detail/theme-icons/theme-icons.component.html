@@ -5,6 +5,7 @@
         [themeName]="themeName()"
         [activated]="activated()"
         [updatedIcon]="updatedIcon()"
+        [iconFilterValue]="iconFilterValue()"
         (iconSelected)="onIconSelected($event)"
         (iconsLoaded)="iconCount.set($event)"
       ></app-theme-icons-admin>
@@ -14,7 +15,7 @@
         [activated]="activated()"
         [updatedIcon]="updatedIcon()"
         (manage)="switchMode(true)"
-        [iconFilterValue]="iconFilterInput.value"
+        [iconFilterValue]="iconFilterValue()"
         (iconSelected)="onIconSelected($event)"
         (iconsLoaded)="iconCount.set($event)"
         (iconsDisplayed)="tileCount.set($event)"
@@ -25,7 +26,6 @@
     @if (adminView()) {
       <p-button
         id="th_detail_icons_admin_back"
-        class="action-button block"
         icon="pi pi-arrow-left"
         [label]="'ICONSET.ADMIN.BACK' | translate"
         (onClick)="switchMode(false)"
@@ -38,7 +38,6 @@
       <p-button
         *ocxIfPermission="'ICONSET#EDIT'"
         id="th_detail_icons_view_manage"
-        class="action-button block"
         icon="pi pi-cog"
         [label]="'ICONSET.ADMIN.MANAGE' | translate"
         (onClick)="switchMode(true)"
@@ -48,54 +47,58 @@
         tooltipEvent="hover"
       ></p-button>
     }
-    <!---- Icon Filter -->
-    <p-inputgroup class="w-auto">
-      <p-inputgroup-addon>
-        <i class="pi pi-filter" aria-hidden="true"></i>
-      </p-inputgroup-addon>
-      <p-floatlabel variant="on">
-        <input
-          #iconFilterInput
-          type="text"
-          pInputText
-          id="th_search_filter"
-          class="text-responsive"
-          [ariaLabel]="'DIALOG.DATAVIEW.FILTER.LABEL' | translate"
-          [pTooltip]="
-            ('DIALOG.DATAVIEW.FILTER.OF' | translate) +
-            ('THEME.THEME_NAME' | translate) +
-            ', ' +
-            ('THEME.DISPLAY_NAME' | translate)
-          "
-          tooltipPosition="top"
-          tooltipEvent="hover"
-        />
-        <label for="th_search_filter" aria-hidden="true">
-          {{ 'DIALOG.DATAVIEW.FILTER.LABEL' | translate }}
-        </label>
-      </p-floatlabel>
-      <p-inputgroup-addon>
-        <p-button
-          id="th_search_filter_clear"
-          icon="pi pi-filter-slash"
-          (onClick)="iconFilterInput.value = ''"
-          [disabled]="iconFilterInput.value === ''"
-          [ariaLabel]="'DIALOG.DATAVIEW.FILTER.CLEAR' | translate"
-          [pTooltip]="'DIALOG.DATAVIEW.FILTER.CLEAR' | translate"
-          tooltipPosition="top"
-          tooltipEvent="hover"
-        />
-      </p-inputgroup-addon>
-    </p-inputgroup>
-
-    <!-- DETAIL -->
-    <ng-container *ocxIfPermission="'ICON#VIEW'">
-      <app-theme-icon-detail
-        [icon]="selectedIcon()"
-        (lockedChange)="onLockedChange($event)"
-        [isCurrentTheme]="isCurrentTheme()"
-        [iconCount]="tileCount()"
-      ></app-theme-icon-detail>
-    </ng-container>
+    @if (iconCount() > 0) {
+      <!---- Icon Filter -->
+      <p-inputgroup class="w-auto">
+        <p-inputgroup-addon>
+          <i class="pi pi-filter" aria-hidden="true"></i>
+        </p-inputgroup-addon>
+        <p-floatlabel variant="on">
+          <input
+            #iconFilterInput
+            type="text"
+            pInputText
+            id="th_search_filter"
+            class="text-responsive"
+            [disabled]="iconCount() === 0"
+            [value]="iconFilterValue()"
+            (input)="onIconFilter(iconFilterInput.value)"
+            [ariaLabel]="'DIALOG.DATAVIEW.FILTER.LABEL' | translate"
+            [pTooltip]="
+              ('DIALOG.DATAVIEW.FILTER.OF' | translate) +
+              ('THEME.THEME_NAME' | translate) +
+              ', ' +
+              ('THEME.DISPLAY_NAME' | translate)
+            "
+            tooltipPosition="top"
+            tooltipEvent="hover"
+          />
+          <label for="th_search_filter" aria-hidden="true">
+            {{ 'DIALOG.DATAVIEW.FILTER.LABEL' | translate }}
+          </label>
+        </p-floatlabel>
+        <p-inputgroup-addon>
+          <p-button
+            id="th_search_filter_clear"
+            icon="pi pi-filter-slash"
+            (onClick)="iconFilterInput.value = ''"
+            [disabled]="iconFilterInput.value === ''"
+            [ariaLabel]="'DIALOG.DATAVIEW.FILTER.CLEAR' | translate"
+            [pTooltip]="'DIALOG.DATAVIEW.FILTER.CLEAR' | translate"
+            tooltipPosition="top"
+            tooltipEvent="hover"
+          />
+        </p-inputgroup-addon>
+      </p-inputgroup>
+      <!-- DETAIL -->
+      <ng-container *ocxIfPermission="'ICON#VIEW'">
+        <app-theme-icon-detail
+          [icon]="selectedIcon()"
+          (lockedChange)="onLockedChange($event)"
+          [isCurrentTheme]="isCurrentTheme()"
+          [iconCount]="tileCount()"
+        ></app-theme-icon-detail>
+      </ng-container>
+    }
   </div>
 </div>

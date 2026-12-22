@@ -49,7 +49,7 @@
               *ocxIfPermission="'ICONSET#DELETE'"
               [id]="'th_detail_icons_action_delete_' + iconSet.prefix"
               icon="pi pi-trash"
-              class="action-button p-button-icon-only"
+              styleClass="p-button-icon-only"
               (onClick)="$event.stopPropagation(); iconSelected.emit(undefined); onDelete(iconSet)"
               (keydown.enter)="$event.stopPropagation()"
               (keydown.space)="$event.stopPropagation()"
@@ -68,7 +68,11 @@
             </p-message>
           } @else if (iconList) {
             <div class="p-3">
-              <app-theme-icon-list [icons]="iconList" (iconSelected)="iconSelected.emit($event)"></app-theme-icon-list>
+              <app-theme-icon-list
+                [icons]="iconList"
+                [iconFilterValue]="iconFilterValue()"
+                (iconSelected)="iconSelected.emit($event)"
+              ></app-theme-icon-list>
             </div>
           }
         </p-accordion-content>
@@ -89,7 +93,7 @@
     <label class="hidden" for="th_detail_icons_upload_input" aria-hidden="true"> exists only for Sonar report </label>
     <p-button
       id="th_detail_icons_action_add"
-      class="action-button block mt-3"
+      styleClass="mt-3"
       icon="pi pi-plus"
       [label]="'ICONSET.ADD' | translate"
       (onClick)="fileUpload.click()"

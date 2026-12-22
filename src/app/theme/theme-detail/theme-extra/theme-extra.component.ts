@@ -50,8 +50,8 @@ export class ThemeExtraComponent {
   public cssForm: FormGroup = new FormGroup({})
   public overrideForm = new FormGroup({ items: new FormArray<OverrideRowForm>([]) })
   public readonly overrideTypeOptions = [
-    { value: OverrideType.Primeng, labelKey: 'THEME.PRIMENG_OVERRIDE' },
-    { value: OverrideType.Css, labelKey: 'THEME.CSS_OVERRIDE' }
+    { value: OverrideType.Primeng, labelKey: 'THEME.OVERRIDES.PRIMENG_OVERRIDE' },
+    { value: OverrideType.Css, labelKey: 'THEME.OVERRIDES.CSS_OVERRIDE' }
   ]
   public readonly isEditMode = computed(() => this.changeMode() !== 'VIEW')
   // signals for form validation and combined values, initialized in constructor

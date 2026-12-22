@@ -147,7 +147,7 @@
       "PROPS.TOOLTIP": "Basic properties of the Theme",
       "USE": "Use",
       "USE.TOOLTIP": "List of Workspaces using the Theme",
-      "VARIABLES": "Theme Variables",
+      "VARIABLES": "Variables",
       "VARIABLES.TOOLTIP": "JSON representation of Theme Variables"
     },
     "WORKSPACES_USING_THEME": {
@@ -246,9 +246,9 @@
         "VERSION": "Version",
         "PARENT": "using...",
         "LOCKED": "Pinned?",
-        "LOCKED_ON": "Pinned",
+        "LOCKED_ON": "Pin",
         "LOCKED_ON.TOOLTIP": "The icon is pinned and will not be removed when the Iconset is deleted.",
-        "LOCKED_OFF": "Unpinned",
+        "LOCKED_OFF": "Unpin",
         "LOCKED_OFF.TOOLTIP": "The icon is not pinned and will be removed when the Iconset is deleted.",
         "UPDATE_OK": "The icon was updated successfully.",
         "UPDATE_NOK": "An error has occurred. The icon could not be updated.",
@@ -295,6 +295,22 @@
       "FONT": "Font",
       "OVERRIDES": "Theme Overrides"
     },
+    "OVERRIDES": {
+      "PRIMENG_OVERRIDE": "PrimeNG Override",
+      "CSS_OVERRIDE": "CSS Override",
+      "OVERRIDE_TYPE": "Type",
+      "OVERRIDE_VALUE": "Inhalt",
+      "OVERRIDE_ALIAS": "Alias",
+      "ADD_OVERRIDE": "Add Override",
+      "TOOLTIPS": {
+        "OVERRIDE_TYPE": "Type of the override",
+        "OVERRIDE_VALUE": "CSS content of the override",
+        "ADD_OVERRIDE": "Add a new override",
+        "REMOVE_OVERRIDE": "Remove this override",
+        "OVERRIDE_ALIAS": "Optional descriptive name of the override",
+        "MOVE_OVERRIDE_UP": "Move this override up"
+      }
+    },
     "ID": "ID",
     "NAME": "Name",
     "DISPLAY_NAME": "Display Name",
@@ -303,12 +319,6 @@
     "DESCRIPTION": "Description",
     "CSS_FILE": "CSS File",
     "CUSTOM_CSS_VARIABLES": "Extra CSS Variables",
-    "PRIMENG_OVERRIDE": "PrimeNG Override",
-    "CSS_OVERRIDE": "CSS Override",
-    "OVERRIDE_TYPE": "Type",
-    "OVERRIDE_VALUE": "Value",
-    "OVERRIDE_ALIAS": "Alias",
-    "ADD_OVERRIDE": "Add Override",
     "FONT_FAMILY": "Font Family",
     "FONT_SIZE": "Font Size",
     "TOOLTIPS": {
@@ -323,13 +333,7 @@
       "DESCRIPTION": "Description of the Theme",
       "MANDATORY": "The Theme is required for operation.",
       "CSS_FILE": "CSS file name",
-      "CUSTOM_CSS_VARIABLES": "Additional CSS Variables for direct customization",
-      "OVERRIDE_TYPE": "Type of the override",
-      "OVERRIDE_VALUE": "CSS content of the override",
-      "ADD_OVERRIDE": "Add a new override",
-      "REMOVE_OVERRIDE": "Remove this override",
-      "OVERRIDE_ALIAS": "Optional descriptive name of the override",
-      "MOVE_OVERRIDE_UP": "Move this override up"
+      "CUSTOM_CSS_VARIABLES": "Additional CSS Variables for direct customization"
     }
   },
   "VALIDATION": {
