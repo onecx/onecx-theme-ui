@@ -113,14 +113,6 @@ describe('ThemeIconDetailComponent', () => {
     expect(hint.classList.contains('hidden')).toBeFalse()
   })
 
-  it('should hide the hint again when the last icon is removed', async () => {
-    setIconCount(2)
-    await setIcon(undefined)
-    setIconCount(0)
-
-    const hint = fixture.nativeElement.querySelector('#th_detail_icon_detail_hint') as HTMLElement
-  })
-
   it('should display the name, version, size, type and preview of the icon', async () => {
     await setIcon({
       id: 'i1',
