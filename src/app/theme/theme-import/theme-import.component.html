@@ -29,18 +29,14 @@
       ></p-fileUpload>
 
       @if (importError() === 'GENERAL') {
-        <p-message
-          severity="error"
-          id="th_import_parse_error"
-          [text]="'VALIDATION.ERRORS.IMPORT_GENERAL_ERROR' | translate"
-        ></p-message>
+        <p-message severity="error" id="th_import_parse_error">
+          {{ 'VALIDATION.ERRORS.IMPORT_GENERAL_ERROR' | translate }}
+        </p-message>
       } @else if (themeSnapshot()) {
         @if (importError() === 'CONTENT') {
-          <p-message
-            severity="error"
-            id="th_import_parse_error"
-            [text]="'VALIDATION.ERRORS.IMPORT_CONTENT_ERROR' | translate"
-          ></p-message>
+          <p-message severity="error" id="th_import_parse_error">
+            {{ 'VALIDATION.ERRORS.IMPORT_CONTENT_ERROR' | translate }}
+          </p-message>
         } @else {
           <form [formGroup]="formGroup" class="flex flex-wrap justify-content-start align-items-center gap-3 mt-3">
             <p-floatlabel variant="on" class="w-full md:w-15rem">
@@ -86,24 +82,18 @@
         }
 
         @if (themeNameExists()) {
-          <p-message
-            severity="warn"
-            id="th_import_name_exists_message"
-            [text]="'THEME.IMPORT.NAME_EXISTS_MESSAGE' | translate"
-          ></p-message>
+          <p-message id="th_import_name_exists_message" severity="warn">
+            {{ 'THEME.IMPORT.NAME_EXISTS_MESSAGE' | translate }}
+          </p-message>
         } @else if (displayNameExists()) {
-          <p-message
-            severity="warn"
-            id="th_import_display_name_exists_message"
-            [text]="'THEME.IMPORT.DISPLAY_NAME_EXISTS_MESSAGE' | translate"
-          ></p-message>
+          <p-message id="th_import_display_name_exists_message" severity="warn">
+            {{ 'THEME.IMPORT.DISPLAY_NAME_EXISTS_MESSAGE' | translate }}
+          </p-message>
         }
       } @else {
-        <p-message
-          severity="info"
-          id="th_import_name_hint_message"
-          [text]="'THEME.IMPORT.GENERAL_MESSAGE' | translate"
-        ></p-message>
+        <p-message id="th_import_name_hint_message" severity="info">
+          {{ 'THEME.IMPORT.GENERAL_MESSAGE' | translate }}
+        </p-message>
       }
     </div>
 

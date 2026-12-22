@@ -187,7 +187,6 @@ describe('ThemeIconsComponent', () => {
 
     expect(component.iconCount()).toBe(icons.length)
     expect(component.tileCount()).toBe(icons.length)
-    expect(query('#th_detail_icon_detail_hint')?.classList.contains('hidden')).toBeFalse()
 
     // typing into the filter narrows the displayed icons, the total count stays
     const filterInput = query('#th_search_filter') as HTMLInputElement
@@ -206,7 +205,6 @@ describe('ThemeIconsComponent', () => {
     await settle()
 
     expect(component.iconCount()).toBe(0)
-    expect(query('#th_detail_icon_detail_hint')?.classList.contains('hidden')).toBeTrue()
   })
 
   it('should forward the selection of the admin list to the detail pane', async () => {

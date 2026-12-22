@@ -42,6 +42,7 @@ export class ThemeIconsAdminComponent {
   public readonly activated = input<boolean>(false)
   // an icon was changed elsewhere (e.g. locked); it replaces the icon with the same id
   public readonly updatedIcon = input<Icon | undefined>()
+  public readonly iconFilterValue = input<string>('')
   // the user selected an icon in a panel; the parent shows its details
   public readonly iconSelected = output<Icon | undefined>()
   // the icons of the loaded panels changed; the parent passes the count to the detail pane

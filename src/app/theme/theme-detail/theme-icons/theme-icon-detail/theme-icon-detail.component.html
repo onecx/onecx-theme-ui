@@ -1,12 +1,12 @@
 @let item = icon();
 @if (!item) {
-  <p-message id="th_detail_icon_detail_hint" class="w-20rem" [class.hidden]="iconCount() === 0" severity="info">
+  <p-message id="th_detail_icon_detail_hint" class="w-20rem" severity="info">
     {{ 'ICONSET.ICONS.DETAIL.HINT' | translate }}
   </p-message>
 } @else {
   <div id="th_detail_icon_detail" class="w-20rem flex flex-column border-round-md th-icon-detail">
     <!-- HEADER -->
-    <div class="p-2 pr-3 flex flex-row justify-content-between align-items-center column-gap-4 th-icon-detail-header">
+    <div class="p-2 flex flex-row justify-content-between align-items-center column-gap-4 th-icon-detail-header">
       <div class="flex flex-column gap-1" role="note">
         <div class="flex flex row gap-0">
           <div
@@ -19,11 +19,12 @@
           >
             {{ item?.name }}
           </div>
-          <p-button
+          <button
             id="th_detail_icon_detail_copy_name"
             class="p-button-text p-button-icon-only w-2rem h-2rem p-0"
+            pButton
             iconOnly
-            [rounded]="true"
+            rounded
             variant="text"
             severity="secondary"
             icon="pi pi-copy"
@@ -32,7 +33,7 @@
             [pTooltip]="'ACTIONS.COPY.CLIPBOARD' | translate"
             tooltipPosition="top"
             tooltipEvent="hover"
-          />
+          ></button>
         </div>
         @if (item?.parent) {
           <div
@@ -68,21 +69,27 @@
         </div>
       </div>
       @if (svgSrc()) {
-        <div class="flex flex-column gap-0">
-          <img class="ml-2 w-3rem h-3rem" [src]="svgSrc()" [alt]="item?.name" />
-          <span class="text-xs text-center">{{ item.type }}</span>
+        <div class="flex flex-column align-items-center gap-1">
+          <img class="w-3rem h-3rem" [src]="svgSrc()" [alt]="item?.name" />
+          <span class="text-xs">{{ item.type }}</span>
         </div>
       } @else {
         <span class="pi pi-image text-2xl" aria-hidden="true"></span>
       }
     </div>
     <!-- CONTENT -->
-    <div class="px-3 py-2 flex flex-row justify-content-between align-items-center gap-4">
+    <div class="py-2 px-3 flex flex-row justify-content-between align-items-center gap-4">
       @if (isCurrentTheme() === true) {
         @let iconClass = getIconCSS();
-        <div class="flex flex-column justify-content-center align-items-center gap-0">
+        <div
+          class="flex flex-column justify-content-center align-items-center gap-0"
+          [attr.aria-label]="'ICONSET.ICONS.DETAIL.CSS_LOADED' | translate"
+          [pTooltip]="'ICONSET.ICONS.DETAIL.CSS_LOADED' | translate"
+          tooltipPosition="top"
+          tooltipEvent="hover"
+        >
           <span [class]="'w-3rem h-3rem ' + iconClass" [attr.aria-label]="iconClass"></span>
-          <span class="text-xs text-center">{{ 'ICONSET.ICONS.DETAIL.CSS_LOADED' | translate }}</span>
+          <span class="text-xs text-center">CSS</span>
         </div>
       } @else {
         <div></div>

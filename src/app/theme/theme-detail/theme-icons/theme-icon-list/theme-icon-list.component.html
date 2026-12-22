@@ -10,7 +10,7 @@
   <div class="flex flex-column gap-4">
     <div class="w-full flex flex-column justify-content-start gap-2">
       <div id="th_detail_icons_list" class="flex flex-wrap gap-3">
-        @for (tile of tiles(); track tile.name) {
+        @for (tile of tiles(); track tile.id) {
           @if (hasViewPermission()) {
             <button
               [id]="'th_detail_icons_list_item_' + tile.id"

@@ -24,12 +24,6 @@
   }
 }
 
-@mixin readable-disabled-components {
-  :host ::ng-deep {
-    --disabled-opacity: 0.7;
-  }
-}
-
 @mixin invisible {
   :host ::ng-deep {
     .invisible {

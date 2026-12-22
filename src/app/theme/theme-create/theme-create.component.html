@@ -66,7 +66,9 @@
       </p-floatlabel>
 
       @if (!themeToBeCreated()) {
-        <p-message id="th_create_hint" severity="info" [text]="'ACTIONS.CREATE.THEME.HINT' | translate"></p-message>
+        <p-message id="th_create_hint" severity="info">
+          {{ 'ACTIONS.CREATE.THEME.HINT' | translate }}
+        </p-message>
       }
     </form>
 

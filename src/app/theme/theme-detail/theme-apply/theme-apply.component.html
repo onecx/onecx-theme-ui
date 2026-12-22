@@ -33,10 +33,10 @@
           <p-select
             #themeTemplateBox
             inputId="th_detail_apply_theme_template"
+            class="w-full"
             [options]="themes ?? []"
             optionLabel="displayNameLimited"
             optionValue="name"
-            styleClass="w-full"
             panelStyleClass="max-w-30rem"
             (onChange)="onSelectThemeTemplate($event, themes, themeTemplateBox)"
             [showClear]="false"

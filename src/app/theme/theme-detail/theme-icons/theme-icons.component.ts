@@ -23,7 +23,7 @@ import { ThemeIconsViewComponent } from './theme-icons-view/theme-icons-view.com
  * All users see the flat list of the icons of the theme (ThemeIconsViewComponent),
  * users with the ICONSET#EDIT permission can switch to the iconset management view
  * (ThemeIconsAdminComponent) and back. No state is kept between the views.
- * The right side shows the mode button and the details of the icon selected in the list.
+ * The right side shows the mode button, the details of the icon selected and the filter.
  */
 @Component({
   selector: 'app-theme-icons',
@@ -59,6 +59,7 @@ export class ThemeIconsComponent {
   // the number of icons available in the current view, shown as a hint in the detail pane
   public readonly iconCount = signal(0) // total icons
   public readonly tileCount = signal(0) // filtered icons
+  public readonly iconFilterValue = signal('')
   // the last persisted icon; the lists patch it into their data so the tiles show the new state
   public readonly updatedIcon = signal<Icon | undefined>(undefined)
 
@@ -107,5 +108,9 @@ export class ThemeIconsComponent {
         })
       }
     })
+  }
+
+  public onIconFilter(val: string) {
+    this.iconFilterValue.set(val)
   }
 }

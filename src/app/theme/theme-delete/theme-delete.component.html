@@ -28,30 +28,22 @@
 
         <div class="w-full mt-1 flex flex-column row-gap-3">
           @if (loadingState === 'loading') {
-            <p-message
-              id="th_delete_message_loading"
-              severity="info"
-              [text]="'ACTIONS.DELETE.MESSAGE_CHECK_USE' | translate"
-            ></p-message>
+            <p-message id="th_delete_message_loading" severity="info">
+              {{ 'ACTIONS.DELETE.MESSAGE_CHECK_USE' | translate }}
+            </p-message>
           } @else if (loadingState === 'timeout') {
-            <p-message
-              id="th_delete_message_timeout"
-              severity="info"
-              [text]="'ACTIONS.DELETE.MESSAGE_TIMEOUT' | translate"
-            ></p-message>
+            <p-message id="th_delete_message_timeout" severity="info">
+              {{ 'ACTIONS.DELETE.MESSAGE_TIMEOUT' | translate }}
+            </p-message>
           } @else if (loadingState === 'ready' && theme) {
             @if (theme?.mandatory) {
-              <p-message
-                id="th_delete_message_reject_mandatory"
-                severity="info"
-                [text]="'ACTIONS.DELETE.MESSAGE_REJECT_MANDATORY' | translate"
-              ></p-message>
+              <p-message id="th_delete_message_reject_mandatory" severity="info">
+                {{ 'ACTIONS.DELETE.MESSAGE_REJECT_MANDATORY' | translate }}
+              </p-message>
             } @else if (themeIsUsed) {
-              <p-message
-                id="th_delete_message_reject_used"
-                severity="error"
-                [text]="'ACTIONS.DELETE.MESSAGE_REJECT_DELETION' | translate"
-              ></p-message>
+              <p-message id="th_delete_message_reject_used" severity="error">
+                {{ 'ACTIONS.DELETE.MESSAGE_REJECT_DELETION' | translate }}
+              </p-message>
             } @else {
               <div>
                 <div id="th_delete_message_text" class="font-bold">
@@ -61,12 +53,9 @@
                   {{ theme?.displayName }}
                 </div>
                 @if (theme?.operator) {
-                  <p-message
-                    id="th_delete_operator_hint"
-                    severity="info"
-                    styleClass="my-1 p-2"
-                    [text]="'ACTIONS.DELETE.MESSAGE_INFO_OPERATOR' | translate"
-                  ></p-message>
+                  <p-message id="th_delete_operator_hint" severity="info" styleClass="my-1 p-2">
+                    {{ 'ACTIONS.DELETE.MESSAGE_INFO_OPERATOR' | translate }}
+                  </p-message>
                 }
                 <div class="mt-2">{{ 'ACTIONS.DELETE.MESSAGE_INFO' | translate }}</div>
               </div>

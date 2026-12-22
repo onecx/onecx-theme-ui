@@ -124,7 +124,7 @@
         <!-- COLORS -->
         <p-tabpanel value="1">
           @if (exceptionMessage) {
-            <p-message id="th_detail_error_message" styleClass="mt-2 w-fit" severity="error" [text]="">
+            <p-message id="th_detail_error_message" styleClass="mt-2 w-fit" severity="error">
               {{ exceptionMessage | translate }}
             </p-message>
           } @else if (theme()) {
@@ -150,7 +150,7 @@
         <!-- EXTRAS -->
         <p-tabpanel value="2">
           @if (exceptionMessage) {
-            <p-message id="th_detail_error_message" styleClass="mt-2 w-fit" severity="error" [text]="">
+            <p-message id="th_detail_error_message" styleClass="mt-2 w-fit" severity="error">
               {{ exceptionMessage | translate }}
             </p-message>
           } @else if (theme()) {
