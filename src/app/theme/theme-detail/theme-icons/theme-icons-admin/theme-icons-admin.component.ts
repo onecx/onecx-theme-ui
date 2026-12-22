@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, effect, inject, input, output, signal } from '@angular/core'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { TranslateModule } from '@ngx-translate/core'
-import { catchError, finalize, map, of, Subject, switchMap } from 'rxjs'
+import { catchError, finalize, map, Observable, of, Subject, switchMap } from 'rxjs'
 
 import { AccordionModule } from 'primeng/accordion'
 import { ButtonModule } from 'primeng/button'
@@ -69,7 +69,7 @@ export class ThemeIconsAdminComponent {
               is.sort((a, b) => (a.name ?? '').localeCompare(b.name ?? ''))
               return is
             }),
-            catchError((err) => {
+            catchError((err): Observable<IconSet[]> => {
               this.exceptionKey.set('EXCEPTIONS.HTTP_STATUS_' + Utils.mapping_error_status(err.status) + '.ICONSETS')
               console.error('findIconSetsByRefId', err)
               return of([])

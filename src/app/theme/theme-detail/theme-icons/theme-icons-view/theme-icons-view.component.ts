@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, effect, inject, input, output, signal } from '@angular/core'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
-import { catchError, finalize, of, Subscription } from 'rxjs'
+import { catchError, finalize, Observable, of, Subscription } from 'rxjs'
 import { TranslateModule } from '@ngx-translate/core'
 
 import { MessageModule } from 'primeng/message'
@@ -69,10 +69,10 @@ export class ThemeIconsViewComponent {
     this.loadSubscription = this.iconsApi
       .findIconsByCriteria({ refId, iconCriteria: {} })
       .pipe(
-        catchError((err) => {
+        catchError((err): Observable<IconListResponse> => {
           this.exceptionKey.set('EXCEPTIONS.HTTP_STATUS_' + Utils.mapping_error_status(err.status) + '.ICON')
           console.error('findIconsByCriteria', err)
-          return of({} as IconListResponse)
+          return of({})
         }),
         finalize(() => this.loading.set(false)),
         takeUntilDestroyed(this.destroyRef)

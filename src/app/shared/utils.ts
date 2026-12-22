@@ -94,7 +94,7 @@ export const Utils = {
           console.error(`Routing not possible to workspace for endpoint: ${productName} ${appId} ${endpointName}`)
         }
       }),
-      catchError((err) => {
+      catchError((err): Observable<boolean> => {
         console.error('doesUrlExistFor', err)
         return of(false)
       })
