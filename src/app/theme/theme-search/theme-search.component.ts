@@ -115,15 +115,15 @@ export class ThemeSearchComponent implements OnInit {
           this.loading.set(true)
           this.exceptionKey.set(undefined)
           return this.themeApi.searchThemes({ searchThemeRequest: {} }).pipe(
-            map((data) => {
+            map((data): RowListGridData[] => {
               const themes = data?.stream ?? []
               themes.sort(Utils.sortByDisplayName)
               return themes as unknown[] as RowListGridData[]
             }),
-            catchError((err) => {
+            catchError((err): Observable<RowListGridData[]> => {
               this.exceptionKey.set('EXCEPTIONS.HTTP_STATUS_' + Utils.mapping_error_status(err.status) + '.THEME')
               console.error('searchThemes', err)
-              return of([] as RowListGridData[])
+              return of([])
             }),
             finalize(() => this.loading.set(false))
           )

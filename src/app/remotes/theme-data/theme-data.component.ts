@@ -128,7 +128,7 @@ export class OneCXThemeDataComponent implements ocxRemoteComponent, ocxRemoteWeb
         }
         return themes
       }),
-      catchError((err) => {
+      catchError((err): Observable<ExtendedTheme[]> => {
         console.error('onecx-theme-data.searchThemes', err)
         return of([])
       })

@@ -4,8 +4,8 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations'
 import { RouterModule, Routes } from '@angular/router'
 import { provideMissingTranslationHandler, provideTranslateLoader, provideTranslateService } from '@ngx-translate/core'
 
-import { AngularAcceleratorModule } from '@onecx/angular-accelerator'
 import { AngularAuthModule } from '@onecx/angular-auth'
+import { AngularAcceleratorModule } from '@onecx/angular-accelerator'
 import { APP_CONFIG } from '@onecx/angular-integration-interface'
 import { StandaloneShellModule, provideStandaloneProviders } from '@onecx/angular-standalone-shell'
 import {
@@ -38,15 +38,15 @@ const routes: Routes = [
   ],
   providers: [
     { provide: APP_CONFIG, useValue: environment },
+    provideHttpClient(withInterceptorsFromDi()),
+    provideStandaloneProviders(),
+    provideThemeConfig(),
     provideTranslateService({
       defaultLanguage: 'en',
       loader: provideTranslateLoader(OnecxTranslateLoader),
       missingTranslationHandler: provideMissingTranslationHandler(MultiLanguageMissingTranslationHandler)
     }),
-    provideTranslationPathFromMeta(import.meta.url, 'assets/i18n/'),
-    provideHttpClient(withInterceptorsFromDi()),
-    provideStandaloneProviders(),
-    provideThemeConfig()
+    provideTranslationPathFromMeta(import.meta.url, 'assets/i18n/')
   ]
 })
 export class AppModule {}

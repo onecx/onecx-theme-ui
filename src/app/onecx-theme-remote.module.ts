@@ -1,8 +1,8 @@
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
 import { DoBootstrap, inject, Injector, NgModule, provideAppInitializer } from '@angular/core'
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations'
 import { RouterModule, Routes, Router } from '@angular/router'
-import { provideTranslateService, provideMissingTranslationHandler, provideTranslateLoader } from '@ngx-translate/core'
+import { provideMissingTranslationHandler, provideTranslateLoader, provideTranslateService } from '@ngx-translate/core'
 
 import { AngularAcceleratorModule } from '@onecx/angular-accelerator'
 import { AngularAuthModule } from '@onecx/angular-auth'
@@ -48,14 +48,14 @@ const routes: Routes = [
       const initializerFn = initializeRouter(inject(Router), inject(AppStateService))
       return initializerFn()
     }),
+    provideHttpClient(withInterceptorsFromDi()),
+    provideThemeConfig(),
     provideTranslateService({
       defaultLanguage: 'en',
       loader: provideTranslateLoader(OnecxTranslateLoader),
       missingTranslationHandler: provideMissingTranslationHandler(MultiLanguageMissingTranslationHandler)
     }),
-    provideTranslationPathFromMeta(import.meta.url, 'assets/i18n/'),
-    provideHttpClient(withInterceptorsFromDi()),
-    provideThemeConfig()
+    provideTranslationPathFromMeta(import.meta.url, 'assets/i18n/')
   ]
 })
 export class OneCXThemeModule implements DoBootstrap {

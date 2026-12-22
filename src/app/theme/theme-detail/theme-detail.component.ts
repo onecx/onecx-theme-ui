@@ -199,7 +199,7 @@ export class ThemeDetailComponent implements OnInit {
           this.preparePageActions(response.resource)
           return response.resource
         }),
-        catchError((err) => {
+        catchError((err): Observable<undefined> => {
           this.exceptionKey.set('EXCEPTIONS.HTTP_STATUS_' + Utils.mapping_error_status(err.status) + '.THEME')
           console.error('getThemeByName', err)
           this.prepareHeaderUrl()
